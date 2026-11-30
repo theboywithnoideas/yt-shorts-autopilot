@@ -99,7 +99,7 @@ function camFor(plan: Plan, idx: number, f: number, prop: { h: number; w: number
     case 'close': d = isActor ? 2.3 : 4.5; h = 0.1; fov = 30; lookUp = isActor ? 0.05 : -0.2; break;
     case 'aerial': d = Math.max(18, w * 1.2); h = d * 1.05; fov = 40; break;
     case 'low': d = 5; h = -T.y + 0.3; fov = 46; lookUp = 1.4; break;
-    case 'insert': d = isActor ? 1.8 : Math.max(4, w * 0.9 + 2.5); h = 0.3; fov = 30; lookUp = isActor ? 0 : -T.y * 0.55; break;
+    case 'insert': d = isActor ? 1.8 : Math.max(5, w * 0.9 + 2.5, T.y * 1.7); h = 0.3; fov = 30; lookUp = isActor ? 0 : -T.y * 0.55; break;
     case 'ots': d = 3.6; h = 0.45; fov = 36; break;
   }
   d *= push;
