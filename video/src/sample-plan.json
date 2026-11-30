@@ -1,0 +1,9 @@
+{"seed":7,"fps":30,"durationInFrames":300,"width":1080,"height":1920,"setting":"town","light":"day",
+"cast":[{"id":"capt","skin":"#f2c9a0","shirt":"#b33a3a","pants":"#2d3350","hair":"#3a2a1e","hat":"military","hatColor":"#2d3350","beard":true},
+{"id":"girl","skin":"#d9a77c","shirt":"#e0b13a","pants":"#3b3346","hair":"#1d1b22","hat":"bun","dress":true,"height":1.5}],
+"prop":{"kind":"bridge","color":"#8a6f52"},
+"shots":[
+{"from":0,"to":75,"camera":{"type":"wide","target":"prop","side":0.3,"push":0.3},"actors":[{"id":"capt","x":-6,"z":0,"action":"march","face":"determined"}],"crowd":10,"fx":[{"kind":"flash","at":70}]},
+{"from":75,"to":150,"camera":{"type":"close","target":"cast:girl","side":-0.3,"roll":4},"actors":[{"id":"girl","x":3,"z":4,"action":"idle","face":"neutral","face2":"shocked","faceAt":110,"facing":-1}],"fx":[{"kind":"exclaim","at":112,"target":"cast:girl"}]},
+{"from":150,"to":300,"setting":"town","light":"golden","camera":{"type":"medium","target":"prop","side":-0.5,"glide":false},"actors":[{"id":"capt","x":-2,"z":4,"action":"panic","face":"scared"},{"id":"girl","x":2,"z":4.5,"action":"point","face":"shocked","facing":-1}],"prop":{"state":"collapse","at":170},"fx":[{"kind":"shake","at":172},{"kind":"sweat","at":200,"target":"cast:capt"}]}
+]}

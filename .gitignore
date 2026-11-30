@@ -1,0 +1,8 @@
+node_modules/
+video/out/
+runs/*/
+!runs/.keep
+__pycache__/
+*.pyc
+.env
+client_secret*.json

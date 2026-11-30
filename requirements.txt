@@ -1,0 +1,8 @@
+anthropic>=2.14
+kokoro>=0.9.4
+soundfile
+numpy
+scipy
+google-api-python-client
+google-auth
+google-auth-oauthlib

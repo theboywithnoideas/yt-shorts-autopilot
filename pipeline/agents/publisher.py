@@ -1,0 +1,52 @@
+"""Publisher agent: writes title / description / tags with Claude and uploads to YouTube via the Data API v3."""
+import os
+from ..common import ask_json, log
+
+SYSTEM = """You write YouTube Shorts metadata for a deadpan cartoon history/science channel.
+Title: max 70 characters, a curiosity hook built on the true absurd fact, no ALL CAPS, no false claims, end with " #Shorts".
+Description: 2-3 short punchy sentences that add one bonus true fact, then a blank line, then "Sources:" and the source URLs
+(one per line), then a blank line and 3-5 relevant hashtags. Tags: 10-15 search phrases, total under 400 characters.
+Never mention any other channel. English only."""
+
+SCHEMA = {"type": "object", "additionalProperties": False, "required": ["title", "description", "tags"],
+          "properties": {"title": {"type": "string"}, "description": {"type": "string"},
+                         "tags": {"type": "array", "items": {"type": "string"}}}}
+
+
+def write_metadata(story):
+    script = "\n".join(b["text"] for b in story["beats"])
+    facts = "\n".join(f"- {f['claim']} ({f['source']})" for f in story["facts"])
+    meta = ask_json(SYSTEM, f"Topic: {story['topic']}\n\nScript:\n{script}\n\nFacts:\n{facts}", SCHEMA, effort="medium")
+    meta["title"] = meta["title"][:100]
+    tags, total = [], 0
+    for t in meta["tags"]:
+        if total + len(t) + 2 > 450: break
+        tags.append(t); total += len(t) + 2
+    meta["tags"] = tags
+    return meta
+
+
+def upload(video_path, meta):
+    from google.oauth2.credentials import Credentials
+    from googleapiclient.discovery import build
+    from googleapiclient.http import MediaFileUpload
+
+    creds = Credentials(None, refresh_token=os.environ["YT_REFRESH_TOKEN"], client_id=os.environ["YT_CLIENT_ID"],
+                        client_secret=os.environ["YT_CLIENT_SECRET"], token_uri="https://oauth2.googleapis.com/token",
+                        scopes=["https://www.googleapis.com/auth/youtube.upload"])
+    yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
+    body = {
+        "snippet": {"title": meta["title"], "description": meta["description"], "tags": meta["tags"],
+                    "categoryId": os.environ.get("YT_CATEGORY", "27"), "defaultLanguage": "en", "defaultAudioLanguage": "en"},
+        "status": {"privacyStatus": os.environ.get("YT_PRIVACY", "public"), "selfDeclaredMadeForKids": False,
+                   "containsSyntheticMedia": True},
+    }
+    req = yt.videos().insert(part="snippet,status", body=body,
+                             media_body=MediaFileUpload(str(video_path), mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True))
+    resp = None
+    while resp is None:
+        status, resp = req.next_chunk()
+        if status: log(f"publisher: upload {int(status.progress() * 100)}%")
+    vid = resp["id"]
+    log(f"publisher: live at https://youtube.com/shorts/{vid}")
+    return vid

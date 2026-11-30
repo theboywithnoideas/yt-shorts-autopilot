@@ -1,0 +1,95 @@
+"""Idea agent: finds one surprising TRUE story, researches it, and writes the script + shot plan."""
+import json
+from ..common import ask_json, ask_text, load_json, HISTORY, log
+
+SETTINGS = ["town", "countryside", "coast", "desert", "snow", "lab", "space", "castle"]
+PROPS = ["bridge", "tower", "ship", "balloon", "rocket", "car", "cannon", "statue", "windmill", "lighthouse",
+         "pyramid", "crates", "giant_tree", "machine", "clock_tower", "boat", "wall", "telescope", "none"]
+PROP_STATES = ["intact", "wobble", "collapse", "explode", "launch", "sink", "spin", "grow", "glow"]
+ACTIONS = ["idle", "walk", "run", "jump", "cheer", "point", "fall", "shiver", "panic", "think", "march"]
+FACES = ["neutral", "happy", "shocked", "sad", "angry", "smug", "scared", "confused", "determined", "laughing"]
+HATS = ["none", "top", "cap", "helmet", "crown", "bowler", "cowboy", "beanie", "chef", "military", "hood", "bun"]
+CAMS = ["wide", "medium", "close", "aerial", "low", "ots", "insert"]
+FX = ["shake", "flash", "bang", "question", "exclaim", "stars", "dust", "sweat", "hearts", "zzz", "smoke", "splash", "lines"]
+
+RESEARCH_SYSTEM = """You research YouTube Shorts topics. Find ONE surprising, true, well-documented historical or science story
+with a clear physical cause and effect (something that can be SHOWN: a thing breaks, flies, sinks, explodes, freezes, grows...)
+and a simple everyday analogy that explains why it happened. Verify with web search: give 4-8 key facts, each with a source URL.
+Prefer stories most people have not heard. Avoid tragedies with many deaths, gore, politics, religion and living people.
+Return plain text: TOPIC, then FACTS (one per line with source), then ANALOGY, then WHY IT IS FUNNY (the absurd angle)."""
+
+PLAN_SYSTEM = f"""You write and direct 55-70 second vertical cartoon Shorts (3D toon world, flat 2D bean-head characters).
+Voice-over is one narrator, one steady deadpan tone, English, ~3.7 words per second (target 210-250 words total).
+
+SCRIPT BEAT FORMULA (follow in order):
+1 Hook: the absurd fact in ONE line. 2 Setting: year, place, pride. 3 Action: escalate over 3-4 beats, each a little bigger.
+4 Snap: the moment it goes wrong. 5 Deadpan double line: "Luckily ... / Unluckily ...". 6 Explanation: one physics/science idea
+through an everyday analogy. 7 Consequence: the rule or change it caused. 8 Callback twist ending that loops to the hook.
+Jokes must come from REAL researched facts. Never describe on screen what the viewer already sees. No captions or on-screen text.
+Characters and lines are your own original work.
+
+YOU ALSO DIRECT. Each beat = one narration line (8-16 words, 2-5 s) = one shot. 13-18 beats.
+World rules (the renderer can ONLY do these):
+- settings: {SETTINGS}; light: day | golden | night. Change setting/light only where the story jumps place/time.
+- ONE hero prop for the whole video: {PROPS}. It stands at x=0,z=0 (ships/boats sit in the sea behind the beach at z=-8 on coast).
+  prop states: {PROP_STATES}; a state starts on a word and persists into later shots until a beat sets 'intact' again.
+- bridge: deck spans x -7..7 at z -1.6..1.6; anyone placed on it stands on the deck; a river runs under it, bystanders stand at |x|>7.
+- cast: 1-3 recurring characters (+ optional crowd extras 0-14, generic). Ids are short lowercase words. colors are hex.
+  hats: {HATS}. actions: {ACTIONS}. faces: {FACES}.
+- Coordinates in metres: x left/right (-8..8), z depth (-3..6), camera looks from +z toward -z. walk/run/march move along x by facing (+1 right, -1 left).
+- camera types: {CAMS}. target: "prop", "group", or "cast:<id>". side -1..1 orbits around the target (0 = front).
+  push 0.1-0.5 slow push-in, roll -5..5 degrees on tense beats, glide=true for a smooth move from the previous shot (same place only).
+  Mix: open on the hook with a striking shot; close-ups for reactions; wides/aerials to show scale; low angles for pride/menace.
+- fx: {FX}. 'shake' and 'bang' on impacts, 'flash' once right after the hook, emotion fx above characters (target cast:<id>).
+- Every effect, face change and prop state is triggered by an exact word from that beat's line ('on_word'), so it lands on the word.
+Make it visual and funny: escalating physical comedy, reactions, a clear before/after of the hero prop."""
+
+
+def _schema():
+    s = lambda **k: {"type": "string", **k}
+    e = lambda vals: {"type": "string", "enum": vals}
+    n = {"type": "number"}
+    obj = lambda props, req=None: {"type": "object", "properties": props, "required": req or list(props), "additionalProperties": False}
+    cast = obj({"id": s(), "skin": s(), "shirt": s(), "pants": s(), "hair": s(), "hat": e(HATS), "hatColor": s(),
+                "height": n, "beard": {"type": "boolean"}, "glasses": {"type": "boolean"}, "dress": {"type": "boolean"}})
+    actor = obj({"id": s(), "x": n, "z": n, "action": e(ACTIONS), "face": e(FACES), "facing": {"type": "integer", "enum": [-1, 1]},
+                 "face2": {"anyOf": [e(FACES), {"type": "null"}]}, "face2_on_word": {"anyOf": [s(), {"type": "null"}]}})
+    beat = obj({
+        "text": s(), "setting": {"anyOf": [e(SETTINGS), {"type": "null"}]}, "light": {"anyOf": [e(["day", "golden", "night"]), {"type": "null"}]},
+        "camera": obj({"type": e(CAMS), "target": s(), "side": n, "push": n, "roll": n, "glide": {"type": "boolean"}}),
+        "actors": {"type": "array", "items": actor}, "crowd": {"type": "integer"},
+        "prop_state": {"anyOf": [obj({"state": e(PROP_STATES), "on_word": s()}), {"type": "null"}]},
+        "fx": {"type": "array", "items": obj({"kind": e(FX), "on_word": s(), "target": s()})},
+    })
+    return obj({
+        "topic": s(), "facts": {"type": "array", "items": obj({"claim": s(), "source": s()})},
+        "setting": e(SETTINGS), "light": e(["day", "golden", "night"]),
+        "prop": obj({"kind": e(PROPS), "color": s(), "color2": s()}),
+        "cast": {"type": "array", "items": cast}, "beats": {"type": "array", "items": beat},
+    })
+
+
+def run(topic_hint: str | None = None) -> dict:
+    hist = load_json(HISTORY, [])
+    used = "\n".join(f"- {h['topic']}" for h in hist[-200:]) or "(none yet)"
+    q = f"Already covered (do NOT repeat):\n{used}\n\n" + (f"Topic idea from the owner: {topic_hint}\n" if topic_hint else "Pick a fresh topic.")
+    log("idea: researching a topic")
+    research = ask_text(RESEARCH_SYSTEM, q, effort="medium",
+                        tools=[{"type": "web_search_20260209", "name": "web_search", "max_uses": 8}])
+    log("idea: writing script + shot plan")
+    story = ask_json(PLAN_SYSTEM, f"Research notes:\n{research}\n\nWrite the short. Use only facts from the notes.", _schema(), effort="high")
+    story["research"] = research
+    return story
+
+
+def validate(story: dict) -> list[str]:
+    errs = []
+    words = sum(len(b["text"].split()) for b in story["beats"])
+    if not 150 <= words <= 300:
+        errs.append(f"script is {words} words (want 210-250)")
+    ids = {c["id"] for c in story["cast"]}
+    for i, b in enumerate(story["beats"]):
+        for a in b["actors"]:
+            if a["id"] not in ids:
+                errs.append(f"beat {i}: unknown actor {a['id']}")
+    return errs
