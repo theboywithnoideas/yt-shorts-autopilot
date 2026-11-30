@@ -9,7 +9,9 @@ import { buildWorld, LOOK } from './three/world';
 import { PartMesh, Part, PartXf } from './three/Parts';
 import { drawCharacter, CW, CH, SOLE } from './three/draw';
 import { fxTexture } from './three/fxsprites';
+import { groundTex } from './three/toon';
 import { rng, smoother, clamp } from './three/rng';
+import { Captions } from './Captions';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 export const shotAt = (plan: Plan, f: number) => {
@@ -261,7 +263,7 @@ const Scene: React.FC<{ plan: Plan; f: number }> = ({ plan, f }) => {
         shadow-mapSize={[2048, 2048]} shadow-bias={-0.0006} shadow-camera-left={-30} shadow-camera-right={30} shadow-camera-top={30} shadow-camera-bottom={-30} shadow-camera-far={120} />
       <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow position={[0, water ? 0.03 : 0, water ? 151 + 1 : 0]}>
         <planeGeometry args={[600, water ? 300 : 600]} />
-        <meshToonMaterial color={world.ground} />
+        <meshToonMaterial color={world.ground} map={groundTex(90)} />
       </mesh>
       {water ? <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -149]}><planeGeometry args={[600, 300]} /><meshToonMaterial color={water} /></mesh> : null}
       {water ? [0, 1, 2, 3, 4, 5].map((i) => <mesh key={i} rotation={[-Math.PI / 2, 0, 0]} position={[((i * 37 + f * 0.04) % 60) - 30, 0.02, -6 - i * 7]}><planeGeometry args={[3 + i, 0.18]} /><meshBasicMaterial color="#d6efff" /></mesh>) : null}
@@ -290,13 +292,14 @@ export const Short: React.FC<{ plan: Plan }> = ({ plan }) => {
   // cut flash on scene change after hook
   return (
     <AbsoluteFill style={{ backgroundColor: '#000' }}>
-      <AbsoluteFill style={{ filter: 'saturate(1.08) contrast(1.05)' }}>
+      <AbsoluteFill style={{ filter: 'saturate(1.2) contrast(1.07) brightness(1.03)' }}>
         <ThreeCanvas width={width} height={height} shadows dpr={1} gl={{ antialias: true, preserveDrawingBuffer: true }}
           onCreated={({ gl }) => { gl.toneMapping = THREE.NeutralToneMapping; gl.shadowMap.type = THREE.PCFSoftShadowMap; }}>
           <Scene plan={plan} f={f} />
         </ThreeCanvas>
       </AbsoluteFill>
       <AbsoluteFill style={{ background: 'radial-gradient(ellipse at center, rgba(0,0,0,0) 62%, rgba(20,10,30,0.28) 100%)' }} />
+      {plan.captions?.length ? <Captions caps={plan.captions} height={height} /> : null}
       {flash > 0 ? <AbsoluteFill style={{ backgroundColor: '#fff', opacity: flash }} /> : null}
     </AbsoluteFill>
   );

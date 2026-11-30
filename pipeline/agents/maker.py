@@ -18,6 +18,27 @@ def word_frame(line, word, default_frac=0.5):
     return round((line["start"] + (line["end"] - line["start"]) * default_frac) * FPS)
 
 
+def build_captions(story, voice, max_words=3):
+    caps = []
+    for b, ln in zip(story["beats"], voice["lines"]):
+        hot = {_clean(f["on_word"]) for f in b.get("fx", [])} | ({_clean(b["prop_state"]["on_word"])} if b.get("prop_state") else set())
+        words = ln["words"]; chunk = []
+        for i, w in enumerate(words):
+            chunk.append(w)
+            punct = re.search(r"[.,!?;:]$", w["w"]) is not None
+            if len(chunk) >= max_words or punct or i == len(words) - 1:
+                text = " ".join(x["w"] for x in chunk).strip(" ,;:").upper()
+                caps.append({"t": text, "from": round(chunk[0]["s"] * FPS), "to": None,
+                             "hot": any(_clean(x["w"]) in hot or re.search(r"\d", x["w"]) for x in chunk)})
+                chunk = []
+        if caps: caps[-1]["end"] = round(ln["end"] * FPS) + 4
+    for i, c in enumerate(caps):
+        nxt = caps[i + 1]["from"] if i + 1 < len(caps) else c.get("end", c["from"] + 20)
+        c["to"] = min(nxt, c.pop("end", nxt)) if "end" in c else nxt
+        c["to"] = max(c["to"], c["from"] + 6)
+    return caps
+
+
 def build_plan(story, voice):
     lines, total = voice["lines"], round(voice["duration"] * FPS)
     shots = []
@@ -45,7 +66,8 @@ def build_plan(story, voice):
         c.setdefault("hatColor", "#3b3346")
     return {"seed": random.randint(1, 10_000), "fps": FPS, "durationInFrames": total, "width": W, "height": H,
             "setting": story["setting"], "light": story["light"], "cast": story["cast"],
-            "prop": story["prop"], "shots": shots}
+            "prop": story["prop"], "shots": shots,
+            "captions": build_captions(story, voice) if os.environ.get("CAPTIONS", "1") != "0" else []}
 
 
 def render(props_path, out_mp4):

@@ -30,7 +30,9 @@ export interface Shot {
   prop?: { state: PropState; at: number };
   fx?: FxEvent[];
 }
+export interface Caption { t: string; from: number; to: number; hot?: boolean }
 export interface Plan {
+  captions?: Caption[];
   seed: number; fps: number; durationInFrames: number; width: number; height: number;
   setting: Setting; light: Light;
   cast: CastMember[];

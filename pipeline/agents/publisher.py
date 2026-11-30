@@ -3,7 +3,7 @@ import os
 from ..common import ask_json, log
 
 SYSTEM = """You write YouTube Shorts metadata for a deadpan cartoon history/science channel.
-Title: max 70 characters, a curiosity hook built on the true absurd fact, no ALL CAPS, no false claims, end with " #Shorts".
+Title: max 60 characters in the style "Why Sailors Carried Storm Oil", "How One Cart Stopped an Entire Army", "The Burglar Who Only Moved Furniture": a curiosity gap built on the true fact, Title Case, no ALL CAPS, no emojis, no false claims.
 Description: 2-3 short punchy sentences that add one bonus true fact, then a blank line, then "Sources:" and the source URLs
 (one per line), then a blank line and 3-5 relevant hashtags. Tags: 10-15 search phrases, total under 400 characters.
 Never mention any other channel. English only."""

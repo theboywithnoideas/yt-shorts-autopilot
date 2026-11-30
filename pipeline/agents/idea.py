@@ -12,14 +12,21 @@ HATS = ["none", "top", "cap", "helmet", "crown", "bowler", "cowboy", "beanie", "
 CAMS = ["wide", "medium", "close", "aerial", "low", "ots", "insert"]
 FX = ["shake", "flash", "bang", "question", "exclaim", "stars", "dust", "sweat", "hearts", "zzz", "smoke", "splash", "lines"]
 
-RESEARCH_SYSTEM = """You research YouTube Shorts topics. Find ONE surprising, true, well-documented historical or science story
-with a clear physical cause and effect (something that can be SHOWN: a thing breaks, flies, sinks, explodes, freezes, grows...)
-and a simple everyday analogy that explains why it happened. Verify with web search: give 4-8 key facts, each with a source URL.
-Prefer stories most people have not heard. Avoid tragedies with many deaths, gore, politics, religion and living people.
-Return plain text: TOPIC, then FACTS (one per line with source), then ANALOGY, then WHY IT IS FUNNY (the absurd angle)."""
+RESEARCH_SYSTEM = """You research YouTube Shorts topics for a cartoon explainer channel whose hits are titled like
+"Why Sailors Carried X", "How One Y Stopped an Entire Army", "The Burglar Who Only Moved Furniture", "Why Perfect Z Don't Work",
+"The Town Built Around a Button", "Levels of X", "An Unstoppable X vs an Unbreakable Y".
+Find ONE true, well-documented story about a clever trick, loophole, hidden mechanism, odd job, or engineering reason
+(history, science, everyday life). It must have a physical cause and effect that can be SHOWN (something expands, breaks,
+flies, sinks, tips over, gets tricked...) and a simple everyday analogy that explains it.
+Verify with web search: give 4-8 key facts, each with a source URL. Prefer stories most people have not heard.
+Avoid tragedies with many deaths, gore, politics, religion and living people.
+Return plain text: WORKING TITLE (in the style above), TOPIC, FACTS (one per line with source), ANALOGY, THE TWIST (the satisfying
+"so that's why" payoff)."""
 
-PLAN_SYSTEM = f"""You write and direct 55-70 second vertical cartoon Shorts (3D toon world, flat 2D bean-head characters).
-Voice-over is one narrator, one steady deadpan tone, English, ~3.7 words per second (target 210-250 words total).
+PLAN_SYSTEM = f"""You write and direct 45-60 second vertical cartoon Shorts (3D toon world, flat 2D bean-head characters).
+Voice-over is one friendly, casual storyteller (like a regular guy telling a mate a wild fact), one steady tone, English,
+~3.7 words per second (target 170-220 words). Short punchy sentences. Talk to the viewer ("you") where it fits.
+The first line must make the viewer NEED the answer within 2 seconds (a question or an impossible-sounding claim).
 
 SCRIPT BEAT FORMULA (follow in order):
 1 Hook: the absurd fact in ONE line. 2 Setting: year, place, pride. 3 Action: escalate over 3-4 beats, each a little bigger.
@@ -35,6 +42,7 @@ World rules (the renderer can ONLY do these):
   prop states: {PROP_STATES}; a state starts on a word and persists into later shots until a beat sets 'intact' again.
 - bridge: deck spans x -7..7 at z -1.6..1.6; anyone placed on it stands on the deck; a river runs under it, bystanders stand at |x|>7.
 - cast: 1-3 recurring characters (+ optional crowd extras 0-14, generic). Ids are short lowercase words. colors are hex.
+  Main characters read best with pale cream skin (#f4efe6) and a distinctive patterned-colour hat; vary shirts boldly.
   hats: {HATS}. actions: {ACTIONS}. faces: {FACES}.
 - Coordinates in metres: x left/right (-8..8), z depth (-3..6), camera looks from +z toward -z. walk/run/march move along x by facing (+1 right, -1 left).
 - camera types: {CAMS}. target: "prop", "group", or "cast:<id>". side -1..1 orbits around the target (0 = front).
@@ -85,8 +93,8 @@ def run(topic_hint: str | None = None) -> dict:
 def validate(story: dict) -> list[str]:
     errs = []
     words = sum(len(b["text"].split()) for b in story["beats"])
-    if not 150 <= words <= 300:
-        errs.append(f"script is {words} words (want 210-250)")
+    if not 140 <= words <= 260:
+        errs.append(f"script is {words} words (want 170-220)")
     ids = {c["id"] for c in story["cast"]}
     for i, b in enumerate(story["beats"]):
         for a in b["actors"]:

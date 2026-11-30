@@ -8,12 +8,38 @@ const grad = (() => {
   return t;
 })();
 
+// Painterly albedo variation: soft blotches + fine brush strokes, multiplied with each part's colour.
+function makePaint(size: number, seed: number, strokes: number, dark: number, grass = false) {
+  const cv = document.createElement('canvas'); cv.width = cv.height = size; const c = cv.getContext('2d')!;
+  let s = seed; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+  c.fillStyle = '#ffffff'; c.fillRect(0, 0, size, size);
+  for (let i = 0; i < 70; i++) {
+    const x = r() * size, y = r() * size, rad = size * (0.05 + r() * 0.2); const g = c.createRadialGradient(x, y, 0, x, y, rad);
+    const v = Math.round(255 * (1 - dark * r())); g.addColorStop(0, `rgba(${v},${v - 6},${v - 14},0.5)`); g.addColorStop(1, 'rgba(255,255,255,0)');
+    c.fillStyle = g; for (const ox of [-size, 0, size]) for (const oy of [-size, 0, size]) { c.save(); c.translate(ox, oy); c.fillRect(x - rad, y - rad, rad * 2, rad * 2); c.restore(); }
+  }
+  for (let i = 0; i < strokes; i++) {
+    const x = r() * size, y = r() * size, l = size * (grass ? 0.02 + r() * 0.03 : 0.03 + r() * 0.08), a = grass ? -Math.PI / 2 + (r() - 0.5) * 0.8 : (r() - 0.5) * 0.5;
+    const v = Math.round(255 * (1 - dark * 0.8 * r())); c.strokeStyle = `rgba(${v},${v - 4},${v - 12},${0.25 + r() * 0.35})`;
+    c.lineWidth = size * (grass ? 0.004 : 0.006); c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); c.stroke();
+  }
+  const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
+}
+let paintTex: THREE.Texture | null = null;
+let groundTexs = new Map<number, THREE.Texture>();
+export function groundTex(repeat: number) {
+  let t = groundTexs.get(repeat);
+  if (!t) { t = makePaint(512, 99, 2600, 0.32, true); t.repeat.set(repeat, repeat); groundTexs.set(repeat, t); }
+  return t;
+}
 const matCache = new Map<string, THREE.Material>();
 export function toonMat(color: string, emissive = 0): THREE.Material {
   const k = color + '|' + emissive;
   let m = matCache.get(k);
   if (!m) {
-    m = new THREE.MeshToonMaterial({ color: new THREE.Color(color), gradientMap: grad,
+    if (!paintTex) paintTex = makePaint(512, 7, 900, 0.22);
+    m = new THREE.MeshToonMaterial({ color: new THREE.Color(color), gradientMap: grad, map: paintTex,
       emissive: new THREE.Color(color), emissiveIntensity: emissive });
     matCache.set(k, m);
   }
