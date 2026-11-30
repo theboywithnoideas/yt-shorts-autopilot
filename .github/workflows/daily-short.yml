@@ -8,6 +8,9 @@ on:
       topic:
         description: "Optional topic idea for the idea agent"
         required: false
+      story:
+        description: "Optional saved story to re-make, e.g. examples/pisa-story.json (skips the idea agent)"
+        required: false
       upload:
         description: "Upload to YouTube"
         type: boolean
@@ -62,9 +65,10 @@ jobs:
       - name: Run the agents (idea -> voice -> video -> publish)
         env:
           TOPIC: ${{ github.event.inputs.topic }}
+          STORY: ${{ github.event.inputs.story }}
           UPLOAD: ${{ github.event.inputs.upload }}
         run: |
-          python -m pipeline.run ${TOPIC:+--topic "$TOPIC"} $([ "$UPLOAD" = "false" ] && echo --no-upload)
+          python -m pipeline.run ${TOPIC:+--topic "$TOPIC"} ${STORY:+--story "$STORY"} $([ "$UPLOAD" = "false" ] && echo --no-upload)
 
       - name: Keep the video for 14 days
         if: always()
@@ -77,7 +81,8 @@ jobs:
           retention-days: 14
 
       - name: Remember used topics
-        if: success()
+        if: success() && github.event.inputs.story == ''
+
         run: |
           git config user.name "shorts-bot"
           git config user.email "shorts-bot@users.noreply.github.com"

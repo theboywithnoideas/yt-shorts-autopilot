@@ -42,7 +42,12 @@ def main():
     log("video:", final)
 
     # 4. publisher agent
-    meta = publisher.write_metadata(story)
+    try:
+        meta = publisher.write_metadata(story)
+    except Exception as e:  # no API key during an offline test
+        if not a.no_upload: raise
+        log("publisher: metadata skipped:", e)
+        meta = {"title": story["topic"][:90] + " #Shorts", "description": "", "tags": []}
     save_json(run_dir / "metadata.json", meta)
     vid = None
     if not a.no_upload and os.environ.get("YT_REFRESH_TOKEN"):
