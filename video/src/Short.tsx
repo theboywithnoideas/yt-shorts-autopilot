@@ -260,7 +260,7 @@ const Scene: React.FC<{ plan: Plan; f: number }> = ({ plan, f }) => {
       {world.stars || light === 'night' ? <Stars seed={plan.seed} /> : null}
       <hemisphereLight args={[L.amb, L.hemiG, L.ambI]} />
       <directionalLight position={sunPos} target-position={[c.look.x, 0, c.look.z]} color={L.sun} intensity={L.sunI} castShadow
-        shadow-mapSize={[2048, 2048]} shadow-bias={-0.0006} shadow-camera-left={-30} shadow-camera-right={30} shadow-camera-top={30} shadow-camera-bottom={-30} shadow-camera-far={120} />
+        shadow-mapSize={[1024, 1024]} shadow-bias={-0.0006} shadow-camera-left={-30} shadow-camera-right={30} shadow-camera-top={30} shadow-camera-bottom={-30} shadow-camera-far={120} />
       <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow position={[0, water ? 0.03 : 0, water ? 151 + 1 : 0]}>
         <planeGeometry args={[600, water ? 300 : 600]} />
         <meshToonMaterial color={world.ground} map={groundTex(90)} />

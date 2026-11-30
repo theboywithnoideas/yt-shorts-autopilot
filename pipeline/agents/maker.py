@@ -3,7 +3,9 @@ import os, re, subprocess, random
 from ..common import VIDEO_DIR, FPS, save_json, log
 from ..audio import sound
 
-W, H = int(os.environ.get("VIDEO_W", 1080)), int(os.environ.get("VIDEO_H", 1920))
+# Render size (GitHub's 2-core runner has no GPU): render 720x1280, upscale to 1080x1920 when muxing.
+W, H = int(os.environ.get("VIDEO_W", 720)), int(os.environ.get("VIDEO_H", 1280))
+OUT_W, OUT_H = 1080, 1920
 
 
 def _clean(w):
@@ -82,7 +84,7 @@ def render(props_path, out_mp4):
 
 def mux(video, audio, out):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-i", str(audio),
-                    "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.0:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "192k",
+                    "-map", "0:v:0", "-map", "1:a:0", "-vf", f"scale={OUT_W}:{OUT_H}:flags=lanczos", "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p", "-af", "loudnorm=I=-14:TP=-1.0:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "192k",
                     "-shortest", "-movflags", "+faststart", str(out)], check=True)
 
 
