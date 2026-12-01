@@ -44,7 +44,7 @@ def _kokoro(lines, voices, speeds):
 
 
 # ElevenLabs voices through Puter (https://docs.puter.com). Billed to the Puter account behind PUTER_AUTH_TOKEN.
-EL_NARRATOR = os.environ.get("EL_VOICE", "21m00Tcm4TlvDq8ikWAM")  # Rachel
+EL_NARRATOR = os.environ.get("EL_VOICE", "nPczCjzI2devNBz1zQrb")  # Brian (ElevenLabs premade)
 EL_MALE = ["pNInz6obpgDQGcFmaJgB", "ErXwobaYiN019PkySvjV", "TxGEqnHWrfWFTfGW9XjX", "VR6AewLTigWG4xSOukaG", "yoZ06aMxZJJ28mfd3POQ"]
 EL_FEMALE = ["EXAVITQu4vr4xnAE8H7Q", "MF3mGyEYCl7XYWbV9V6O", "AZnzlk1XvdvUeBnXmlld"]
 
@@ -155,7 +155,7 @@ def _trim(a, thr=0.008):
 NARRATOR = os.environ.get("VOICE", "am_puck")          # the one narrator voice used in every video
 NARRATOR_SPEED = float(os.environ.get("VOICE_SPEED", "1.15"))
 CHAR_SPEED = 1.1
-POOL_M = ["am_eric", "bm_george", "am_onyx", "bm_lewis", "am_liam", "am_adam"]
+POOL_M = ["am_adam", "am_eric", "bm_george", "am_onyx", "bm_lewis", "am_liam"]
 POOL_F = ["af_bella", "bf_emma", "af_nicole", "af_sky", "bf_isabella", "af_nova"]
 
 

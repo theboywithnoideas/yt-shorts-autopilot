@@ -2,6 +2,7 @@ import pathlib
 import json
 """Maker agent: turns story + voice timings into a frame-accurate shot plan, renders the 3D cartoon, mixes sound, muxes."""
 import os, re, subprocess, random
+from .. import charactergen
 from ..common import VIDEO_DIR, FPS, save_json, log
 from ..audio import sound
 
@@ -77,7 +78,7 @@ MAIN_CHARACTER = {"skin": "#f2d7b6", "shirt": "#e23b3b", "shirt2": "#f4f4f4", "o
 ROSTER = json.loads((pathlib.Path(__file__).resolve().parent.parent / "characters.json").read_text())
 
 
-def cast_from_roster(story, shots):
+def cast_from_roster(story, shots, rng, hero=True):
     """Town videos: the most on-screen cast member becomes Max (the recurring hero); the others take looks from the
     roster (gender kept); non-human members (very dark 'shadow' skins) keep their own look. Returns crowd extras."""
     seen = {}
@@ -85,8 +86,7 @@ def cast_from_roster(story, shots):
         for a in sh["actors"]:
             seen[a["id"]] = seen.get(a["id"], 0) + sh["to"] - sh["from"]
     cast = story["cast"]
-    hero = max(cast, key=lambda c: seen.get(c["id"], 0))
-    rng = random.Random(story.get("queue_topic") or story["beats"][0]["text"])
+    hero = max(cast, key=lambda c: seen.get(c["id"], 0)) if hero else None
     pool = [r for r in ROSTER if not r.get("hero")]
     rng.shuffle(pool)
     look = ("skin", "shirt", "shirt2", "outfit", "sleeves", "pants", "hair", "hairStyle", "shoes", "acc", "accColor",
@@ -95,14 +95,21 @@ def cast_from_roster(story, shots):
         if c is not hero and int(c.get("skin", "#fff")[1:3], 16) < 0x40:
             continue  # shadow / monster characters stay as written
         female = bool(c.get("dress")) or str(c.get("voice", ""))[1:2] == "f"
-        src = ROSTER[0] if c is hero else next((r for r in pool if r["female"] == female), pool[0])
-        if c is not hero:
-            pool.remove(src)
+        used = {x.get("name") for x in cast}
+        if c is hero:
+            src = ROSTER[0]
+        elif hero is not None and rng.random() < 0.65:  # town: mostly regulars from the roster, sometimes newcomers
+            src = next((r for r in pool if r["female"] == female), pool[0]); pool.remove(src)
+        else:
+            src = charactergen.generate(rng, female, used)
         for k in look:
             c.pop(k, None)
             if k in src: c[k] = src[k]
         c["dress"] = False; c["name"] = src["name"]
-    return [dict(r, id="x%d" % i) for i, r in enumerate(pool[:21])]
+    if hero is None:  # non-town block video: a crowd of brand-new faces
+        return [dict(charactergen.generate(rng, i % 2 == 1), id="x%d" % i) for i in range(21)]
+    crowd = pool[:14] + [charactergen.generate(rng, i % 2 == 1) for i in range(7)]
+    return [dict(r, id="x%d" % i) for i, r in enumerate(crowd)]
 
 
 def build_plan(story, voice):
@@ -134,17 +141,20 @@ def build_plan(story, voice):
         shots.append(shot)
     shots = split_long(shots, lines)
     town = story.get("look") == "blocky" or story["beats"][0]["text"].lower().startswith("in this town")
+    vrng = random.Random(story.get("queue_topic") or story["beats"][0]["text"])
+    # other videos: usually the cartoon style, sometimes block characters (BLOCKY_SHARE, default 30%)
+    blocky = town or vrng.random() < float(os.environ.get("BLOCKY_SHARE", "0.3"))
     for c in story["cast"]:
         c.setdefault("hatColor", "#3b3346")
-        if town:  # original blocky avatars for "In this town" videos
+        if blocky:
             c["style"] = "blocky"
     if town:  # busy town: background townsfolk in wider shots
         for sh in shots:
             if sh["camera"]["type"] in ("wide", "aerial"): sh["crowd"] = max(sh.get("crowd", 0), 12)
             elif sh["camera"]["type"] in ("medium", "low"): sh["crowd"] = max(sh.get("crowd", 0), 7)
     extras = []
-    if town and story["cast"]:
-        extras = cast_from_roster(story, shots)
+    if blocky and story["cast"]:
+        extras = cast_from_roster(story, shots, vrng, hero=town)
     return {"seed": random.randint(1, 10_000), "fps": FPS, "durationInFrames": total, "width": W, "height": H,
             "setting": story["setting"], "light": story["light"], "cast": story["cast"],
             "prop": story["prop"], "shots": shots, "extras": extras,
