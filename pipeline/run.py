@@ -39,6 +39,11 @@ def main():
     ap.add_argument("--story", help="reuse a saved story.json instead of calling the idea agent")
     a = ap.parse_args()
 
+    if not a.story and not os.environ.get("ANTHROPIC_API_KEY"):
+        sys.exit("MISSING SECRET: ANTHROPIC_API_KEY (see SETUP.md)")
+    if not a.no_upload:
+        missing = [k for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN") if not os.environ.get(k)]
+        if missing: sys.exit("MISSING SECRETS: " + ", ".join(missing) + " (see SETUP.md)")
     run_id = datetime.datetime.utcnow().strftime("%Y%m%d-%H%M%S")
     run_dir = RUNS_DIR / run_id; run_dir.mkdir(parents=True, exist_ok=True)
     log(f"run {run_id}")
