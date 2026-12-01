@@ -13,7 +13,14 @@ jobs:
       - run: pip install --extra-index-url https://download.pytorch.org/whl/cpu torch -r requirements.txt
       - uses: actions/cache@v4
         with: { path: ~/.cache/huggingface, key: hf-kokoro-v1 }
+      - name: Probe Puter TTS (test mode)
+        continue-on-error: true
+        run: |
+          curl -s -o /tmp/p.bin -w "HTTP %{http_code} %{content_type}\n" -X POST https://api.puter.com/drivers/call -H 'Content-Type: text/plain;actually=json' --data '{"interface":"puter-tts","driver":"ai-tts","test_mode":true,"method":"synthesize","args":{"text":"Hello there","provider":"elevenlabs","voice":"21m00Tcm4TlvDq8ikWAM","model":"eleven_multilingual_v2"}}'
+          head -c 300 /tmp/p.bin | strings | head -5; ls -la /tmp/p.bin
       - run: python -m pipeline.voice_sample
+        env:
+          PUTER_AUTH_TOKEN: ${{ secrets.PUTER_AUTH_TOKEN }}
       - name: Push samples to the voice-samples branch
         run: |
           git config user.name "shorts-bot"; git config user.email "actions@users.noreply.github.com"

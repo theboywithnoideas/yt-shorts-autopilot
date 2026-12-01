@@ -43,6 +43,46 @@ def _kokoro(lines, voices, speeds):
     return out
 
 
+# ElevenLabs voices through Puter (https://docs.puter.com). Billed to the Puter account behind PUTER_AUTH_TOKEN.
+EL_NARRATOR = os.environ.get("EL_VOICE", "21m00Tcm4TlvDq8ikWAM")  # Rachel
+EL_MALE = ["pNInz6obpgDQGcFmaJgB", "ErXwobaYiN019PkySvjV", "TxGEqnHWrfWFTfGW9XjX", "VR6AewLTigWG4xSOukaG", "yoZ06aMxZJJ28mfd3POQ"]
+EL_FEMALE = ["EXAVITQu4vr4xnAE8H7Q", "MF3mGyEYCl7XYWbV9V6O", "AZnzlk1XvdvUeBnXmlld"]
+
+
+def _el_voice(kokoro_voice, table):
+    if kokoro_voice == NARRATOR:
+        return EL_NARRATOR
+    if kokoro_voice not in table:
+        pool = EL_FEMALE if kokoro_voice[1] == "f" else EL_MALE
+        used = set(table.values())
+        table[kokoro_voice] = next((v for v in pool if v not in used), pool[len(table) % len(pool)])
+    return table[kokoro_voice]
+
+
+def _puter(lines, voices, speeds):
+    import json, subprocess, tempfile, urllib.request
+    token = os.environ["PUTER_AUTH_TOKEN"]
+    table, out = {}, []
+    for text, v in zip(lines, voices):
+        body = {"interface": "puter-tts", "driver": "ai-tts", "method": "synthesize", "auth_token": token,
+                "test_mode": os.environ.get("PUTER_TEST") == "1",
+                "args": {"text": text, "provider": "elevenlabs", "voice": _el_voice(v, table),
+                         "model": os.environ.get("EL_MODEL", "eleven_multilingual_v2")}}
+        req = urllib.request.Request("https://api.puter.com/drivers/call", data=json.dumps(body).encode(),
+                                     headers={"Content-Type": "text/plain;actually=json"})
+        with urllib.request.urlopen(req, timeout=120) as r:
+            data, ctype = r.read(), r.headers.get("Content-Type", "")
+        if "json" in ctype or data[:1] == b"{":
+            raise RuntimeError(f"puter tts error: {data[:300]!r}")
+        with tempfile.NamedTemporaryFile(suffix=".audio") as f:
+            f.write(data); f.flush()
+            pcm = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", f.name, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"],
+                                 check=True, capture_output=True).stdout
+        out.append((np.frombuffer(pcm, dtype=np.float32).copy(), []))
+    log(f"voice: puter/elevenlabs voices {table} narrator {EL_NARRATOR}")
+    return out
+
+
 def _voxcpm(lines, voices, speeds):
     from voxcpm import VoxCPM  # pip install voxcpm (GPU strongly recommended)
     model = VoxCPM.from_pretrained(os.environ.get("VOXCPM_MODEL", "openbmb/VoxCPM2"))
@@ -98,14 +138,21 @@ def cast_voices(cast):
 
 
 def run(beats, out_dir, cast=()):
-    engine = os.environ.get("VOICE_ENGINE", "kokoro")
+    engine = os.environ.get("VOICE_ENGINE") or "auto"
+    if engine == "auto":
+        engine = "puter" if os.environ.get("PUTER_AUTH_TOKEN") else "kokoro"
     cv = cast_voices(cast)
     lines = [b["text"] for b in beats]
     who = [b.get("speaker") or "narrator" for b in beats]
     voices = [cv.get(w, NARRATOR) for w in who]
     speeds = [NARRATOR_SPEED if v == NARRATOR else CHAR_SPEED for v in voices]
     log(f"voice: {engine}, narrator {NARRATOR}, cast {cv}, {len(lines)} lines")
-    clips = {"voxcpm": _voxcpm, "test": _test}.get(engine, _kokoro)(lines, voices, speeds)
+    try:
+        clips = {"voxcpm": _voxcpm, "test": _test, "puter": _puter}.get(engine, _kokoro)(lines, voices, speeds)
+    except Exception as e:
+        if engine != "puter": raise
+        log("voice: puter failed, using the free voice instead:", e)
+        clips = _kokoro(lines, voices, speeds)
     pieces, timings, t = [np.zeros(int(LEAD * SR), np.float32)], [], LEAD
     for (audio, toks), text, v in zip(clips, lines, voices):
         audio, cut = _trim(audio)

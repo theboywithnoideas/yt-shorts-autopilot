@@ -11,6 +11,10 @@ beats = [
     {"speaker": "kid", "text": "Wait... why does mine say three seconds?!"},
     {"speaker": "narrator", "text": "And that is when things got really, REALLY weird."},
 ]
+if os.environ.get("PUTER_AUTH_TOKEN"):
+    voice.run.__globals__["os"].environ["VOICE_ENGINE"] = "puter"
+    voice.run(beats, OUT, cast); os.replace(OUT / "voice.wav", OUT / "scene_elevenlabs.wav")
+    os.environ["VOICE_ENGINE"] = "kokoro"
 r = voice.run(beats, OUT, cast); os.replace(OUT / "voice.wav", OUT / "scene.wav")
 for v in ["am_puck", "am_fenrir", "af_heart", "bm_fable"]:
     voice.NARRATOR = v

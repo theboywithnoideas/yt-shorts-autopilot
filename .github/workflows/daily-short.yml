@@ -39,6 +39,8 @@ jobs:
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
       YT_PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}
       VOICE: ${{ vars.VOICE || 'am_puck' }}
+      VOICE_ENGINE: ${{ vars.VOICE_ENGINE || 'auto' }}
+      PUTER_AUTH_TOKEN: ${{ secrets.PUTER_AUTH_TOKEN }}
       MAX_PER_DAY: ${{ vars.MAX_PER_DAY || '6' }}
       OWN_PER_DAY: ${{ vars.OWN_PER_DAY || '1' }}
     steps:
