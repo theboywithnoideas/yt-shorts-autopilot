@@ -99,7 +99,7 @@ def _fish(text):
                                                   "latency": "normal"}).encode(),
                                  headers={"Authorization": f"Bearer {os.environ['FISH_API_KEY']}",
                                           "Content-Type": "application/json",
-                                          "model": os.environ.get("FISH_MODEL", "s1")})
+                                          "model": os.environ.get("FISH_MODEL", "s2.1-pro-free")})
     with urllib.request.urlopen(req, timeout=180) as r:
         data = r.read()
     if data[:1] == b"{":
