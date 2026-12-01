@@ -1,0 +1,593 @@
+{
+ "topic": "A steam-powered Victorian army vs an invasion force from Mars",
+ "facts": [
+  {
+   "claim": "Gravity on Mars is about 38% of Earth's, so a Martian would weigh over two and a half times more on Earth",
+   "source": "https://en.wikipedia.org/wiki/Mars"
+  },
+  {
+   "claim": "The air on Mars is less than 1% as thick as Earth's",
+   "source": "https://en.wikipedia.org/wiki/Atmosphere_of_Mars"
+  },
+  {
+   "claim": "The hand-cranked Gatling gun was invented in 1861",
+   "source": "https://en.wikipedia.org/wiki/Gatling_gun"
+  },
+  {
+   "claim": "Victorian airships and balloons were used for observation in wars of the 1800s",
+   "source": "https://en.wikipedia.org/wiki/Military_ballooning"
+  }
+ ],
+ "setting": "town",
+ "light": "golden",
+ "prop": {
+  "kind": "balloon",
+  "color": "#b5864a",
+  "color2": "#6b4a2e"
+ },
+ "cast": [
+  {
+   "id": "colonel",
+   "shirt": "#b33a3a",
+   "pants": "#2a2433",
+   "hair": "#c9a36a",
+   "hat": "top",
+   "hatColor": "#3a2a1e",
+   "height": 1.75,
+   "beard": true,
+   "glasses": true,
+   "voice": "bm_lewis",
+   "skin": "#f4efe6",
+   "dress": false
+  },
+  {
+   "id": "ada",
+   "shirt": "#6b4a2e",
+   "pants": "#3b3346",
+   "hair": "#1d1b22",
+   "hat": "bowler",
+   "hatColor": "#3a2a1e",
+   "height": 1.6,
+   "dress": true,
+   "glasses": true,
+   "voice": "bf_isabella",
+   "skin": "#f4efe6",
+   "beard": false
+  },
+  {
+   "id": "zorp",
+   "skin": "#c86a5a",
+   "shirt": "#7a3a6a",
+   "pants": "#4a2a4a",
+   "hair": "#4a2a4a",
+   "hat": "helmet",
+   "hatColor": "#c0c8d0",
+   "height": 2.0,
+   "voice": "am_onyx",
+   "beard": false,
+   "glasses": false,
+   "dress": false
+  }
+ ],
+ "beats": [
+  {
+   "text": "A steam powered Victorian army versus an alien invasion from Mars. Brass and steam versus laser beams!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "launch",
+    "on_word": "invasion"
+   },
+   "fx": [
+    {
+     "kind": "flash",
+     "on_word": "beams",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Inflate the airships! And somebody fetch my good monocle.",
+   "speaker": "colonel",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "colonel",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "determined",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:colonel",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "The Victorians have hand cranked machine guns, steam engines, and airships full of hot air.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 10,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "colonel",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "ada",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "group",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "The Martians have tech we can't even imagine. On paper, it's over.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "over",
+     "target": "cast:zorp"
+    }
+   ],
+   "actors": [
+    {
+     "id": "zorp",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "low",
+    "target": "cast:zorp",
+    "side": -0.3,
+    "push": 0.5,
+    "roll": -3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Surrender, Earth creatures!",
+   "speaker": "zorp",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "zorp",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "angry",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:zorp",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "But Ada, the army's engineer, has done her homework.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "homework",
+     "target": "cast:ada"
+    }
+   ],
+   "actors": [
+    {
+     "id": "ada",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "think",
+     "face": "smug",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:ada",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Gravity on Mars is only about thirty eight percent of ours.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "aerial",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "So a Martian on Earth suddenly weighs over two and a half times more. Every step is a workout.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "workout",
+     "target": "cast:zorp"
+    }
+   ],
+   "actors": [
+    {
+     "id": "zorp",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "walk",
+     "face": "sad",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:zorp",
+    "side": -0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Why is everything so... heavy?",
+   "speaker": "zorp",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "stars",
+     "on_word": "heavy",
+     "target": "cast:zorp"
+    }
+   ],
+   "actors": [
+    {
+     "id": "zorp",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "fall",
+     "face": "shocked",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:zorp",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "And Martian air is less than one percent as thick as ours. Our thick wet air? Total shock to the lungs.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "shock",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "insert",
+    "target": "prop",
+    "side": 0.4,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Luckily for Earth, the invaders are exhausted after one hill.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "zorp",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "sad",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "colonel",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "group",
+    "side": 0.0,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Charge! At a gentle, polite pace!",
+   "speaker": "colonel",
+   "setting": null,
+   "light": null,
+   "crowd": 10,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "Charge",
+     "target": "cast:colonel"
+    }
+   ],
+   "actors": [
+    {
+     "id": "colonel",
+     "x": 0.0,
+     "z": 3.0,
+     "action": "march",
+     "face": "determined",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "low",
+    "target": "cast:colonel",
+    "side": 0.3,
+    "push": 0.5,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Unluckily, the Victorians stop for tea every afternoon at four.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "hearts",
+     "on_word": "tea",
+     "target": "cast:ada"
+    }
+   ],
+   "actors": [
+    {
+     "id": "colonel",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "ada",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "group",
+    "side": -0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Which gives the Martians just enough time to rest.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "zzz",
+     "on_word": "rest",
+     "target": "cast:zorp"
+    }
+   ],
+   "actors": [
+    {
+     "id": "zorp",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:zorp",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Fine. One cup. Then we invade.",
+   "speaker": "zorp",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": {
+    "state": "intact",
+    "on_word": "cup"
+   },
+   "fx": [],
+   "actors": [
+    {
+     "id": "zorp",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "idle",
+     "face": "happy",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "ada",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "group",
+    "side": 0.0,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "Steampunk Army vs an Invasion From Mars",
+  "description": "Brass, steam and hand-cranked guns against alien tech should be a wipeout. But Mars has 38% of Earth's gravity, so on Earth every Martian suddenly weighs more than twice as much.\n\nSources:\nhttps://en.wikipedia.org/wiki/Mars\nhttps://en.wikipedia.org/wiki/Atmosphere_of_Mars\nhttps://en.wikipedia.org/wiki/Gatling_gun\n\n#versus #steampunk #mars #shorts",
+  "tags": [
+   "steampunk vs aliens",
+   "who would win",
+   "victorian army",
+   "martian invasion",
+   "mars gravity",
+   "versus battle",
+   "alien invasion",
+   "steampunk",
+   "sci fi battle",
+   "cartoon battle"
+  ]
+ },
+ "queue_topic": "A Steampunk Victorian army vs. an alien invasion force from Mars."
+}

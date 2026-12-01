@@ -1,0 +1,556 @@
+{
+ "topic": "How long you could survive trapped in a giant flat-pack furniture store during a robot uprising",
+ "facts": [
+  {
+   "claim": "In 2018, researchers' robots took about 20 minutes to assemble a flat-pack chair",
+   "source": "https://www.science.org/doi/10.1126/scirobotics.aat6385"
+  },
+  {
+   "claim": "A person can survive about three days without water but around three weeks without food",
+   "source": "https://en.wikipedia.org/wiki/Dehydration"
+  },
+  {
+   "claim": "Many robots still struggle with tasks humans find easy, like grasping odd objects and handling clutter (Moravec's paradox)",
+   "source": "https://en.wikipedia.org/wiki/Moravec%27s_paradox"
+  }
+ ],
+ "setting": "town",
+ "light": "day",
+ "prop": {
+  "kind": "crates",
+  "color": "#3a5aa8",
+  "color2": "#ffcc33"
+ },
+ "cast": [
+  {
+   "id": "tess",
+   "shirt": "#ffcc33",
+   "pants": "#3a5aa8",
+   "hair": "#6b4a2e",
+   "hat": "cap",
+   "hatColor": "#3a5aa8",
+   "height": 1.6,
+   "dress": true,
+   "voice": "af_sarah",
+   "skin": "#f4efe6",
+   "beard": false,
+   "glasses": false
+  },
+  {
+   "id": "bot",
+   "skin": "#c0c8d0",
+   "shirt": "#8a8f9a",
+   "pants": "#5a5f6a",
+   "hair": "#c0c8d0",
+   "hat": "helmet",
+   "hatColor": "#e04848",
+   "height": 1.9,
+   "voice": "am_michael",
+   "beard": false,
+   "glasses": false,
+   "dress": false
+  }
+ ],
+ "beats": [
+  {
+   "text": "The robots have risen up. And you're trapped inside a giant flat pack furniture store. How long do you last?",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "wobble",
+    "on_word": "risen"
+   },
+   "fx": [
+    {
+     "kind": "shake",
+     "on_word": "risen",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Human detected. Please proceed to the exit.",
+   "speaker": "bot",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "Human",
+     "target": "cast:bot"
+    }
+   ],
+   "actors": [
+    {
+     "id": "bot",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "angry",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:bot",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Good news first. This place has everything. Beds, blankets, and a whole warehouse of snacks.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "hearts",
+     "on_word": "snacks",
+     "target": "cast:tess"
+    }
+   ],
+   "actors": [
+    {
+     "id": "tess",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Food could last you weeks. Humans can go about three weeks without eating.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "tess",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:tess",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Water is the real clock. About three days without it. Luckily, there's a café with taps and a lot of fizzy drinks.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "splash",
+     "on_word": "Water",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "insert",
+    "target": "prop",
+    "side": 0.4,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "And the maze layout? Perfect for hiding. Even humans get lost in here.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "maze",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "aerial",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Where... is... the... exit?",
+   "speaker": "bot",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "exit",
+     "target": "cast:bot"
+    }
+   ],
+   "actors": [
+    {
+     "id": "bot",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "walk",
+     "face": "confused",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:bot",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": -3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Robots are amazing at math, but weirdly bad at things toddlers find easy. Like grabbing messy stuff.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "messy",
+     "target": "cast:bot"
+    }
+   ],
+   "actors": [
+    {
+     "id": "bot",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "confused",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:bot",
+    "side": -0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Then Tess finds the ultimate weapon. A flat pack wardrobe. With instructions.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "stars",
+     "on_word": "weapon",
+     "target": "cast:tess"
+    }
+   ],
+   "actors": [
+    {
+     "id": "tess",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "low",
+    "target": "cast:tess",
+    "side": 0.3,
+    "push": 0.5,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Hey robot. Bet you can't build this.",
+   "speaker": "tess",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "tess",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:tess",
+    "side": -0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "In twenty eighteen, real robots took about twenty minutes to put together one chair. One!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "bot",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "think",
+     "face": "confused",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "tess",
+     "x": -2.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "laughing",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "group",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Error. Too many tiny screws. Where is part F?",
+   "speaker": "bot",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "collapse",
+    "on_word": "screws"
+   },
+   "fx": [
+    {
+     "kind": "bang",
+     "on_word": "screws",
+     "target": ""
+    },
+    {
+     "kind": "stars",
+     "on_word": "screws",
+     "target": "cast:bot"
+    }
+   ],
+   "actors": [
+    {
+     "id": "bot",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "panic",
+     "face": "angry",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:bot",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Luckily, every robot in the store is now stuck building furniture forever.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 6,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "bot",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "sad",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "group",
+    "side": 0.0,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Unluckily, so is Tess. She can't find the exit either.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "night",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "zzz",
+     "on_word": "exit",
+     "target": "cast:tess"
+    }
+   ],
+   "actors": [
+    {
+     "id": "tess",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "walk",
+     "face": "sad",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Day forty. I live here now.",
+   "speaker": "tess",
+   "setting": null,
+   "light": "night",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "tess",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:tess",
+    "side": 0.2,
+    "push": 0.5,
+    "roll": 0.0,
+    "glide": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "Surviving a Robot Uprising in a Furniture Store",
+  "description": "Beds, snacks and a café with taps: you could last weeks. And your best weapon is a flat-pack wardrobe, because real robots took about twenty minutes to build a single chair.\n\nSources:\nhttps://www.science.org/doi/10.1126/scirobotics.aat6385\nhttps://en.wikipedia.org/wiki/Moravec%27s_paradox\n\n#survival #robots #whatif #shorts",
+  "tags": [
+   "robot uprising",
+   "how long could you survive",
+   "furniture store survival",
+   "robots assembling furniture",
+   "moravec paradox",
+   "survival scenario",
+   "what if",
+   "robots vs humans",
+   "funny survival",
+   "cartoon story"
+  ]
+ },
+ "queue_topic": "How long could you survive trapped inside an IKEA during a massive robot uprising?"
+}

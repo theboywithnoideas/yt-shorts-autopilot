@@ -1,0 +1,593 @@
+{
+ "topic": "1,000 samurai vs a horde of 100,000 sprinting zombies",
+ "facts": [
+  {
+   "claim": "Early samurai were mounted archers first; the bow was their main weapon before the sword",
+   "source": "https://en.wikipedia.org/wiki/Samurai"
+  },
+  {
+   "claim": "Japanese castles were built on steep curved stone bases designed to be very hard to climb",
+   "source": "https://en.wikipedia.org/wiki/Japanese_castle"
+  },
+  {
+   "claim": "Samurai armour was made of many small laced scales (lamellar), light and flexible",
+   "source": "https://en.wikipedia.org/wiki/Japanese_armour"
+  }
+ ],
+ "setting": "castle",
+ "light": "golden",
+ "prop": {
+  "kind": "wall",
+  "color": "#d8d0c0",
+  "color2": "#3a3a44"
+ },
+ "cast": [
+  {
+   "id": "kenji",
+   "shirt": "#b33a3a",
+   "pants": "#2a2a33",
+   "hair": "#1d1b22",
+   "hat": "helmet",
+   "hatColor": "#2a2a33",
+   "height": 1.7,
+   "beard": true,
+   "voice": "am_adam",
+   "skin": "#f4efe6",
+   "glasses": false,
+   "dress": false
+  },
+  {
+   "id": "aiko",
+   "shirt": "#3a5a9a",
+   "pants": "#2a2a33",
+   "hair": "#1d1b22",
+   "hat": "bun",
+   "hatColor": "#1d1b22",
+   "height": 1.6,
+   "dress": true,
+   "voice": "af_kore",
+   "skin": "#f4efe6",
+   "beard": false,
+   "glasses": false
+  },
+  {
+   "id": "zed",
+   "skin": "#a9cf8f",
+   "shirt": "#8a8a8a",
+   "pants": "#5b4a3a",
+   "hair": "#3a2a1e",
+   "hat": "none",
+   "height": 1.7,
+   "voice": "am_onyx",
+   "hatColor": "#3b3346",
+   "beard": false,
+   "glasses": false,
+   "dress": false
+  }
+ ],
+ "beats": [
+  {
+   "text": "One thousand samurai versus one hundred thousand zombies. And these zombies sprint!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 14,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "flash",
+     "on_word": "sprint",
+     "target": ""
+    },
+    {
+     "kind": "shake",
+     "on_word": "sprint",
+     "target": ""
+    }
+   ],
+   "actors": [
+    {
+     "id": "kenji",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "determined",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "aiko",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "determined",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "low",
+    "target": "group",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "A hundred to one. Good. Fewer to share the glory.",
+   "speaker": "kenji",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "kenji",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:kenji",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "You'd think it's all about the sword. But the samurai's first weapon was actually the bow.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "bow",
+     "target": "cast:aiko"
+    }
+   ],
+   "actors": [
+    {
+     "id": "aiko",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "determined",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:aiko",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Arrows away!",
+   "speaker": "aiko",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "lines",
+     "on_word": "away",
+     "target": "cast:aiko"
+    }
+   ],
+   "actors": [
+    {
+     "id": "aiko",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "angry",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "low",
+    "target": "cast:aiko",
+    "side": -0.2,
+    "push": 0.5,
+    "roll": -3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Thousands of arrows rain down. The front runners drop. But they keep coming.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 14,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "bang",
+     "on_word": "drop",
+     "target": ""
+    }
+   ],
+   "actors": [
+    {
+     "id": "zed",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "run",
+     "face": "angry",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "group",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Brains! Fast brains!",
+   "speaker": "zed",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "zed",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "run",
+     "face": "angry",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:zed",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Then swords. Samurai armour is made of tiny laced plates, light enough to fight for hours.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "stars",
+     "on_word": "swords",
+     "target": "cast:zed"
+    }
+   ],
+   "actors": [
+    {
+     "id": "kenji",
+     "x": 0.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "angry",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "zed",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "fall",
+     "face": "shocked",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "group",
+    "side": -0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "But a hundred to one is a LOT. Fast zombies don't get tired.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 14,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "tired",
+     "target": "cast:kenji"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "aerial",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Fall back! To the castle!",
+   "speaker": "kenji",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "castle",
+     "target": "cast:kenji"
+    }
+   ],
+   "actors": [
+    {
+     "id": "kenji",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "run",
+     "face": "scared",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:kenji",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": -4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Luckily, Japanese castles sit on giant stone bases that curve outward. Built so nobody can climb them.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "grow",
+    "on_word": "curve"
+   },
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": -0.3,
+    "push": 0.5,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "So the zombies pile up, climbing over each other into a tower of bodies.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 14,
+   "prop_state": {
+    "state": "wobble",
+    "on_word": "pile"
+   },
+   "fx": [
+    {
+     "kind": "dust",
+     "on_word": "pile",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Unluckily for them, a pile of zombies on a curved wall is basically a slide.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "collapse",
+    "on_word": "slide"
+   },
+   "fx": [
+    {
+     "kind": "shake",
+     "on_word": "slide",
+     "target": ""
+    },
+    {
+     "kind": "dust",
+     "on_word": "slide",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "insert",
+    "target": "prop",
+    "side": 0.4,
+    "push": 0.4,
+    "roll": 5.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Wheee! Wait, no!",
+   "speaker": "zed",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "stars",
+     "on_word": "Wheee",
+     "target": "cast:zed"
+    }
+   ],
+   "actors": [
+    {
+     "id": "zed",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "fall",
+     "face": "shocked",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:zed",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "So the samurai win, with stone walls, sharp arrows, and a really good slide.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "night",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "hearts",
+     "on_word": "win",
+     "target": "cast:aiko"
+    }
+   ],
+   "actors": [
+    {
+     "id": "kenji",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "aiko",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "low",
+    "target": "group",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Same time tomorrow?",
+   "speaker": "aiko",
+   "setting": null,
+   "light": "night",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "aiko",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:aiko",
+    "side": 0.2,
+    "push": 0.5,
+    "roll": 0.0,
+    "glide": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "1,000 Samurai vs 100,000 Fast Zombies",
+  "description": "The samurai's first weapon wasn't the sword, it was the bow. And Japanese castles sit on curved stone bases designed so nobody can climb them, which turns a pile of zombies into a slide.\n\nSources:\nhttps://en.wikipedia.org/wiki/Samurai\nhttps://en.wikipedia.org/wiki/Japanese_castle\n\n#versus #samurai #zombies #shorts",
+  "tags": [
+   "samurai vs zombies",
+   "who would win",
+   "fast zombies",
+   "japanese castle",
+   "samurai facts",
+   "versus battle",
+   "zombie horde",
+   "history vs zombies",
+   "samurai archery",
+   "cartoon battle"
+  ]
+ },
+ "queue_topic": "1,000 Samurai vs. a horde of 100,000 World War Z fast zombies."
+}

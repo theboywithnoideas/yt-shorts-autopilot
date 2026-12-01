@@ -1,0 +1,529 @@
+{
+ "topic": "How Venus flytraps count touches before snapping shut",
+ "facts": [
+  {
+   "claim": "A Venus flytrap's trap only closes if its trigger hairs are touched twice within about 20 seconds",
+   "source": "https://en.wikipedia.org/wiki/Venus_flytrap"
+  },
+  {
+   "claim": "After five touches the trap starts producing digestive enzymes",
+   "source": "https://www.cell.com/current-biology/fulltext/S0960-9822(15)01548-0"
+  },
+  {
+   "claim": "The trap can shut in about a tenth of a second, one of the fastest movements in the plant world",
+   "source": "https://en.wikipedia.org/wiki/Venus_flytrap"
+  },
+  {
+   "claim": "Venus flytraps grow wild only in a small area of the Carolinas in the USA",
+   "source": "https://en.wikipedia.org/wiki/Venus_flytrap"
+  }
+ ],
+ "setting": "countryside",
+ "light": "day",
+ "prop": {
+  "kind": "giant_tree",
+  "color": "#6ab84a",
+  "color2": "#c83a3a"
+ },
+ "cast": [
+  {
+   "id": "buzz",
+   "skin": "#5a5a65",
+   "shirt": "#3a7a5a",
+   "pants": "#2a2a33",
+   "hair": "#2a2a33",
+   "hat": "none",
+   "height": 1.1,
+   "glasses": true,
+   "voice": "am_eric",
+   "hatColor": "#3b3346",
+   "beard": false,
+   "dress": false
+  },
+  {
+   "id": "trappy",
+   "skin": "#8ac74a",
+   "shirt": "#c83a3a",
+   "pants": "#5a9a2a",
+   "hair": "#5a9a2a",
+   "hat": "crown",
+   "hatColor": "#c83a3a",
+   "height": 1.6,
+   "dress": true,
+   "voice": "af_bella",
+   "beard": false,
+   "glasses": false
+  }
+ ],
+ "beats": [
+  {
+   "text": "A Venus flytrap can count. And if it loses count, it goes hungry!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "wobble",
+    "on_word": "count"
+   },
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "count",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Come closer, little snack.",
+   "speaker": "trappy",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "trappy",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:trappy",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Inside each trap are tiny trigger hairs. Touch one, and nothing happens. Yet.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "Yet",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "insert",
+    "target": "prop",
+    "side": 0.4,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Why wait? Because closing costs a lot of energy, and a raindrop isn't dinner.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "splash",
+     "on_word": "raindrop",
+     "target": ""
+    }
+   ],
+   "actors": [
+    {
+     "id": "trappy",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "think",
+     "face": "neutral",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:trappy",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "So the trap counts. One touch... it remembers. Two touches within about twenty seconds... snap!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "collapse",
+    "on_word": "snap"
+   },
+   "fx": [
+    {
+     "kind": "bang",
+     "on_word": "snap",
+     "target": ""
+    },
+    {
+     "kind": "shake",
+     "on_word": "snap",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": -0.4,
+    "push": 0.5,
+    "roll": -4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "It shuts in about a tenth of a second. Faster than you can blink.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "blink",
+     "target": "cast:buzz"
+    }
+   ],
+   "actors": [
+    {
+     "id": "buzz",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "shocked",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:buzz",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Hey! I was just looking!",
+   "speaker": "buzz",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "looking",
+     "target": "cast:buzz"
+    }
+   ],
+   "actors": [
+    {
+     "id": "buzz",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "panic",
+     "face": "scared",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:buzz",
+    "side": -0.2,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "But the trap still isn't sure. Maybe it grabbed a stick. So it keeps counting.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "intact",
+    "on_word": "sure"
+   },
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "medium",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Every time the bug struggles and hits a hair, that's another count.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "lines",
+     "on_word": "struggles",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "insert",
+    "target": "prop",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "At five touches, it knows. Real food. Time to make digestive juices.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "hearts",
+     "on_word": "food",
+     "target": "cast:trappy"
+    }
+   ],
+   "actors": [
+    {
+     "id": "trappy",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "happy",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:trappy",
+    "side": -0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "So the more you wiggle, the faster you get eaten.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "buzz",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "shiver",
+     "face": "scared",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:buzz",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Wait, so I just... don't move?",
+   "speaker": "buzz",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "move",
+     "target": "cast:buzz"
+    }
+   ],
+   "actors": [
+    {
+     "id": "buzz",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "confused",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:buzz",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Luckily, a still bug can sometimes wiggle out of a trap that never got its count.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "wobble",
+    "on_word": "wiggle"
+   },
+   "fx": [
+    {
+     "kind": "stars",
+     "on_word": "out",
+     "target": "cast:buzz"
+    }
+   ],
+   "actors": [
+    {
+     "id": "buzz",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "run",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Unluckily, flytraps only grow wild in one small corner of the Carolinas. So now you know where not to land.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "Carolinas",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "aerial",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Noted. Never visiting North Carolina.",
+   "speaker": "buzz",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "buzz",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:buzz",
+    "side": -0.3,
+    "push": 0.5,
+    "roll": 0.0,
+    "glide": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "Why Venus Flytraps Count Before They Bite",
+  "description": "Touch one hair and nothing happens. Touch two within about twenty seconds and it snaps shut in a tenth of a second. At five touches it starts digesting, so the more you wiggle, the faster you're dinner.\n\nSources:\nhttps://en.wikipedia.org/wiki/Venus_flytrap\nhttps://www.cell.com/current-biology/fulltext/S0960-9822(15)01548-0\n\n#plants #science #nature #shorts",
+  "tags": [
+   "venus flytrap",
+   "how venus flytraps work",
+   "flytrap counting",
+   "carnivorous plants",
+   "plant science",
+   "nature facts",
+   "how it works",
+   "biology explained",
+   "plant facts",
+   "science shorts"
+  ]
+ },
+ "queue_topic": "How Venus flytraps count to two before snapping shut so they don't waste energy on raindrops."
+}
