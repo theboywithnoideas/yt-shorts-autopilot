@@ -1,0 +1,20 @@
+{"voices": {"narrator": "bf322df2096a46f18c579d0baa36f41d", "cent": "536d3a5e000945adb7038665781a4aca", "sarge": "274434b3256f4e4cb35f8fc9fd54c1b8"},
+ "speed": {"narrator": 1.12, "cent": 1.05, "sarge": 1.05},
+ "lines": [
+  ["narrator", "excited", "Ten thousand Roman soldiers versus forty modern Marines. Unlimited ammo. Who wins?"],
+  ["cent", "confident", "Ten thousand of us? Forty of them? This will take five minutes."],
+  ["narrator", "serious", "But Marine rifles hit targets half a kilometre away."],
+  ["narrator", "sarcastic", "The Romans' best long-range weapon? A spear you throw thirty metres."],
+  ["narrator", "worried", "So that's a five hundred metre walk... straight into gunfire."],
+  ["cent", "shouting", "Testudo! Shields up!"],
+  ["narrator", "excited", "The famous turtle formation stopped arrows and rocks. Against rifle rounds? It's wood and leather."],
+  ["sarge", "nervous", "Sir... they're still coming."],
+  ["narrator", "impressed", "Because legionaries were machines. Thirty kilometres in five hours. In armour."],
+  ["narrator", "excited", "And here's the twist. The ammo is unlimited. The Marines are not."],
+  ["narrator", "serious", "Ten thousand men don't need to win one fight. They just need to keep coming. All night long."],
+  ["narrator", "confident", "So the Marines do what soldiers always do. They dig in, behind a wall."],
+  ["narrator", "excited", "Rifles beat shields. Walls beat tired legs."],
+  ["narrator", "relieved", "By sunrise, the legion has had enough. And it marches home."],
+  ["cent", "sighing", "Fine. You win. So how do I join your legion?"],
+  ["sarge", "amused", "Easy. Do you like crayons?"]
+ ]}

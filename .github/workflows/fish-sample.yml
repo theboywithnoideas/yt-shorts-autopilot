@@ -4,6 +4,8 @@ on:
     inputs:
       script:
         required: false
+      args:
+        required: false
 permissions:
   contents: write
 jobs:
@@ -11,7 +13,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python tools/${{ inputs.script || 'fish_sample.py' }}
+      - run: pip install -q faster-whisper
+        if: inputs.script == 'voice_takes.py'
+      - run: python tools/${{ inputs.script || 'fish_sample.py' }} ${{ inputs.args }}
         env:
           FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
           DIGITAL_MAKER_API_KEY: ${{ secrets.DIGITAL_MAKER_API_KEY }}
