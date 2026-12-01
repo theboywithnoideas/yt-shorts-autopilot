@@ -84,6 +84,61 @@ def score(dur, rng, silence=()):
     return out / (np.max(np.abs(out)) or 1)
 
 
+def bell(f, d=1.4):
+    t = _t(d); return (np.sin(2 * np.pi * f * t) + .4 * np.sin(2 * np.pi * f * 2.76 * t) * np.exp(-t * 6)) * np.exp(-t * 2.2) * np.minimum(1, t / .003)
+def pizz(f, d=0.35):
+    t = _t(d); return _lp(sum(np.sin(2 * np.pi * f * k * t) / k for k in range(1, 7)) * np.exp(-t * 14) * np.minimum(1, t / .002), 3500)
+def tick(hi=True):
+    n = int(0.04 * SR); return _bp(np.random.randn(n), 2500 if hi else 1600, 6000 if hi else 3500) * _env(n, .001, .015)
+
+
+def town_score(dur, rng, silence=()):
+    """Original mysterious-but-playful loop for "In this town" videos: pizzicato bass walk, music-box melody,
+    clock ticks and a soft minor pad (harmonic minor, ~100 bpm)."""
+    out = np.zeros(int(dur * SR) + SR)
+    bpm = rng.choice([92, 98, 104]); beat = 60 / bpm
+    root = 45 + rng.choice([0, 2, 5])            # A, B or D minor
+    hm = [0, 2, 3, 5, 7, 8, 11]
+    prog = [0, 5, 3, 4] if rng.random() < 0.5 else [0, 3, 5, 4]
+    motif = [rng.choice([0, 2, 4, 7]) for _ in range(6)]
+    bar, b = 4 * beat, 0
+    while b * bar < dur:
+        deg = prog[b % 4]; t0 = b * bar
+        chord = [root + 12 + hm[(deg + i) % 7] + 12 * ((deg + i) // 7) for i in (0, 2, 4)]
+        _add(out, pad([hz(m) for m in chord], bar + 0.3), t0, 0.1)
+        for k in range(4):  # staccato bass walk on every beat
+            m = root - 12 + hm[(deg + (0, 4, 2, 4)[k]) % 7]
+            _add(out, pizz(hz(m)), t0 + k * beat, 0.55)
+        for k in range(8):  # clock ticks
+            _add(out, tick(k % 2 == 0), t0 + k * beat / 2, 0.05)
+        if b >= 1:  # music-box melody, sparse
+            for i, st in enumerate(motif):
+                if (b + i) % 3 == 2 and rng.random() < 0.5: continue
+                m = root + 36 + hm[(deg + st) % 7] + 12 * ((deg + st) // 7)
+                _add(out, bell(hz(m)), t0 + i * beat * 2 / 3, 0.16)
+        b += 1
+    g = np.ones_like(out)
+    for s_, e in silence:
+        i, j = int(s_ * SR), int(e * SR); g[i:j] = 0
+        r = int(0.4 * SR); g[j:j + r] = np.linspace(0, 1, len(g[j:j + r]))
+    out *= _lp(g, 30) if len(silence) else 1
+    out[:int(0.5 * SR)] *= np.linspace(0, 1, int(0.5 * SR))
+    fade = int(1.2 * SR); n = int(dur * SR)
+    out = out[:n]; out[-fade:] *= np.linspace(1, 0, fade)
+    return out / (np.max(np.abs(out)) or 1)
+
+
+def music_file(path, dur):
+    """A licensed track the owner dropped in assets/music/ (looped and faded to the video length)."""
+    import subprocess
+    pcm = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(path), "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"],
+                         check=True, capture_output=True).stdout
+    a = np.frombuffer(pcm, dtype=np.float32); n = int(dur * SR)
+    a = np.tile(a, n // max(1, len(a)) + 1)[:n].astype(np.float64)
+    fade = int(1.2 * SR); a[-fade:] *= np.linspace(1, 0, fade)
+    return a / (np.max(np.abs(a)) or 1)
+
+
 # ---------------- sfx ----------------
 def noise(d): return np.random.randn(int(d * SR))
 def whoosh(d=0.35):
@@ -162,7 +217,17 @@ def make(plan, voice, out_dir):
             t = sh["from"] / fps
             while t < sh["to"] / fps:
                 _add(sfx, step(), t, 0.25 if marchers[0]["action"] == "march" else 0.12); t += 1 / rate
-    music = score(dur, rng, silence)
+    town = plan.get("town")
+    if town:  # snappy explainer-style SFX: a pop on every new shot, a ding on the hook
+        _add(sfx, twinkle(), 0.15, 0.5)
+        for i, sh in enumerate(plan["shots"][1:], 1):
+            _add(sfx, pop(), sh["from"] / fps, 0.35)
+    import pathlib
+    track = pathlib.Path(__file__).resolve().parent.parent.parent / "assets" / "music" / ("town.mp3" if town else "default.mp3")
+    if track.exists():
+        music = music_file(track, dur)
+    else:
+        music = town_score(dur, rng, silence) if town else score(dur, rng, silence)
 
     # sidechain duck under the voice
     envv = np.abs(voice_t); k = int(0.08 * SR)

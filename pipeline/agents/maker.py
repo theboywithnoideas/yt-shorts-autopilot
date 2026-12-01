@@ -157,7 +157,7 @@ def build_plan(story, voice):
         extras = cast_from_roster(story, shots, vrng, hero=town)
     return {"seed": random.randint(1, 10_000), "fps": FPS, "durationInFrames": total, "width": W, "height": H,
             "setting": story["setting"], "light": story["light"], "cast": story["cast"],
-            "prop": story["prop"], "shots": shots, "extras": extras,
+            "prop": story["prop"], "shots": shots, "extras": extras, "town": town,
             "captions": build_captions(story, voice) if os.environ.get("CAPTIONS", "1") != "0" else []}
 
 
