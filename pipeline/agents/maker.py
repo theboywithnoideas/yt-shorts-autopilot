@@ -107,7 +107,7 @@ def build_plan(story, voice):
             c["style"] = "blocky"
             h = sum(map(ord, c["id"]))
             c.setdefault("outfit", ["plain", "trim", "jacket", "twotone", "plaid", "stripes"][h % 6])
-            c.setdefault("hairStyle", ["swoop", "long" if c.get("dress") else "slick", "messy", "swoop"][h % 4])
+            c.setdefault("hairStyle", ["swoop", "long" if c.get("dress") else "slick", "spiky", "curly", "swoop", "long" if c.get("dress") else "messy"][h % 6])
             if c["outfit"] != "plain" and not c.get("shirt2"):
                 c["shirt2"] = ["#2b2b6e", "#e8e8e8", "#1d1d24", "#c9d3e0", "#f3c623"][h % 5]
     if town:  # busy town: background townsfolk in wider shots
