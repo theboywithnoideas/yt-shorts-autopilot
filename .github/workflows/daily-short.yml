@@ -42,6 +42,7 @@ jobs:
       VOICE_ENGINE: ${{ vars.VOICE_ENGINE || 'auto' }}
       PUTER_AUTH_TOKEN: ${{ secrets.PUTER_AUTH_TOKEN }}
       FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
+      HOLD_TOWN: ${{ vars.HOLD_TOWN || '1' }}
       NARRATOR_ENGINE: ${{ vars.NARRATOR_ENGINE || 'chatterbox' }}
       CHATTERBOX_PY: /tmp/cb/bin/python
       MAX_PER_DAY: ${{ vars.MAX_PER_DAY || '6' }}
