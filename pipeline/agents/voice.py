@@ -92,10 +92,30 @@ def _decode(data):
 FISH_TOWN_VOICE = os.environ.get("FISH_TOWN_VOICE", "5355e61fa47849b4bac5a3417837eb58")
 
 
-def _fish(text):
+# Fish Official voices (licensed by fish.audio for use in generated content).
+FISH_ADRIAN, FISH_ETHAN, FISH_CALEB = "bf322df2096a46f18c579d0baa36f41d", "536d3a5e000945adb7038665781a4aca", "274434b3256f4e4cb35f8fc9fd54c1b8"
+
+
+def _fish_cast(who, cast, town):
+    """Speaker id -> fish voice id. Narrator: Adrian (town keeps its own voice); male characters: Ethan, then Caleb.
+    A story can set FISH_CAST='{"narrator": id, "<cast id>": id}'. FISH_VOICES=0 turns this off."""
+    import json
+    if not os.environ.get("FISH_API_KEY") or os.environ.get("FISH_VOICES") == "0":
+        return {}
+    if os.environ.get("FISH_CAST"):
+        return json.loads(os.environ["FISH_CAST"])
+    out = {} if town else {"narrator": FISH_ADRIAN}  # town narrator already uses fish above
+    pool = [FISH_ETHAN, FISH_CALEB]
+    for c in cast:
+        if not c.get("dress") and pool and c["id"] in who:
+            out[c["id"]] = pool.pop(0)
+    return out
+
+
+def _fish(text, ref=None):
     import json, urllib.request
     req = urllib.request.Request("https://api.fish.audio/v1/tts",
-                                 data=json.dumps({"text": text, "reference_id": FISH_TOWN_VOICE, "format": "mp3",
+                                 data=json.dumps({"text": text, "reference_id": ref or FISH_TOWN_VOICE, "format": "mp3",
                                                   "latency": "normal"}).encode(),
                                  headers={"Authorization": f"Bearer {os.environ['FISH_API_KEY']}",
                                           "Content-Type": "application/json",
@@ -227,6 +247,16 @@ def run(beats, out_dir, cast=(), town=False):
             log(f"voice: narrator lines by {alt}")
         except Exception as e:
             log(f"voice: {alt} failed, keeping {engine} narrator:", e)
+    fc = _fish_cast(who, cast, town) if engine != "test" else {}
+    if fc:
+        try:
+            idx = [i for i, w in enumerate(who) if w in fc]
+            got = [_fish(lines[i], fc[who[i]]) for i in idx]  # all or nothing, so voices never switch mid-video
+            for i, a in zip(idx, got):
+                clips[i] = (a, [])
+            log(f"voice: {len(idx)} lines by fish.audio {fc}")
+        except Exception as e:  # keep whatever voice each line already has
+            log("voice: fish.audio failed, keeping the other voices:", e)
     pieces, timings, t = [np.zeros(int(LEAD * SR), np.float32)], [], LEAD
     for (audio, toks), text, v in zip(clips, lines, voices):
         audio, cut = _trim(audio)
