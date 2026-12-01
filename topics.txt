@@ -1,6 +1,5 @@
 # Topic queue: one per line, top first. The idea agent uses these before inventing its own. Lines starting with # are ignored.
 In this town, you pay for groceries using memories instead of money—and the poorest people have completely forgotten who they are.
-How noise-canceling headphones actually erase sound waves before they hit your eardrum.
 How to survive if all electricity on Earth permanently shut off in the next 10 seconds.
 A Cybernetic Gorilla vs. a full-grown Tyrannosaurus Rex in the middle of Times Square.
 In this town, every resident is assigned a shadow that moves independently and judges their moral choices.
