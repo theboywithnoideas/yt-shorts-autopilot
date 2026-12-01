@@ -17,11 +17,21 @@ def _norm_words(text):
     return [w for w in re.findall(r"[A-Za-z0-9'’\-]+", text)]
 
 
-def _kokoro(lines, voice, speed):
+_PIPES = {}
+
+
+def _kpipe(lang):
     from kokoro import KPipeline
-    pipe = KPipeline(lang_code=voice[0] if voice[0] in "ab" else "a")
+    if lang not in _PIPES:
+        base = next(iter(_PIPES.values()), None)
+        _PIPES[lang] = KPipeline(lang_code=lang, model=base.model if base else True)
+    return _PIPES[lang]
+
+
+def _kokoro(lines, voices, speeds):
     out = []
-    for text in lines:
+    for text, voice, speed in zip(lines, voices, speeds):
+        pipe = _kpipe(voice[0] if voice[0] in "ab" else "a")
         chunks, toks, t0 = [], [], 0.0
         for res in pipe(text, voice=voice, speed=speed):
             audio = res.audio.cpu().numpy() if hasattr(res.audio, "cpu") else np.asarray(res.audio)
@@ -33,7 +43,7 @@ def _kokoro(lines, voice, speed):
     return out
 
 
-def _voxcpm(lines, voice, speed):
+def _voxcpm(lines, voices, speeds):
     from voxcpm import VoxCPM  # pip install voxcpm (GPU strongly recommended)
     model = VoxCPM.from_pretrained(os.environ.get("VOXCPM_MODEL", "openbmb/VoxCPM2"))
     out = []
@@ -48,7 +58,7 @@ def _voxcpm(lines, voice, speed):
     return out
 
 
-def _test(lines, voice, speed):
+def _test(lines, voices, speeds):
     """Offline stand-in (no model download): syllable-shaped babble at 3.7 words/s so timing and mixing can be tested."""
     out, rng = [], np.random.default_rng(1)
     for text in lines:
@@ -68,15 +78,36 @@ def _trim(a, thr=0.008):
     return a[s:e], s / SR
 
 
-def run(beats, out_dir):
+NARRATOR = os.environ.get("VOICE", "am_puck")          # the one narrator voice used in every video
+NARRATOR_SPEED = float(os.environ.get("VOICE_SPEED", "1.15"))
+CHAR_SPEED = 1.1
+POOL_M = ["am_eric", "bm_george", "am_onyx", "bm_lewis", "am_liam", "am_adam"]
+POOL_F = ["af_bella", "bf_emma", "af_nicole", "af_sky", "bf_isabella", "af_nova"]
+
+
+def cast_voices(cast):
+    """Each cast member gets their own voice (never the narrator's, never shared)."""
+    used, out = {NARRATOR}, {}
+    for c in cast:
+        v = c.get("voice")
+        if not v or v in used:
+            pool = POOL_F if c.get("dress") else POOL_M
+            v = next((x for x in pool + POOL_M + POOL_F if x not in used), "am_michael")
+        used.add(v); out[c["id"]] = v
+    return out
+
+
+def run(beats, out_dir, cast=()):
     engine = os.environ.get("VOICE_ENGINE", "kokoro")
-    voice = os.environ.get("VOICE", "am_michael")
-    speed = float(os.environ.get("VOICE_SPEED", "1.08"))
+    cv = cast_voices(cast)
     lines = [b["text"] for b in beats]
-    log(f"voice: {engine} ({voice}) for {len(lines)} lines")
-    clips = {"voxcpm": _voxcpm, "test": _test}.get(engine, _kokoro)(lines, voice, speed)
+    who = [b.get("speaker") or "narrator" for b in beats]
+    voices = [cv.get(w, NARRATOR) for w in who]
+    speeds = [NARRATOR_SPEED if v == NARRATOR else CHAR_SPEED for v in voices]
+    log(f"voice: {engine}, narrator {NARRATOR}, cast {cv}, {len(lines)} lines")
+    clips = {"voxcpm": _voxcpm, "test": _test}.get(engine, _kokoro)(lines, voices, speeds)
     pieces, timings, t = [np.zeros(int(LEAD * SR), np.float32)], [], LEAD
-    for (audio, toks), text in zip(clips, lines):
+    for (audio, toks), text, v in zip(clips, lines, voices):
         audio, cut = _trim(audio)
         dur = len(audio) / SR
         words = _norm_words(text)
@@ -89,7 +120,7 @@ def run(beats, out_dir):
             for w in words:
                 s = t + dur * acc / total; acc += len(w) + 1
                 wt.append({"w": w, "s": round(s, 3), "e": round(t + dur * acc / total, 3)})
-        timings.append({"text": text, "start": round(t, 3), "end": round(t + dur, 3), "words": wt})
+        timings.append({"text": text, "voice": v, "start": round(t, 3), "end": round(t + dur, 3), "words": wt})
         pieces += [audio, np.zeros(int(GAP * SR), np.float32)]
         t += dur + GAP
     pieces.append(np.zeros(int(0.9 * SR), np.float32))  # tail for the final button

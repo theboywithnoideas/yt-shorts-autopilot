@@ -65,7 +65,7 @@ def main():
     log("topic:", story["topic"])
 
     # 2. voice agent
-    timings = voice.run(story["beats"], run_dir)
+    timings = voice.run(story["beats"], run_dir, story.get("cast", []))
     save_json(run_dir / "timings.json", timings)
 
     # 3. maker agent

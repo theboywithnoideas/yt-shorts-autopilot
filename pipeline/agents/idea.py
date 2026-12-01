@@ -10,6 +10,8 @@ ACTIONS = ["idle", "walk", "run", "jump", "cheer", "point", "fall", "shiver", "p
 FACES = ["neutral", "happy", "shocked", "sad", "angry", "smug", "scared", "confused", "determined", "laughing"]
 HATS = ["none", "top", "cap", "helmet", "crown", "bowler", "cowboy", "beanie", "chef", "military", "hood", "bun"]
 CAMS = ["wide", "medium", "close", "aerial", "low", "ots", "insert"]
+CHAR_VOICES = ["am_adam", "am_echo", "am_eric", "am_liam", "am_onyx", "am_michael", "bm_george", "bm_lewis", "bm_daniel",
+               "af_bella", "af_nicole", "af_sarah", "af_sky", "af_nova", "af_river", "af_kore", "bf_emma", "bf_isabella", "bf_lily"]
 FX = ["shake", "flash", "bang", "question", "exclaim", "stars", "dust", "sweat", "hearts", "zzz", "smoke", "splash", "lines"]
 
 RESEARCH_SYSTEM = """You research YouTube Shorts topics for a cartoon explainer channel whose hits are titled like
@@ -24,8 +26,13 @@ Return plain text: WORKING TITLE (in the style above), TOPIC, FACTS (one per lin
 "so that's why" payoff)."""
 
 PLAN_SYSTEM = f"""You write and direct 45-60 second vertical cartoon Shorts (3D toon world, flat 2D bean-head characters).
-Voice-over is one friendly, casual storyteller (like a regular guy telling a mate a wild fact), one steady tone, English,
+Voice-over: ONE high-energy narrator (the same voice every video) who sounds genuinely hyped telling a mate a wild fact:
+exclamations, quick rhetorical questions, dramatic pauses with "...", punchy reactions ("Yeah. That happened."). English,
 ~3.7 words per second (target 170-220 words). Short punchy sentences. Talk to the viewer ("you") where it fits.
+CHARACTERS TALK TOO: 3-6 beats should be a character saying their own line out loud (speaker = their cast id), e.g. a
+boast, a panicked shout, a deadpan reply. Character lines are short (3-12 words), in their own personality, and never
+repeat what the narrator just said. Every other beat has speaker "narrator". Give each cast member a fitting voice from
+{CHAR_VOICES} (af/bf = female, am/bm = male, bm/bf = British); no two cast members share a voice.
 The first line must make the viewer NEED the answer within 2 seconds (a question or an impossible-sounding claim).
 
 SCRIPT BEAT FORMULA (follow in order):
@@ -35,7 +42,7 @@ through an everyday analogy. 7 Consequence: the rule or change it caused. 8 Call
 Jokes must come from REAL researched facts. Never describe on screen what the viewer already sees. No captions or on-screen text.
 Characters and lines are your own original work.
 
-YOU ALSO DIRECT. Each beat = one narration line (8-16 words, 2-5 s) = one shot. 13-18 beats.
+YOU ALSO DIRECT. Each beat = one spoken line (narration 8-16 words, 2-5 s; character line 3-12 words) = one shot. 13-18 beats.
 World rules (the renderer can ONLY do these):
 - settings: {SETTINGS}; light: day | golden | night. Change setting/light only where the story jumps place/time.
 - ONE hero prop for the whole video: {PROPS}. It stands at x=0,z=0 (ships/boats sit in the sea behind the beach at z=-8 on coast).
@@ -59,11 +66,11 @@ def _schema():
     n = {"type": "number"}
     obj = lambda props, req=None: {"type": "object", "properties": props, "required": req or list(props), "additionalProperties": False}
     cast = obj({"id": s(), "skin": s(), "shirt": s(), "pants": s(), "hair": s(), "hat": e(HATS), "hatColor": s(),
-                "height": n, "beard": {"type": "boolean"}, "glasses": {"type": "boolean"}, "dress": {"type": "boolean"}})
+                "height": n, "beard": {"type": "boolean"}, "glasses": {"type": "boolean"}, "dress": {"type": "boolean"}, "voice": e(CHAR_VOICES)})
     actor = obj({"id": s(), "x": n, "z": n, "action": e(ACTIONS), "face": e(FACES), "facing": {"type": "integer", "enum": [-1, 1]},
                  "face2": {"anyOf": [e(FACES), {"type": "null"}]}, "face2_on_word": {"anyOf": [s(), {"type": "null"}]}})
     beat = obj({
-        "text": s(), "setting": {"anyOf": [e(SETTINGS), {"type": "null"}]}, "light": {"anyOf": [e(["day", "golden", "night"]), {"type": "null"}]},
+        "text": s(), "speaker": s(), "setting": {"anyOf": [e(SETTINGS), {"type": "null"}]}, "light": {"anyOf": [e(["day", "golden", "night"]), {"type": "null"}]},
         "camera": obj({"type": e(CAMS), "target": s(), "side": n, "push": n, "roll": n, "glide": {"type": "boolean"}}),
         "actors": {"type": "array", "items": actor}, "crowd": {"type": "integer"},
         "prop_state": {"anyOf": [obj({"state": e(PROP_STATES), "on_word": s()}), {"type": "null"}]},
@@ -111,7 +118,11 @@ def validate(story: dict) -> list[str]:
     if not 140 <= words <= 260:
         errs.append(f"script is {words} words (want 170-220)")
     ids = {c["id"] for c in story["cast"]}
+    if not any(b.get("speaker", "narrator") in ids for b in story["beats"]):
+        errs.append("no character speaks: give 3-6 beats to cast members (speaker = cast id)")
     for i, b in enumerate(story["beats"]):
+        if b.get("speaker", "narrator") not in ids | {"narrator"}:
+            errs.append(f"beat {i}: unknown speaker {b['speaker']}")
         for a in b["actors"]:
             if a["id"] not in ids:
                 errs.append(f"beat {i}: unknown actor {a['id']}")

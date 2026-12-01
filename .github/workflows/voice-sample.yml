@@ -1,0 +1,20 @@
+name: Voice sample
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q espeak-ng
+      - run: pip install --extra-index-url https://download.pytorch.org/whl/cpu torch -r requirements.txt
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/huggingface, key: hf-kokoro-v1 }
+      - run: python -m pipeline.voice_sample
+      - name: Push samples to the voice-samples branch
+        run: |
+          git config user.name "shorts-bot"; git config user.email "actions@users.noreply.github.com"
+          git checkout -B voice-samples && git add -f samples/*.wav && git commit -qm "Voice samples" && git push -f origin voice-samples
