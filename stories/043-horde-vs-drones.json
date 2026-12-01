@@ -1,0 +1,574 @@
+{
+ "topic": "The Mongol horde vs a swarm of 5,000 explosive FPV drones",
+ "facts": [
+  {
+   "claim": "Mongol warriors each rode with several spare horses and could cover huge distances quickly",
+   "source": "https://en.wikipedia.org/wiki/Mongol_military_tactics_and_organization"
+  },
+  {
+   "claim": "The feigned retreat, pretending to flee to lure enemies into chasing, was a famous Mongol tactic",
+   "source": "https://en.wikipedia.org/wiki/Feigned_retreat"
+  },
+  {
+   "claim": "Small FPV drones usually fly only a few minutes to around twenty minutes on one battery",
+   "source": "https://en.wikipedia.org/wiki/First-person_view_(radio_control)"
+  },
+  {
+   "claim": "The Mongol composite bow was powerful and could shoot accurately from horseback",
+   "source": "https://en.wikipedia.org/wiki/Mongol_bow"
+  }
+ ],
+ "setting": "desert",
+ "light": "golden",
+ "prop": {
+  "kind": "machine",
+  "color": "#5a6b3a",
+  "color2": "#2a2d35"
+ },
+ "cast": [
+  {
+   "id": "batu",
+   "shirt": "#b33a3a",
+   "pants": "#6b4a2e",
+   "hair": "#1d1b22",
+   "hat": "helmet",
+   "hatColor": "#c9a33a",
+   "height": 1.75,
+   "beard": true,
+   "voice": "am_onyx",
+   "skin": "#f4efe6",
+   "glasses": false,
+   "dress": false
+  },
+  {
+   "id": "pilot",
+   "shirt": "#3a3f4a",
+   "pants": "#2a2d35",
+   "hair": "#6b4a2e",
+   "hat": "cap",
+   "hatColor": "#38c172",
+   "height": 1.65,
+   "dress": true,
+   "glasses": true,
+   "voice": "af_nova",
+   "skin": "#f4efe6",
+   "beard": false
+  }
+ ],
+ "beats": [
+  {
+   "text": "The Mongol horde, the most feared army of the middle ages, versus five thousand explosive drones. Go!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 12,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "flash",
+     "on_word": "Go",
+     "target": ""
+    }
+   ],
+   "actors": [
+    {
+     "id": "batu",
+     "x": -2.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "angry",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "pilot",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "low",
+    "target": "group",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Five thousand tiny birds. How cute.",
+   "speaker": "batu",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "batu",
+     "x": -2.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:batu",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "These drones fly over a hundred kilometres an hour, and each one is a flying bomb.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "spin",
+    "on_word": "fly"
+   },
+   "fx": [
+    {
+     "kind": "bang",
+     "on_word": "bomb",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "medium",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Arrows? From horseback? Adorable.",
+   "speaker": "pilot",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "pilot",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:pilot",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "The first wave hits, and the horde's front lines scatter.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 10,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "bang",
+     "on_word": "hits",
+     "target": ""
+    },
+    {
+     "kind": "shake",
+     "on_word": "hits",
+     "target": ""
+    },
+    {
+     "kind": "dust",
+     "on_word": "scatter",
+     "target": ""
+    }
+   ],
+   "actors": [
+    {
+     "id": "batu",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "run",
+     "face": "scared",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "group",
+    "side": -0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Mongol archers were deadly from horseback, but shooting a tiny drone mid air? Near impossible.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "impossible",
+     "target": "cast:batu"
+    }
+   ],
+   "actors": [
+    {
+     "id": "batu",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "angry",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:batu",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "So the Mongols do what they always did when an enemy looked stronger.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "stars",
+     "on_word": "stronger",
+     "target": "cast:batu"
+    }
+   ],
+   "actors": [
+    {
+     "id": "batu",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "think",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "low",
+    "target": "cast:batu",
+    "side": -0.3,
+    "push": 0.5,
+    "roll": -3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "They run away. On purpose.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 12,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "lines",
+     "on_word": "run",
+     "target": "cast:batu"
+    }
+   ],
+   "actors": [
+    {
+     "id": "batu",
+     "x": -3.0,
+     "z": 3.0,
+     "action": "run",
+     "face": "laughing",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "group",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "It's called a feigned retreat. Pretend to flee, make the enemy chase you, then turn around.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "feigned",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "aerial",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Every warrior rides with spare horses, so they can gallop for hours.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 10,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "batu",
+     "x": -2.0,
+     "z": 3.0,
+     "action": "run",
+     "face": "happy",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "group",
+    "side": -0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "After them! Don't let them escape!",
+   "speaker": "pilot",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "escape",
+     "target": "cast:pilot"
+    }
+   ],
+   "actors": [
+    {
+     "id": "pilot",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "angry",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:pilot",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Unluckily for the drones, most of them only fly for a few minutes on one battery.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "wobble",
+    "on_word": "battery"
+   },
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "battery",
+     "target": "cast:pilot"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "insert",
+    "target": "prop",
+    "side": 0.4,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Low battery. Low battery. Low battery.",
+   "speaker": "pilot",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "collapse",
+    "on_word": "Low"
+   },
+   "fx": [
+    {
+     "kind": "zzz",
+     "on_word": "battery",
+     "target": "cast:pilot"
+    }
+   ],
+   "actors": [
+    {
+     "id": "pilot",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "panic",
+     "face": "shocked",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:pilot",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Luckily for the Mongols, five thousand drones just landed in the desert.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "night",
+   "crowd": 10,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "hearts",
+     "on_word": "landed",
+     "target": "cast:batu"
+    }
+   ],
+   "actors": [
+    {
+     "id": "batu",
+     "x": 0.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "laughing",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Excellent. Now we have five thousand tiny birds.",
+   "speaker": "batu",
+   "setting": null,
+   "light": "night",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "batu",
+     "x": 0.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:batu",
+    "side": 0.2,
+    "push": 0.5,
+    "roll": 0.0,
+    "glide": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "The Mongol Horde vs 5,000 Drones",
+  "description": "Exploding drones at over 100 km/h should end it fast. But the Mongols' favourite trick was the feigned retreat, and most small drones only fly a few minutes on one battery.\n\nSources:\nhttps://en.wikipedia.org/wiki/Feigned_retreat\nhttps://en.wikipedia.org/wiki/Mongol_military_tactics_and_organization\nhttps://en.wikipedia.org/wiki/First-person_view_(radio_control)\n\n#versus #mongols #drones #shorts",
+  "tags": [
+   "mongols vs drones",
+   "who would win",
+   "mongol horde",
+   "feigned retreat",
+   "fpv drones",
+   "versus battle",
+   "history vs modern",
+   "mongol tactics",
+   "drone battery",
+   "cartoon battle"
+  ]
+ },
+ "queue_topic": "Genghis Khan’s Mongol Horde vs. a swarm of 5,000 explosive FPV drones."
+}

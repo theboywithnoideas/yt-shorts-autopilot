@@ -1,0 +1,507 @@
+{
+ "topic": "How bullet-resistant glass stops a bullet without shattering",
+ "facts": [
+  {
+   "claim": "Bullet-resistant glass is made of layers of glass and tough plastic such as polycarbonate, bonded together",
+   "source": "https://en.wikipedia.org/wiki/Bulletproof_glass"
+  },
+  {
+   "claim": "The hard outer layer flattens and slows the bullet; the flexible plastic layers absorb and spread the energy",
+   "source": "https://en.wikipedia.org/wiki/Bulletproof_glass"
+  },
+  {
+   "claim": "No glass is truly bulletproof; it is rated to stop specific threats",
+   "source": "https://en.wikipedia.org/wiki/Bulletproof_glass"
+  },
+  {
+   "claim": "One-way bullet-resistant glass exists, stopping bullets from outside while letting them pass from inside",
+   "source": "https://en.wikipedia.org/wiki/Bulletproof_glass"
+  }
+ ],
+ "setting": "town",
+ "light": "day",
+ "prop": {
+  "kind": "car",
+  "color": "#2a2d35",
+  "color2": "#c0c8d0"
+ },
+ "cast": [
+  {
+   "id": "max",
+   "shirt": "#2a2d35",
+   "pants": "#2a2d35",
+   "hair": "#1d1b22",
+   "hat": "none",
+   "height": 1.85,
+   "glasses": true,
+   "voice": "am_onyx",
+   "skin": "#f4efe6",
+   "hatColor": "#3b3346",
+   "beard": false,
+   "dress": false
+  },
+  {
+   "id": "pearl",
+   "shirt": "#e0b040",
+   "pants": "#3b3346",
+   "hair": "#f2c14e",
+   "hat": "top",
+   "hatColor": "#e04848",
+   "height": 1.6,
+   "dress": true,
+   "voice": "bf_emma",
+   "skin": "#f4efe6",
+   "beard": false,
+   "glasses": false
+  }
+ ],
+ "beats": [
+  {
+   "text": "A bullet hits a window at hundreds of metres per second. The window cracks... and the bullet just stops!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "wobble",
+    "on_word": "hits"
+   },
+   "fx": [
+    {
+     "kind": "bang",
+     "on_word": "hits",
+     "target": ""
+    },
+    {
+     "kind": "shake",
+     "on_word": "hits",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Was that... aimed at my car?",
+   "speaker": "pearl",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "car",
+     "target": "cast:pearl"
+    }
+   ],
+   "actors": [
+    {
+     "id": "pearl",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "shocked",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:pearl",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "First, there's no such thing as bulletproof glass. It's bullet resistant. Built to stop certain bullets.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "resistant",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "medium",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "The secret is layers. Hard glass, then tough clear plastic, then glass, then plastic again, glued like a sandwich.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "spin",
+    "on_word": "layers"
+   },
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "insert",
+    "target": "prop",
+    "side": 0.4,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "The outer glass is hard. When the bullet hits, the glass cracks and squashes the bullet flat.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "wobble",
+    "on_word": "squashes"
+   },
+   "fx": [
+    {
+     "kind": "stars",
+     "on_word": "flat",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": -0.4,
+    "push": 0.5,
+    "roll": -3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "A flat bullet is like a fist instead of a needle. Much harder to push through.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "max",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "determined",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:max",
+    "side": -0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Then the plastic layers stretch like a trampoline, soaking up the energy and spreading it out.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "wobble",
+    "on_word": "stretch"
+   },
+   "fx": [
+    {
+     "kind": "lines",
+     "on_word": "stretch",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "The glass cracks into a spider web, but the plastic holds every piece together.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "intact",
+    "on_word": "holds"
+   },
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "web",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "insert",
+    "target": "prop",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "So the window looks destroyed, but nobody inside gets hurt.",
+   "speaker": "max",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "max",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:max",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Luckily, some special glass is even one way. Bullets from outside stop. From inside, they go through.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "way",
+     "target": "cast:pearl"
+    }
+   ],
+   "actors": [
+    {
+     "id": "max",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "pearl",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "shocked",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "group",
+    "side": 0.0,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Unluckily, it's really heavy. A big armoured window can weigh as much as a person.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "heavy",
+     "target": "cast:max"
+    }
+   ],
+   "actors": [
+    {
+     "id": "max",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "fall",
+     "face": "sad",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "low",
+    "target": "cast:max",
+    "side": 0.3,
+    "push": 0.5,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "So armoured cars need stronger doors, stronger hinges, and a stronger driver.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "max",
+     "x": -2.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "sad",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Can you just roll the window down? I'm hot.",
+   "speaker": "pearl",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "hot",
+     "target": "cast:pearl"
+    }
+   ],
+   "actors": [
+    {
+     "id": "pearl",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "confused",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:pearl",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Ma'am, it doesn't roll down. That's kind of the point.",
+   "speaker": "max",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "point",
+     "target": "cast:max"
+    }
+   ],
+   "actors": [
+    {
+     "id": "max",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:max",
+    "side": -0.2,
+    "push": 0.5,
+    "roll": 0.0,
+    "glide": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "How Bulletproof Glass Actually Stops a Bullet",
+  "description": "It isn't one sheet of glass. Hard glass flattens the bullet, stretchy plastic layers soak up and spread the energy, and the cracked pieces stay glued together. And some of it only works in one direction.\n\nSources:\nhttps://en.wikipedia.org/wiki/Bulletproof_glass\n\n#howitworks #engineering #science #shorts",
+  "tags": [
+   "how bulletproof glass works",
+   "bullet resistant glass",
+   "polycarbonate",
+   "laminated glass",
+   "one way bulletproof glass",
+   "armoured car",
+   "how it works",
+   "engineering explained",
+   "material science",
+   "science shorts"
+  ]
+ },
+ "queue_topic": "How bullet-resistant glass absorbs the kinetic energy of a high-velocity round without shattering."
+}

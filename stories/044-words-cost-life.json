@@ -1,0 +1,512 @@
+{
+ "topic": "The town where every word you speak costs one minute of your life",
+ "facts": [
+  {
+   "claim": "A study that recorded people's daily speech found they speak around 16,000 words a day on average",
+   "source": "https://www.science.org/doi/10.1126/science.1139940"
+  },
+  {
+   "claim": "Trappist monks keep long periods of silence and use simple hand signs",
+   "source": "https://en.wikipedia.org/wiki/Trappists"
+  }
+ ],
+ "setting": "town",
+ "light": "day",
+ "prop": {
+  "kind": "statue",
+  "color": "#e0b040",
+  "color2": "#8a6a2a"
+ },
+ "cast": [
+  {
+   "id": "gabby",
+   "shirt": "#ff6fa8",
+   "pants": "#3a7bd5",
+   "hair": "#f2c14e",
+   "hat": "none",
+   "height": 1.6,
+   "dress": true,
+   "voice": "af_nicole",
+   "skin": "#f4efe6",
+   "hatColor": "#3b3346",
+   "beard": false,
+   "glasses": false
+  },
+  {
+   "id": "monk",
+   "shirt": "#8a6a4a",
+   "pants": "#6b4a2e",
+   "hair": "#b0b0b0",
+   "hat": "hood",
+   "hatColor": "#8a6a4a",
+   "height": 1.7,
+   "beard": true,
+   "voice": "bm_daniel",
+   "skin": "#f4efe6",
+   "glasses": false,
+   "dress": false
+  }
+ ],
+ "beats": [
+  {
+   "text": "In this town, silence is worth gold. Because every word you say costs one minute of your life!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "glow",
+    "on_word": "gold"
+   },
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "life",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Doesn't sound so bad. Until you do the math.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "math",
+     "target": "cast:gabby"
+    }
+   ],
+   "actors": [
+    {
+     "id": "gabby",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "happy",
+     "facing": -1,
+     "face2": "confused",
+     "face2_on_word": "math"
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:gabby",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Scientists recorded people all day. The average person says about sixteen thousand words.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "spin",
+    "on_word": "sixteen"
+   },
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "insert",
+    "target": "prop",
+    "side": 0.4,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "At a minute a word, that's eleven days of life gone, every single day.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "wobble",
+    "on_word": "gone"
+   },
+   "fx": [
+    {
+     "kind": "shake",
+     "on_word": "eleven",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": -0.4,
+    "push": 0.5,
+    "roll": -4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Gabby is the town's biggest talker. She's twelve, and legally ninety.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "ninety",
+     "target": "cast:gabby"
+    }
+   ],
+   "actors": [
+    {
+     "id": "gabby",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "sad",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:gabby",
+    "side": -0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Oh no. Oh no no no. That was six.",
+   "speaker": "gabby",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "six",
+     "target": "cast:gabby"
+    }
+   ],
+   "actors": [
+    {
+     "id": "gabby",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "panic",
+     "face": "scared",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:gabby",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "So the townspeople learn tricks. Nodding. Pointing. Very dramatic eyebrows.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 8,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "gabby",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "happy",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "monk",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "group",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "The richest man in town is a monk who hasn't spoken in forty years.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "stars",
+     "on_word": "richest",
+     "target": "cast:monk"
+    }
+   ],
+   "actors": [
+    {
+     "id": "monk",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:monk",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Real monks do keep long silences, talking with simple hand signs.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "aerial",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Gabby asks him his secret. He just smiles and points at a sign. Listen more.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "hearts",
+     "on_word": "Listen",
+     "target": "cast:monk"
+    }
+   ],
+   "actors": [
+    {
+     "id": "monk",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:monk",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Luckily, Gabby becomes the best listener in town. Unluckily, she's bursting with gossip.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "gossip",
+     "target": "cast:gabby"
+    }
+   ],
+   "actors": [
+    {
+     "id": "gabby",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "determined",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "monk",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "group",
+    "side": 0.0,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "So she saves up her minutes for one perfect day.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": {
+    "state": "grow",
+    "on_word": "saves"
+   },
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Okay. So you will not BELIEVE what the mayor did.",
+   "speaker": "gabby",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "BELIEVE",
+     "target": "cast:gabby"
+    }
+   ],
+   "actors": [
+    {
+     "id": "gabby",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "laughing",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:gabby",
+    "side": -0.3,
+    "push": 0.5,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Worth it.",
+   "speaker": "monk",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "hearts",
+     "on_word": "Worth",
+     "target": "cast:monk"
+    }
+   ],
+   "actors": [
+    {
+     "id": "monk",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "laughing",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:monk",
+    "side": 0.2,
+    "push": 0.5,
+    "roll": 0.0,
+    "glide": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "The Town Where Every Word Costs a Minute",
+  "description": "Sounds cheap until the maths: the average person says about 16,000 words a day, which would cost eleven days of life every single day.\n\nSources:\nhttps://www.science.org/doi/10.1126/science.1139940\nhttps://en.wikipedia.org/wiki/Trappists\n\n#inthistown #words #story #shorts",
+  "tags": [
+   "in this town",
+   "words cost life",
+   "silence is golden",
+   "how many words per day",
+   "weird town",
+   "short story",
+   "cartoon story",
+   "talking facts",
+   "vow of silence",
+   "funny story"
+  ]
+ },
+ "queue_topic": "In this town, silence is worth gold, and every word you speak costs you one minute of your lifespan."
+}

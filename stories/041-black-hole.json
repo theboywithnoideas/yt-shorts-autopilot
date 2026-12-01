@@ -1,0 +1,555 @@
+{
+ "topic": "How a black hole bends light and slows down time near the event horizon",
+ "facts": [
+  {
+   "claim": "A black hole's gravity is so strong that past the event horizon not even light can escape",
+   "source": "https://en.wikipedia.org/wiki/Black_hole"
+  },
+  {
+   "claim": "Strong gravity slows time: clocks closer to a massive object tick more slowly (gravitational time dilation)",
+   "source": "https://en.wikipedia.org/wiki/Gravitational_time_dilation"
+  },
+  {
+   "claim": "Near a black hole, tidal forces can stretch objects long and thin, nicknamed spaghettification",
+   "source": "https://en.wikipedia.org/wiki/Spaghettification"
+  },
+  {
+   "claim": "The Event Horizon Telescope took the first image of a black hole's shadow, in galaxy M87, released in 2019",
+   "source": "https://en.wikipedia.org/wiki/Event_Horizon_Telescope"
+  }
+ ],
+ "setting": "space",
+ "light": "night",
+ "prop": {
+  "kind": "rocket",
+  "color": "#f4f4f4",
+  "color2": "#e04848"
+ },
+ "cast": [
+  {
+   "id": "nova",
+   "shirt": "#f4f4f4",
+   "pants": "#c0c8d0",
+   "hair": "#1d1b22",
+   "hat": "helmet",
+   "hatColor": "#f4f4f4",
+   "height": 1.65,
+   "dress": true,
+   "voice": "af_kore",
+   "skin": "#f4efe6",
+   "beard": false,
+   "glasses": false
+  },
+  {
+   "id": "base",
+   "shirt": "#3a7bd5",
+   "pants": "#2d3350",
+   "hair": "#c9a36a",
+   "hat": "cap",
+   "hatColor": "#3a7bd5",
+   "height": 1.75,
+   "glasses": true,
+   "voice": "am_eric",
+   "skin": "#f4efe6",
+   "beard": false,
+   "dress": false
+  }
+ ],
+ "beats": [
+  {
+   "text": "Fly too close to a black hole, and space bends, light bends, and time itself slows down!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "glow",
+    "on_word": "bends"
+   },
+   "fx": [
+    {
+     "kind": "shake",
+     "on_word": "time",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Base, I'm going in for a closer look.",
+   "speaker": "nova",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "nova",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "determined",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:nova",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "A black hole is a crazy amount of stuff crushed into a tiny space. Its gravity is unbeatable.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "unbeatable",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Cross its edge, the event horizon, and not even light can escape. That's why it's black.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "wobble",
+    "on_word": "edge"
+   },
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "medium",
+    "target": "prop",
+    "side": -0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "But just outside, light bends around it, like water swirling around a drain.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "spin",
+    "on_word": "swirling"
+   },
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "aerial",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "So you'd see a ring of glowing light, and even stars behind it get stretched into arcs.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "glow",
+    "on_word": "ring"
+   },
+   "fx": [
+    {
+     "kind": "stars",
+     "on_word": "arcs",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "insert",
+    "target": "prop",
+    "side": 0.4,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "In twenty nineteen, scientists actually photographed one. A glowing orange donut around a black shadow.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "hearts",
+     "on_word": "donut",
+     "target": "cast:base"
+    }
+   ],
+   "actors": [
+    {
+     "id": "base",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "happy",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:base",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Now the weird part. Strong gravity slows down time.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "time",
+     "target": "cast:nova"
+    }
+   ],
+   "actors": [
+    {
+     "id": "nova",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "shocked",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "low",
+    "target": "cast:nova",
+    "side": -0.3,
+    "push": 0.5,
+    "roll": -4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Nova, you sound... really... slow.",
+   "speaker": "base",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "slow",
+     "target": "cast:base"
+    }
+   ],
+   "actors": [
+    {
+     "id": "base",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "confused",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:base",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "To her, everything's normal. But to the base, her clock is ticking slower and slower.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "nova",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "base",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "shocked",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "group",
+    "side": 0.0,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Get too close and she has another problem. Gravity pulls her feet way harder than her head.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "wobble",
+    "on_word": "pulls"
+   },
+   "fx": [
+    {
+     "kind": "shake",
+     "on_word": "harder",
+     "target": ""
+    },
+    {
+     "kind": "sweat",
+     "on_word": "feet",
+     "target": "cast:nova"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.5,
+    "roll": 5.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Scientists really call it spaghettification. She'd be stretched like a noodle.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "noodle",
+     "target": "cast:nova"
+    }
+   ],
+   "actors": [
+    {
+     "id": "nova",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "panic",
+     "face": "scared",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:nova",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Abort! Abort! I'm not pasta!",
+   "speaker": "nova",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "launch",
+    "on_word": "Abort"
+   },
+   "fx": [
+    {
+     "kind": "flash",
+     "on_word": "Abort",
+     "target": ""
+    }
+   ],
+   "actors": [
+    {
+     "id": "nova",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "run",
+     "face": "scared",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:nova",
+    "side": -0.2,
+    "push": 0.5,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Luckily, she escapes. Unluckily, her short trip took years back home.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "zzz",
+     "on_word": "years",
+     "target": "cast:base"
+    }
+   ],
+   "actors": [
+    {
+     "id": "nova",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "base",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "sad",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "group",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Welcome back. Your phone has forty thousand notifications.",
+   "speaker": "base",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "notifications",
+     "target": "cast:nova"
+    }
+   ],
+   "actors": [
+    {
+     "id": "base",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "smug",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:base",
+    "side": 0.2,
+    "push": 0.5,
+    "roll": 0.0,
+    "glide": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "What Happens Near a Black Hole?",
+  "description": "Light bends into a glowing ring, time slows down, and gravity pulls your feet so much harder than your head that scientists literally call it spaghettification.\n\nSources:\nhttps://en.wikipedia.org/wiki/Black_hole\nhttps://en.wikipedia.org/wiki/Gravitational_time_dilation\nhttps://en.wikipedia.org/wiki/Spaghettification\n\n#blackhole #space #physics #shorts",
+  "tags": [
+   "black hole explained",
+   "event horizon",
+   "time dilation",
+   "spaghettification",
+   "black hole photo",
+   "gravitational lensing",
+   "space facts",
+   "physics explained",
+   "how black holes work",
+   "science shorts"
+  ]
+ },
+ "queue_topic": "How a black hole bends light and stretches time if you get too close to the event horizon."
+}
