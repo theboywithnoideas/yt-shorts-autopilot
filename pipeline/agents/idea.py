@@ -77,15 +77,30 @@ def _schema():
     })
 
 
+QUEUED_RESEARCH = """You research a YouTube Shorts topic the channel owner picked. It is one of:
+- an explainer ("How X works"): find the real mechanism, 5-8 verified facts with source URLs, and an everyday analogy;
+- a what-if / survival scenario: find the real science that decides what would happen (numbers, timelines), with sources;
+- a fictional "In this town..." premise: find 2-4 real facts or real-world parallels that make the premise feel grounded;
+- a versus battle: find real capabilities of each side (range, armour, speed, numbers, history), with sources.
+Real people, streamers and franchise characters must NOT appear: note an original stand-in for each
+(e.g. a famous blocky-game PvP streamer -> "a sweaty block-game champion in a clown mask"; a superhero -> "a caped flying strongman").
+Return plain text: TYPE, WORKING TITLE (Why/How/What if/X vs Y style, no trademarked names), FACTS (with sources), STAND-INS, ANGLE (the funny or surprising payoff)."""
+
+IP_RULE = """
+ORIGINALITY: never name or draw real people, streamers, celebrities or franchise characters (games, films, comics, brands).
+Use original stand-ins with a different name and look (same vibe, not a copy). Fictional premises and what-ifs are fine:
+they are stories, but every science or history claim inside them must be real and from the research notes."""
+
+
 def run(topic_hint: str | None = None) -> dict:
     hist = load_json(HISTORY, [])
     used = "\n".join(f"- {h['topic']}" for h in hist[-200:]) or "(none yet)"
-    q = f"Already covered (do NOT repeat):\n{used}\n\n" + (f"Topic idea from the owner: {topic_hint}\n" if topic_hint else "Pick a fresh topic.")
+    q = f"Already covered (do NOT repeat):\n{used}\n\n" + (f"TOPIC (use this, adapt it into the best Short you can): {topic_hint}\n" if topic_hint else "Pick a fresh topic.")
     log("idea: researching a topic")
-    research = ask_text(RESEARCH_SYSTEM, q, effort="medium",
+    research = ask_text(QUEUED_RESEARCH if topic_hint else RESEARCH_SYSTEM, q, effort="medium",
                         tools=[{"type": "web_search_20260209", "name": "web_search", "max_uses": 8}])
     log("idea: writing script + shot plan")
-    story = ask_json(PLAN_SYSTEM, f"Research notes:\n{research}\n\nWrite the short. Use only facts from the notes.", _schema(), effort="high")
+    story = ask_json(PLAN_SYSTEM + IP_RULE, f"Research notes:\n{research}\n\nWrite the short. Use only facts from the notes.", _schema(), effort="high")
     story["research"] = research
     return story
 

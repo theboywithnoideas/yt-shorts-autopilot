@@ -6,8 +6,30 @@ python -m pipeline.run --topic "..."   # steer the idea agent
 python -m pipeline.run --story runs/<id>/story.json --no-upload   # re-make from a saved story
 """
 import argparse, datetime, os, shutil, sys
-from .common import RUNS_DIR, HISTORY, save_json, load_json, log
+from .common import ROOT, RUNS_DIR, HISTORY, save_json, load_json, log
 from .agents import idea, voice, maker, publisher
+
+
+QUEUE = ROOT / "topics.txt"
+
+
+def _queue_lines():
+    return QUEUE.read_text(encoding="utf-8").splitlines() if QUEUE.exists() else []
+
+
+def next_topic():
+    for ln in _queue_lines():
+        if ln.strip() and not ln.lstrip().startswith("#"):
+            return ln.strip()
+    return None
+
+
+def pop_topic(topic):
+    lines = _queue_lines()
+    for i, ln in enumerate(lines):
+        if ln.strip() == topic:
+            del lines[i]; break
+    QUEUE.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def main():
@@ -21,7 +43,11 @@ def main():
     run_dir = RUNS_DIR / run_id; run_dir.mkdir(parents=True, exist_ok=True)
     log(f"run {run_id}")
 
-    # 1. idea agent (retry once if the plan fails validation)
+    # 1. idea agent (retry once if the plan fails validation). Queued topics from topics.txt go first.
+    queued = None
+    if not a.story and not a.topic:
+        queued = next_topic()
+        if queued: a.topic = queued; log("queue: next topic ->", queued)
     if a.story:
         story = load_json(a.story)
     else:
@@ -58,11 +84,24 @@ def main():
     hist = load_json(HISTORY, [])
     hist.append({"date": run_id, "topic": story["topic"], "title": meta["title"], "video_id": vid})
     save_json(HISTORY, hist)
+    if queued: pop_topic(queued)
     save_json(run_dir / "result.json", {"video_id": vid, "title": meta["title"], "topic": story["topic"]})
     for tmp in ("picture.mp4",):
         (run_dir / tmp).unlink(missing_ok=True)
     print(f"DONE {vid or '(not uploaded)'} :: {meta['title']}")
 
 
+def requeue(topic):
+    pop_topic(topic)
+    with open(QUEUE, "a", encoding="utf-8") as f:
+        f.write(topic + "\n")
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except Exception:
+        t = next_topic() if not any(x.startswith("--") for x in sys.argv[1:]) else None
+        if t:
+            log("queue: run failed, moving topic to the back:", t); requeue(t)
+        raise
