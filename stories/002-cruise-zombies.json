@@ -1,0 +1,593 @@
+{
+ "topic": "What if a zombie outbreak started on a giant cruise ship in the middle of the Pacific",
+ "facts": [
+  {
+   "claim": "The largest cruise ships carry around 7,000 passengers plus over 2,000 crew",
+   "source": "https://en.wikipedia.org/wiki/Icon_of_the_Seas"
+  },
+  {
+   "claim": "Cruise ships are known for fast-spreading norovirus outbreaks because thousands share dining areas",
+   "source": "https://en.wikipedia.org/wiki/Norovirus"
+  },
+  {
+   "claim": "The most remote point of the Pacific is about 2,700 km from the nearest land",
+   "source": "https://en.wikipedia.org/wiki/Pole_of_inaccessibility"
+  },
+  {
+   "claim": "Ships are divided into sections by watertight bulkheads and doors",
+   "source": "https://en.wikipedia.org/wiki/Bulkhead_(partition)"
+  }
+ ],
+ "setting": "coast",
+ "light": "golden",
+ "prop": {
+  "kind": "ship",
+  "color": "#f2f2f0",
+  "color2": "#2f5fa8"
+ },
+ "cast": [
+  {
+   "id": "cap",
+   "shirt": "#f4f4f4",
+   "pants": "#1f2c44",
+   "hair": "#d8d8d8",
+   "hat": "military",
+   "hatColor": "#1f2c44",
+   "height": 1.75,
+   "beard": true,
+   "voice": "bm_lewis",
+   "skin": "#f4efe6",
+   "glasses": false,
+   "dress": false
+  },
+  {
+   "id": "tina",
+   "shirt": "#ff6fa8",
+   "pants": "#3a7bd5",
+   "hair": "#f2c14e",
+   "hat": "none",
+   "height": 1.6,
+   "dress": true,
+   "glasses": true,
+   "voice": "af_bella",
+   "skin": "#f4efe6",
+   "hatColor": "#3b3346",
+   "beard": false
+  },
+  {
+   "id": "gary",
+   "skin": "#a9cf8f",
+   "shirt": "#ffb347",
+   "pants": "#5b4a3a",
+   "hair": "#3a2a1e",
+   "hat": "cap",
+   "hatColor": "#e04848",
+   "height": 1.75,
+   "voice": "am_onyx",
+   "beard": false,
+   "glasses": false,
+   "dress": false
+  }
+ ],
+ "beats": [
+  {
+   "text": "A zombie outbreak on a cruise ship might be the worst place on Earth for one... here's why!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "wobble",
+    "on_word": "worst"
+   },
+   "fx": [
+    {
+     "kind": "shake",
+     "on_word": "worst",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "The biggest cruise ships carry over seven thousand passengers, packed into floating hallways.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 12,
+   "prop_state": null,
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "aerial",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Ships are already famous for spreading stomach bugs from one buffet to the whole boat.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 6,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "tina",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "happy",
+     "facing": -1,
+     "face2": "shocked",
+     "face2_on_word": "whole"
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:tina",
+    "side": 0.3,
+    "push": 0.2,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Now swap the stomach bug... for a bite.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "bite",
+     "target": "cast:gary"
+    }
+   ],
+   "actors": [
+    {
+     "id": "gary",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "angry",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:gary",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": -4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Brains! Wait... is that a chocolate fountain?",
+   "speaker": "gary",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "hearts",
+     "on_word": "fountain",
+     "target": "cast:gary"
+    }
+   ],
+   "actors": [
+    {
+     "id": "gary",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "walk",
+     "face": "confused",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:gary",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Everyone stay calm! Proceed to the lifeboats!",
+   "speaker": "cap",
+   "setting": null,
+   "light": null,
+   "crowd": 10,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "calm",
+     "target": "cast:cap"
+    }
+   ],
+   "actors": [
+    {
+     "id": "cap",
+     "x": 0.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "determined",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "low",
+    "target": "cast:cap",
+    "side": -0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Here's the problem. Out in the Pacific, the nearest land can be almost three thousand kilometres away.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "aerial",
+    "target": "prop",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "No police. No army. Just you, a pool noodle, and a few thousand very hungry guests.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 8,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "noodle",
+     "target": "cast:tina"
+    }
+   ],
+   "actors": [
+    {
+     "id": "tina",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "scared",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "gary",
+     "x": -3.0,
+     "z": 3.0,
+     "action": "walk",
+     "face": "angry",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "group",
+    "side": 0.2,
+    "push": 0.2,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Luckily, ships are built with watertight doors that can seal whole sections shut!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "stars",
+     "on_word": "watertight",
+     "target": "cast:cap"
+    }
+   ],
+   "actors": [
+    {
+     "id": "cap",
+     "x": 0.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:cap",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Unluckily, they're designed to keep out water... not your uncle Gary.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "gary",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "walk",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:gary",
+    "side": -0.2,
+    "push": 0.4,
+    "roll": 3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Gary! You were fine at karaoke an hour ago!",
+   "speaker": "tina",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "Gary",
+     "target": "cast:tina"
+    }
+   ],
+   "actors": [
+    {
+     "id": "tina",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "point",
+     "face": "angry",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:tina",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Your best move? Get to the bridge. The captain controls the doors and the radio.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "tina",
+     "x": -2.0,
+     "z": 3.0,
+     "action": "run",
+     "face": "determined",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": 0.4,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Mayday, mayday. We have a... buffet situation.",
+   "speaker": "cap",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "buffet",
+     "target": "cast:cap"
+    }
+   ],
+   "actors": [
+    {
+     "id": "cap",
+     "x": 0.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "scared",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:cap",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Rescue could take days, so you hide in your cabin and ration the mini bar.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "night",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "zzz",
+     "on_word": "days",
+     "target": "cast:tina"
+    }
+   ],
+   "actors": [
+    {
+     "id": "tina",
+     "x": 0.0,
+     "z": 3.0,
+     "action": "shiver",
+     "face": "scared",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:tina",
+    "side": -0.2,
+    "push": 0.2,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "And the zombies? They follow the loudest thing on board.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "night",
+   "crowd": 0,
+   "prop_state": {
+    "state": "spin",
+    "on_word": "loudest"
+   },
+   "fx": [
+    {
+     "kind": "bang",
+     "on_word": "loudest",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "The all night disco. Which, honestly, was already full of zombies.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "night",
+   "crowd": 10,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "hearts",
+     "on_word": "disco",
+     "target": "cast:gary"
+    }
+   ],
+   "actors": [
+    {
+     "id": "gary",
+     "x": 0.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "group",
+    "side": 0.0,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "What If Zombies Took Over a Cruise Ship?",
+  "description": "Seven thousand passengers, one buffet, and almost three thousand kilometres to the nearest land. Cruise ships already spread stomach bugs like wildfire, so here's how a zombie outbreak would actually play out at sea.\n\nSources:\nhttps://en.wikipedia.org/wiki/Icon_of_the_Seas\nhttps://en.wikipedia.org/wiki/Norovirus\nhttps://en.wikipedia.org/wiki/Pole_of_inaccessibility\n\n#zombies #whatif #cruiseship #shorts",
+  "tags": [
+   "what if zombies",
+   "zombie cruise ship",
+   "zombie outbreak",
+   "cruise ship facts",
+   "survival scenario",
+   "what if",
+   "zombie apocalypse",
+   "pacific ocean",
+   "cartoon story",
+   "funny shorts"
+  ]
+ },
+ "queue_topic": "What if a zombie invasion started inside a massive cruise ship in the middle of the Pacific Ocean?"
+}

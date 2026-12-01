@@ -1,0 +1,597 @@
+{
+ "topic": "A clown-masked block-game champion and his PvP army vs a 1940s tank division",
+ "facts": [
+  {
+   "claim": "The WWII M4 Sherman weighed about 30 tonnes, had a 75 mm gun and around 49,000 were built",
+   "source": "https://en.wikipedia.org/wiki/M4_Sherman"
+  },
+  {
+   "claim": "Anti-tank ditches were widely used in WWII to stop tanks, which can't cross a deep, wide trench",
+   "source": "https://en.wikipedia.org/wiki/Anti-tank_ditch"
+  },
+  {
+   "claim": "Tank crews have very limited vision through periscopes and vision slits",
+   "source": "https://en.wikipedia.org/wiki/Tank"
+  }
+ ],
+ "setting": "countryside",
+ "light": "day",
+ "prop": {
+  "kind": "cannon",
+  "color": "#5a6b3a",
+  "color2": "#3a4428"
+ },
+ "cast": [
+  {
+   "id": "honk",
+   "skin": "#f4efe6",
+   "shirt": "#e04848",
+   "pants": "#2a2a2a",
+   "hair": "#38c172",
+   "hat": "hood",
+   "hatColor": "#e04848",
+   "height": 1.7,
+   "voice": "am_eric",
+   "beard": false,
+   "glasses": false,
+   "dress": false
+  },
+  {
+   "id": "sweat",
+   "shirt": "#3fb6c8",
+   "pants": "#3b3346",
+   "hair": "#6b4a2e",
+   "hat": "helmet",
+   "hatColor": "#7fd6e6",
+   "height": 1.6,
+   "dress": true,
+   "voice": "af_kore",
+   "skin": "#f4efe6",
+   "beard": false,
+   "glasses": false
+  },
+  {
+   "id": "sarge",
+   "shirt": "#6b7a45",
+   "pants": "#4a5530",
+   "hair": "#3a2a1e",
+   "hat": "military",
+   "hatColor": "#4a5530",
+   "height": 1.8,
+   "beard": true,
+   "voice": "bm_george",
+   "skin": "#f4efe6",
+   "glasses": false,
+   "dress": false
+  }
+ ],
+ "beats": [
+  {
+   "text": "A clown masked block game champion and his army of sweats versus a whole tank division. Go!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 8,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "flash",
+     "on_word": "Go",
+     "target": ""
+    }
+   ],
+   "actors": [
+    {
+     "id": "honk",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "sweat",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "jump",
+     "face": "happy",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "low",
+    "target": "group",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Bring it on, grandpas!",
+   "speaker": "honk",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "grandpas",
+     "target": "cast:honk"
+    }
+   ],
+   "actors": [
+    {
+     "id": "honk",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:honk",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "In the corner: real tanks from the nineteen forties. Thirty tonnes of steel each, with a seventy five millimetre gun.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "wobble",
+    "on_word": "tonnes"
+   },
+   "fx": [
+    {
+     "kind": "shake",
+     "on_word": "steel",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.4,
+    "push": 0.5,
+    "roll": -3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Gentlemen. Fire at will.",
+   "speaker": "sarge",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "sarge",
+     "x": 3.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "determined",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:sarge",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "The sweats charge in, spamming jumps and swinging swords like crazy.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 10,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "lines",
+     "on_word": "charge",
+     "target": "cast:sweat"
+    }
+   ],
+   "actors": [
+    {
+     "id": "honk",
+     "x": -3.0,
+     "z": 3.0,
+     "action": "run",
+     "face": "determined",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "sweat",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "jump",
+     "face": "angry",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "group",
+    "side": -0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Clang. Clang. Clang. Swords do absolutely nothing to steel armour.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "wobble",
+    "on_word": "Clang"
+   },
+   "fx": [
+    {
+     "kind": "stars",
+     "on_word": "nothing",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "insert",
+    "target": "prop",
+    "side": 0.5,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Then the gun fires, and half the army respawns back at spawn.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "spin",
+    "on_word": "fires"
+   },
+   "fx": [
+    {
+     "kind": "bang",
+     "on_word": "fires",
+     "target": ""
+    },
+    {
+     "kind": "shake",
+     "on_word": "fires",
+     "target": ""
+    },
+    {
+     "kind": "smoke",
+     "on_word": "respawns",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "medium",
+    "target": "prop",
+    "side": -0.3,
+    "push": 0.3,
+    "roll": 5.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "My diamond armour!",
+   "speaker": "sweat",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "armour",
+     "target": "cast:sweat"
+    }
+   ],
+   "actors": [
+    {
+     "id": "sweat",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "fall",
+     "face": "shocked",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:sweat",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Luckily, these players have one superpower real soldiers would kill for. They dig. Insanely fast.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "superpower",
+     "target": "cast:honk"
+    }
+   ],
+   "actors": [
+    {
+     "id": "honk",
+     "x": 0.0,
+     "z": 3.0,
+     "action": "think",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:honk",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "And in World War Two, the best tank stopper wasn't a gun. It was a ditch.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "ditch",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "aerial",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Dig a trench too wide and deep, and a tank just can't climb out.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "sink",
+    "on_word": "climb"
+   },
+   "fx": [
+    {
+     "kind": "dust",
+     "on_word": "trench",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": -0.4,
+    "push": 0.4,
+    "roll": -4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Plus tank crews peek out through tiny slits, so they barely see you coming.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "slits",
+     "target": "cast:sarge"
+    }
+   ],
+   "actors": [
+    {
+     "id": "sarge",
+     "x": 3.0,
+     "z": 3.0,
+     "action": "think",
+     "face": "confused",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:sarge",
+    "side": -0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Sergeant, I believe we are in a hole.",
+   "speaker": "sarge",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "hole",
+     "target": "cast:sarge"
+    }
+   ],
+   "actors": [
+    {
+     "id": "sarge",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "sad",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:sarge",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "So the sweats win! Unluckily, by then, they've built a dirt mansion and forgotten the war.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 8,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "hearts",
+     "on_word": "mansion",
+     "target": "cast:sweat"
+    }
+   ],
+   "actors": [
+    {
+     "id": "honk",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "sweat",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "laughing",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "group",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "GG. Who's got the next tank?",
+   "speaker": "honk",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "honk",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "laughing",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:honk",
+    "side": 0.3,
+    "push": 0.5,
+    "roll": 4.0,
+    "glide": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "Block Game Sweats vs a WWII Tank Division",
+  "description": "Swords bounce off thirty tonnes of steel. But in WWII the best tank stopper wasn't a gun, it was a ditch, and these players dig faster than anyone alive.\n\nSources:\nhttps://en.wikipedia.org/wiki/M4_Sherman\nhttps://en.wikipedia.org/wiki/Anti-tank_ditch\n\n#versus #ww2 #tanks #shorts",
+  "tags": [
+   "who would win",
+   "pvp vs tanks",
+   "ww2 tanks",
+   "sherman tank",
+   "anti tank ditch",
+   "block game",
+   "versus battle",
+   "gaming vs history",
+   "tank facts",
+   "funny cartoon"
+  ]
+ },
+ "queue_topic": "ClownPierce and an army of Minecraft PvP sweats vs. a 1940s WWII armored tank division."
+}

@@ -1,0 +1,538 @@
+{
+ "topic": "How a mechanical watch keeps time with no battery or chip",
+ "facts": [
+  {
+   "claim": "A mechanical watch is powered by a wound spring called the mainspring",
+   "source": "https://en.wikipedia.org/wiki/Mechanical_watch"
+  },
+  {
+   "claim": "The escapement releases the spring's energy in tiny, equal steps; that release makes the ticking sound",
+   "source": "https://en.wikipedia.org/wiki/Escapement"
+  },
+  {
+   "claim": "A balance wheel swings back and forth several times a second; many modern watches beat 28,800 times an hour",
+   "source": "https://en.wikipedia.org/wiki/Balance_wheel"
+  },
+  {
+   "claim": "Watches use synthetic ruby jewels as low-friction bearings",
+   "source": "https://en.wikipedia.org/wiki/Jewel_bearing"
+  },
+  {
+   "claim": "Automatic watches wind themselves with a rotor that spins as your wrist moves",
+   "source": "https://en.wikipedia.org/wiki/Automatic_watch"
+  }
+ ],
+ "setting": "town",
+ "light": "day",
+ "prop": {
+  "kind": "clock_tower",
+  "color": "#d8c9a8",
+  "color2": "#8a4a3a"
+ },
+ "cast": [
+  {
+   "id": "otto",
+   "shirt": "#8a5a3a",
+   "pants": "#3b3346",
+   "hair": "#e8e8e8",
+   "hat": "bowler",
+   "hatColor": "#2a2433",
+   "height": 1.6,
+   "beard": true,
+   "glasses": true,
+   "voice": "am_adam",
+   "skin": "#f4efe6",
+   "dress": false
+  },
+  {
+   "id": "zoe",
+   "shirt": "#38c172",
+   "pants": "#2d3350",
+   "hair": "#1d1b22",
+   "hat": "cap",
+   "hatColor": "#ff6fa8",
+   "height": 1.55,
+   "dress": true,
+   "voice": "af_river",
+   "skin": "#f4efe6",
+   "beard": false,
+   "glasses": false
+  }
+ ],
+ "beats": [
+  {
+   "text": "There's a watch that runs for years with no battery, no chip, and no charger. How?!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "spin",
+    "on_word": "watch"
+   },
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "How",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Batteries are for quitters.",
+   "speaker": "otto",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "otto",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:otto",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Inside is a tiny coiled spring called the mainspring. Wind it up, and it's full of energy.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "wobble",
+    "on_word": "Wind"
+   },
+   "fx": [
+    {
+     "kind": "lines",
+     "on_word": "energy",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "insert",
+    "target": "prop",
+    "side": 0.5,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "But a spring wants to let go all at once. Zoom. Done. Twelve hours in one second!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "spin",
+    "on_word": "Zoom"
+   },
+   "fx": [
+    {
+     "kind": "shake",
+     "on_word": "Zoom",
+     "target": ""
+    },
+    {
+     "kind": "exclaim",
+     "on_word": "Twelve",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "medium",
+    "target": "prop",
+    "side": -0.3,
+    "push": 0.3,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "So my watch would just... explode?",
+   "speaker": "zoe",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "explode",
+     "target": "cast:zoe"
+    }
+   ],
+   "actors": [
+    {
+     "id": "zoe",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "idle",
+     "face": "shocked",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:zoe",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Nope! Enter the escapement, a little gate that lets the energy out one step at a time.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "intact",
+    "on_word": "escapement"
+   },
+   "fx": [],
+   "actors": [
+    {
+     "id": "otto",
+     "x": -2.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.4,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Tick. One tooth escapes. Tock. The gate locks again.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "wobble",
+    "on_word": "Tick"
+   },
+   "fx": [
+    {
+     "kind": "lines",
+     "on_word": "Tock",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "insert",
+    "target": "prop",
+    "side": -0.4,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "That's literally the ticking sound you hear.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "hearts",
+     "on_word": "ticking",
+     "target": "cast:zoe"
+    }
+   ],
+   "actors": [
+    {
+     "id": "zoe",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "think",
+     "face": "happy",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:zoe",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "The timing comes from the balance wheel, which swings back and forth like a tiny playground swing.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "spin",
+    "on_word": "swings"
+   },
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "A swing always takes the same time per swing. Many watches beat twenty eight thousand eight hundred times an hour!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "stars",
+     "on_word": "hour",
+     "target": "cast:otto"
+    }
+   ],
+   "actors": [
+    {
+     "id": "otto",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:otto",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "And to stop it all wearing out, the gears spin on real rubies. Lab made, but real!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "glow",
+    "on_word": "rubies"
+   },
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "rubies",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Rubies? In a watch?!",
+   "speaker": "zoe",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "Rubies",
+     "target": "cast:zoe"
+    }
+   ],
+   "actors": [
+    {
+     "id": "zoe",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "jump",
+     "face": "shocked",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:zoe",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Luckily, some watches even wind themselves, with a weight that spins every time you move your wrist.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "otto",
+     "x": -1.5,
+     "z": 3.0,
+     "action": "point",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "zoe",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "jump",
+     "face": "happy",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "group",
+    "side": 0.0,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Unluckily, take it off for a weekend, and it just... stops.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "night",
+   "crowd": 0,
+   "prop_state": {
+    "state": "intact",
+    "on_word": "stops"
+   },
+   "fx": [
+    {
+     "kind": "zzz",
+     "on_word": "stops",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "insert",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": -3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Which makes it the only watch that needs you more than you need it.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "night",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "otto",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:otto",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "How a Watch Ticks for Years Without a Battery",
+  "description": "A wound spring, a tiny gate that lets energy out one tooth at a time, and a wheel that swings like a playground swing. Bonus: the bearings inside are real (lab-made) rubies.\n\nSources:\nhttps://en.wikipedia.org/wiki/Mechanical_watch\nhttps://en.wikipedia.org/wiki/Escapement\nhttps://en.wikipedia.org/wiki/Balance_wheel\n\n#watches #howitworks #engineering #shorts",
+  "tags": [
+   "how mechanical watches work",
+   "mechanical watch",
+   "escapement",
+   "balance wheel",
+   "automatic watch",
+   "watch rubies",
+   "how it works",
+   "engineering explained",
+   "no battery watch",
+   "watchmaking"
+  ]
+ },
+ "queue_topic": "How a mechanical watch keeps exact time without a single battery or microchip inside."
+}

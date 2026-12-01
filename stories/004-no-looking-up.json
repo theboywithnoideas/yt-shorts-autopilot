@@ -1,0 +1,535 @@
+{
+ "topic": "The town where looking at the night sky between midnight and 3 AM is illegal",
+ "facts": [
+  {
+   "claim": "About a third of humanity, and roughly 80% of North Americans, can no longer see the Milky Way because of light pollution",
+   "source": "https://www.science.org/doi/10.1126/sciadv.1600377"
+  },
+  {
+   "claim": "Under a truly dark sky a person can see roughly 2,500 stars at once",
+   "source": "https://en.wikipedia.org/wiki/Naked_eye"
+  },
+  {
+   "claim": "Green Bank, West Virginia is a real town with strict rules (a radio quiet zone) to protect its giant telescope",
+   "source": "https://en.wikipedia.org/wiki/National_Radio_Quiet_Zone"
+  }
+ ],
+ "setting": "town",
+ "light": "night",
+ "prop": {
+  "kind": "telescope",
+  "color": "#d9d4c4",
+  "color2": "#4a5a7a"
+ },
+ "cast": [
+  {
+   "id": "mayor",
+   "shirt": "#6b3fa0",
+   "pants": "#2a2433",
+   "hair": "#8a8a8a",
+   "hat": "top",
+   "hatColor": "#2a2433",
+   "height": 1.7,
+   "glasses": true,
+   "voice": "bm_daniel",
+   "skin": "#f4efe6",
+   "beard": false,
+   "dress": false
+  },
+  {
+   "id": "pip",
+   "shirt": "#ffcc33",
+   "pants": "#3a7bd5",
+   "hair": "#c4572e",
+   "hat": "beanie",
+   "hatColor": "#38c172",
+   "height": 1.3,
+   "dress": true,
+   "voice": "af_sky",
+   "skin": "#f4efe6",
+   "beard": false,
+   "glasses": false
+  }
+ ],
+ "beats": [
+  {
+   "text": "In this town, looking up at the sky between midnight and three AM is completely illegal!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "glow",
+    "on_word": "illegal"
+   },
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "illegal",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Eyes down, citizens! Eyes on your shoes!",
+   "speaker": "mayor",
+   "setting": null,
+   "light": null,
+   "crowd": 6,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "mayor",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "angry",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:mayor",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Every night, the whole town walks around staring at the ground like they lost a coin.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 12,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "mayor",
+     "x": -2.0,
+     "z": 3.0,
+     "action": "walk",
+     "face": "neutral",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "pip",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "walk",
+     "face": "confused",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "group",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Sounds crazy? Real towns have weird sky rules too.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "crazy",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "medium",
+    "target": "prop",
+    "side": -0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "In Green Bank, West Virginia, Wi-Fi is basically banned to protect a giant telescope.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "spin",
+    "on_word": "telescope"
+   },
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "aerial",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "But tonight, Pip is curious.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "curious",
+     "target": "cast:pip"
+    }
+   ],
+   "actors": [
+    {
+     "id": "pip",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "think",
+     "face": "confused",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:pip",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Just one tiny peek...",
+   "speaker": "pip",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "peek",
+     "target": "cast:pip"
+    }
+   ],
+   "actors": [
+    {
+     "id": "pip",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "scared",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:pip",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": -3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "She looks up... and sees more stars than anyone in the city has ever seen.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "stars",
+     "on_word": "stars",
+     "target": "cast:pip"
+    },
+    {
+     "kind": "flash",
+     "on_word": "sees",
+     "target": ""
+    }
+   ],
+   "actors": [
+    {
+     "id": "pip",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "neutral",
+     "facing": -1,
+     "face2": "shocked",
+     "face2_on_word": "stars"
+    }
+   ],
+   "camera": {
+    "type": "low",
+    "target": "cast:pip",
+    "side": 0.2,
+    "push": 0.5,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Here's the real part. Light pollution hides the Milky Way from about eighty percent of North Americans.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "But in a truly dark sky, you can see around two and a half thousand stars at once.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "glow",
+    "on_word": "thousand"
+   },
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "aerial",
+    "target": "prop",
+    "side": -0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Whoa. It's... beautiful.",
+   "speaker": "pip",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "hearts",
+     "on_word": "beautiful",
+     "target": "cast:pip"
+    }
+   ],
+   "actors": [
+    {
+     "id": "pip",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "happy",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:pip",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Luckily, the rule isn't about monsters. Unluckily, it's about work.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "mayor",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:mayor",
+    "side": -0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Anyone who looks up just stares until sunrise. Then nobody opens the bakery!",
+   "speaker": "mayor",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "bakery",
+     "target": "cast:mayor"
+    }
+   ],
+   "actors": [
+    {
+     "id": "mayor",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "angry",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:mayor",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "So the mayor made the rule, to save the town's breakfast.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "mayor",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "pip",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "idle",
+     "face": "confused",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "group",
+    "side": 0.0,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Pip's still out there. Mayor, there are no croissants!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "day",
+   "crowd": 6,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "zzz",
+     "on_word": "croissants",
+     "target": "cast:pip"
+    }
+   ],
+   "actors": [
+    {
+     "id": "pip",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "happy",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:pip",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "The Town Where Looking Up at Night Is Illegal",
+  "description": "Eyes down from midnight to 3 AM. The reason is real science: under a truly dark sky you can see about 2,500 stars at once, and most people in cities have never seen the Milky Way.\n\nSources:\nhttps://www.science.org/doi/10.1126/sciadv.1600377\nhttps://en.wikipedia.org/wiki/National_Radio_Quiet_Zone\n\n#inthistown #stars #lightpollution #shorts",
+  "tags": [
+   "in this town",
+   "weird town rules",
+   "night sky",
+   "light pollution",
+   "milky way",
+   "green bank",
+   "dark sky",
+   "story shorts",
+   "cartoon story",
+   "stargazing"
+  ]
+ },
+ "queue_topic": "In this town, nobody is allowed to look up at the sky between midnight and 3:00 AM."
+}
