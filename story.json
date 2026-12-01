@@ -1,0 +1,652 @@
+{
+  "topic": "10,000 Roman legionaries vs one modern Marine platoon with unlimited ammo",
+  "facts": [
+    {
+      "claim": "A Marine rifle platoon has roughly 40 Marines in three squads",
+      "source": "https://en.wikipedia.org/wiki/Platoon"
+    },
+    {
+      "claim": "The Roman pilum javelin was thrown at ranges of roughly 15 to 30 metres",
+      "source": "https://en.wikipedia.org/wiki/Pilum"
+    },
+    {
+      "claim": "Modern service rifles like the M27 have an effective range of about 550 metres",
+      "source": "https://en.wikipedia.org/wiki/M27_Infantry_Automatic_Rifle"
+    },
+    {
+      "claim": "The testudo was a Roman formation of locked shields used against arrows and stones",
+      "source": "https://en.wikipedia.org/wiki/Testudo_formation"
+    },
+    {
+      "claim": "Roman legionaries were expected to march about 30 km in five hours",
+      "source": "https://en.wikipedia.org/wiki/Roman_legion"
+    }
+  ],
+  "setting": "countryside",
+  "light": "day",
+  "prop": {
+    "kind": "wall",
+    "color": "#a8916a",
+    "color2": "#6b5a3a",
+    "x": 7,
+    "z": 0,
+    "rot": 1.5708
+  },
+  "look": "blocky-custom",
+  "max_shot": 2.2,
+  "voice": {
+    "CHATTERBOX_ALL": "1",
+    "CHATTERBOX_MODEL": "full",
+    "CHATTERBOX_EXAGGERATION": "0.7",
+    "CHATTERBOX_CFG": "0.35",
+    "NARR_TEMPO": "1.1",
+    "FISH_CAST": "{\"narrator\": \"bf322df2096a46f18c579d0baa36f41d\", \"cent\": \"536d3a5e000945adb7038665781a4aca\", \"sarge\": \"274434b3256f4e4cb35f8fc9fd54c1b8\"}"
+  },
+  "armies": [
+    {
+      "side": "roman",
+      "n": 2600,
+      "cols": 100,
+      "dir": 1,
+      "z": 0,
+      "path": [
+        [
+          0,
+          -75
+        ],
+        [
+          4,
+          -70
+        ],
+        [
+          8,
+          -55
+        ],
+        [
+          9,
+          -48
+        ],
+        [
+          11,
+          -32
+        ],
+        [
+          13,
+          -26
+        ],
+        [
+          14,
+          -30
+        ],
+        [
+          15,
+          -60
+        ]
+      ],
+      "losses": [
+        [
+          6,
+          0
+        ],
+        [
+          8,
+          0.12
+        ],
+        [
+          11,
+          0.25
+        ],
+        [
+          13,
+          0.42
+        ],
+        [
+          14,
+          0.48
+        ]
+      ],
+      "testudo": [
+        [
+          5.4,
+          9.5
+        ]
+      ]
+    },
+    {
+      "side": "marine",
+      "n": 40,
+      "cols": 20,
+      "spacing": 1.5,
+      "dir": -1,
+      "z": 0,
+      "path": [
+        [
+          0,
+          10
+        ]
+      ],
+      "fire": [
+        [
+          4.3,
+          8
+        ],
+        [
+          12,
+          13
+        ]
+      ]
+    }
+  ],
+  "cast": [
+    {
+      "id": "cent",
+      "name": "Centurion",
+      "skin": "#e3b48a",
+      "shirt": "#b02a25",
+      "shirt2": "#a8231f",
+      "outfit": "roman",
+      "pants": "#b02a25",
+      "hair": "#2a1d17",
+      "hat": "galea_centurion",
+      "hatColor": "#333333",
+      "beard": true,
+      "glasses": false,
+      "dress": false,
+      "gear": "scutum",
+      "style": "blocky",
+      "height": 1.75,
+      "voice": "bm_lewis"
+    },
+    {
+      "id": "sarge",
+      "name": "Sergeant",
+      "skin": "#c99a72",
+      "shirt": "#5b6b3a",
+      "outfit": "marpat",
+      "pants": "#5b6b3a",
+      "hair": "#2a1d17",
+      "hat": "combat",
+      "hatColor": "#7a7350",
+      "beard": false,
+      "glasses": false,
+      "dress": false,
+      "vest": true,
+      "gear": "rifle",
+      "style": "blocky",
+      "height": 1.8,
+      "voice": "am_onyx"
+    }
+  ],
+  "beats": [
+    {
+      "text": "Ten thousand Roman legionaries. Forty modern Marines. Unlimited ammo. Who wins?",
+      "speaker": "narrator",
+      "setting": null,
+      "light": null,
+      "crowd": 0,
+      "prop_state": null,
+      "fx": [
+        {
+          "kind": "flash",
+          "on_word": "wins",
+          "target": ""
+        }
+      ],
+      "actors": [],
+      "camera": {
+        "type": "top",
+        "target": "army:roman",
+        "side": 0.15,
+        "push": 0.5,
+        "roll": 0.0,
+        "glide": false
+      }
+    },
+    {
+      "text": "Ten thousand of us. Forty of them. This will take five minutes.",
+      "speaker": "cent",
+      "setting": null,
+      "light": null,
+      "crowd": 0,
+      "prop_state": null,
+      "fx": [],
+      "actors": [
+        {
+          "id": "cent",
+          "x": -71,
+          "z": 3,
+          "action": "point",
+          "face": "smug",
+          "facing": 1,
+          "face2": null,
+          "face2_on_word": null
+        }
+      ],
+      "camera": {
+        "type": "close",
+        "target": "cast:cent",
+        "side": -0.3,
+        "push": 0.5,
+        "roll": -3,
+        "glide": false
+      }
+    },
+    {
+      "text": "But those forty Marines carry rifles that hit targets over half a kilometre away.",
+      "speaker": "narrator",
+      "setting": null,
+      "light": null,
+      "crowd": 0,
+      "prop_state": null,
+      "fx": [],
+      "actors": [
+        {
+          "id": "sarge",
+          "x": 13,
+          "z": 3,
+          "action": "idle",
+          "face": "determined",
+          "facing": -1,
+          "face2": null,
+          "face2_on_word": null
+        }
+      ],
+      "camera": {
+        "type": "low",
+        "target": "cast:sarge",
+        "side": 0.3,
+        "push": 0.5,
+        "roll": 4,
+        "glide": false
+      }
+    },
+    {
+      "text": "The Romans' best ranged weapon? A javelin you can throw about thirty metres.",
+      "speaker": "narrator",
+      "setting": null,
+      "light": null,
+      "crowd": 0,
+      "prop_state": null,
+      "fx": [
+        {
+          "kind": "question",
+          "on_word": "javelin",
+          "target": "cast:cent"
+        }
+      ],
+      "actors": [
+        {
+          "id": "cent",
+          "x": -71,
+          "z": 3,
+          "action": "point",
+          "face": "confused",
+          "facing": 1,
+          "face2": null,
+          "face2_on_word": null
+        }
+      ],
+      "camera": {
+        "type": "medium",
+        "target": "cast:cent",
+        "side": 0.35,
+        "push": 0.4,
+        "roll": 0.0,
+        "glide": false
+      }
+    },
+    {
+      "text": "That's a five hundred metre walk, straight into gunfire.",
+      "speaker": "narrator",
+      "setting": null,
+      "light": null,
+      "crowd": 0,
+      "prop_state": null,
+      "fx": [
+        {
+          "kind": "shake",
+          "on_word": "gunfire",
+          "target": ""
+        }
+      ],
+      "actors": [],
+      "camera": {
+        "type": "aerial",
+        "target": "battle",
+        "side": 0.45,
+        "push": 0.5,
+        "roll": 0.0,
+        "glide": false
+      }
+    },
+    {
+      "text": "Testudo! Shields up!",
+      "speaker": "cent",
+      "setting": null,
+      "light": null,
+      "crowd": 0,
+      "prop_state": null,
+      "fx": [
+        {
+          "kind": "exclaim",
+          "on_word": "Testudo",
+          "target": "cast:cent"
+        }
+      ],
+      "actors": [
+        {
+          "id": "cent",
+          "x": -66,
+          "z": 3,
+          "action": "cheer",
+          "face": "angry",
+          "facing": 1,
+          "face2": null,
+          "face2_on_word": null
+        }
+      ],
+      "camera": {
+        "type": "low",
+        "target": "cast:cent",
+        "side": -0.25,
+        "push": 0.5,
+        "roll": -5,
+        "glide": false
+      }
+    },
+    {
+      "text": "The famous shield turtle stopped arrows and rocks. Against rifle rounds? It's wood and leather.",
+      "speaker": "narrator",
+      "setting": null,
+      "light": null,
+      "crowd": 0,
+      "prop_state": null,
+      "fx": [
+        {
+          "kind": "bang",
+          "on_word": "rounds",
+          "target": ""
+        },
+        {
+          "kind": "shake",
+          "on_word": "rounds",
+          "target": ""
+        }
+      ],
+      "actors": [],
+      "camera": {
+        "type": "wide",
+        "target": "army:roman",
+        "side": -0.5,
+        "push": 0.5,
+        "roll": 0.0,
+        "glide": false
+      }
+    },
+    {
+      "text": "Sir... they're still coming.",
+      "speaker": "sarge",
+      "setting": null,
+      "light": null,
+      "crowd": 0,
+      "prop_state": null,
+      "fx": [
+        {
+          "kind": "sweat",
+          "on_word": "coming",
+          "target": "cast:sarge"
+        }
+      ],
+      "actors": [
+        {
+          "id": "sarge",
+          "x": 13,
+          "z": 3,
+          "action": "idle",
+          "face": "scared",
+          "facing": -1,
+          "face2": null,
+          "face2_on_word": null
+        }
+      ],
+      "camera": {
+        "type": "close",
+        "target": "cast:sarge",
+        "side": 0.3,
+        "push": 0.5,
+        "roll": 0.0,
+        "glide": false
+      }
+    },
+    {
+      "text": "Because legionaries were absolute machines. They marched thirty kilometres in five hours, in armour.",
+      "speaker": "narrator",
+      "setting": null,
+      "light": null,
+      "crowd": 0,
+      "prop_state": null,
+      "fx": [],
+      "actors": [],
+      "camera": {
+        "type": "top",
+        "target": "army:roman",
+        "side": -0.2,
+        "push": 0.5,
+        "roll": 0.0,
+        "glide": false
+      }
+    },
+    {
+      "text": "And here's the twist. The ammo is unlimited. The Marines are not.",
+      "speaker": "narrator",
+      "setting": null,
+      "light": null,
+      "crowd": 0,
+      "prop_state": null,
+      "fx": [
+        {
+          "kind": "zzz",
+          "on_word": "not",
+          "target": "cast:sarge"
+        }
+      ],
+      "actors": [
+        {
+          "id": "sarge",
+          "x": 13,
+          "z": 3,
+          "action": "idle",
+          "face": "neutral",
+          "facing": -1,
+          "face2": "sad",
+          "face2_on_word": "not"
+        }
+      ],
+      "camera": {
+        "type": "medium",
+        "target": "cast:sarge",
+        "side": -0.3,
+        "push": 0.4,
+        "roll": 0.0,
+        "glide": false
+      }
+    },
+    {
+      "text": "You see, ten thousand men don't need to win one fight. They just need to keep coming, all night long.",
+      "speaker": "narrator",
+      "setting": null,
+      "light": "night",
+      "crowd": 0,
+      "prop_state": null,
+      "fx": [],
+      "actors": [],
+      "camera": {
+        "type": "aerial",
+        "target": "battle",
+        "side": -0.4,
+        "push": 0.5,
+        "roll": 0.0,
+        "glide": false
+      }
+    },
+    {
+      "text": "So the Marines do what soldiers have done for thousands of years. They dig in, behind a wall.",
+      "speaker": "narrator",
+      "setting": null,
+      "light": "night",
+      "crowd": 0,
+      "prop_state": null,
+      "fx": [
+        {
+          "kind": "dust",
+          "on_word": "wall",
+          "target": ""
+        }
+      ],
+      "actors": [],
+      "camera": {
+        "type": "wide",
+        "target": "prop",
+        "side": 0.4,
+        "push": 0.4,
+        "roll": 0.0,
+        "glide": false
+      }
+    },
+    {
+      "text": "Rifles beat shields. Walls beat tired legs.",
+      "speaker": "narrator",
+      "setting": null,
+      "light": "night",
+      "crowd": 0,
+      "prop_state": null,
+      "fx": [
+        {
+          "kind": "shake",
+          "on_word": "Rifles",
+          "target": ""
+        }
+      ],
+      "actors": [],
+      "camera": {
+        "type": "low",
+        "target": "army:marine",
+        "side": -0.35,
+        "push": 0.5,
+        "roll": 4,
+        "glide": false
+      }
+    },
+    {
+      "text": "By sunrise, the legion has had enough, and it marches home.",
+      "speaker": "narrator",
+      "setting": null,
+      "light": "golden",
+      "crowd": 0,
+      "prop_state": null,
+      "fx": [],
+      "actors": [],
+      "camera": {
+        "type": "top",
+        "target": "battle",
+        "side": 0.2,
+        "push": 0.4,
+        "roll": 0.0,
+        "glide": false
+      }
+    },
+    {
+      "text": "Fine. You win. So how do I join your legion?",
+      "speaker": "cent",
+      "setting": null,
+      "light": "golden",
+      "crowd": 0,
+      "prop_state": null,
+      "fx": [
+        {
+          "kind": "question",
+          "on_word": "join",
+          "target": "cast:cent"
+        }
+      ],
+      "actors": [
+        {
+          "id": "cent",
+          "x": -20,
+          "z": 3,
+          "action": "idle",
+          "face": "confused",
+          "facing": 1,
+          "face2": null,
+          "face2_on_word": null
+        }
+      ],
+      "camera": {
+        "type": "close",
+        "target": "cast:cent",
+        "side": 0.3,
+        "push": 0.5,
+        "roll": 0.0,
+        "glide": false
+      }
+    },
+    {
+      "text": "Easy. Do you like crayons?",
+      "speaker": "sarge",
+      "setting": null,
+      "light": "golden",
+      "crowd": 0,
+      "prop_state": null,
+      "fx": [],
+      "actors": [
+        {
+          "id": "sarge",
+          "x": -17,
+          "z": 3,
+          "action": "idle",
+          "face": "smug",
+          "facing": -1,
+          "face2": null,
+          "face2_on_word": null
+        }
+      ],
+      "camera": {
+        "type": "close",
+        "target": "cast:sarge",
+        "side": -0.25,
+        "push": 0.5,
+        "roll": 4,
+        "glide": false
+      }
+    }
+  ],
+  "meta": {
+    "title": "10,000 Romans vs 40 Marines (Unlimited Ammo)",
+    "description": "Forty rifles that reach over half a kilometre against javelins that reach about thirty metres. But Romans could march thirty kilometres in five hours in armour, and unlimited ammo doesn't mean unlimited sleep.\n\nSources:\nhttps://en.wikipedia.org/wiki/Pilum\nhttps://en.wikipedia.org/wiki/Testudo_formation\nhttps://en.wikipedia.org/wiki/Roman_legion\n\n#versus #romans #history #shorts",
+    "tags": [
+      "romans vs marines",
+      "who would win",
+      "roman legion",
+      "testudo formation",
+      "history vs modern",
+      "versus battle",
+      "roman army facts",
+      "military history",
+      "pilum",
+      "cartoon battle"
+    ]
+  },
+  "thumb": {
+    "versus": true,
+    "lines": [
+      [
+        "10,000 ROMANS",
+        "#ffffff"
+      ],
+      [
+        "40 MARINES",
+        "#ffd21f"
+      ]
+    ]
+  }
+}

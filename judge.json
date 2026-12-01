@@ -1,0 +1,14 @@
+{
+ "pass": true,
+ "score": {
+  "hook": 8.0,
+  "pacing": 10.0,
+  "audio": 10.0,
+  "picture": 10.0,
+  "captions": 10.0
+ },
+ "overall": 9.6,
+ "problems": [
+  "hook: first cut after 2.5s"
+ ]
+}
