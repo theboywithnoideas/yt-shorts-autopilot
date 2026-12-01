@@ -15,9 +15,14 @@ on:
         description: "Upload to YouTube"
         type: boolean
         default: true
+      chained:
+        description: "Started by the previous run (applies the daily cap)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: shorts
@@ -42,7 +47,7 @@ jobs:
       - name: Quota check (YouTube allows ~6 uploads/day)
         id: q
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "go=true" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.chained }}" != "true" ]; then echo "go=true" >> "$GITHUB_OUTPUT"
           elif [ -z "$YT_REFRESH_TOKEN" ]; then echo "Secrets not set yet (see SETUP.md) -> skip"; echo "go=false" >> "$GITHUB_OUTPUT"
           else python3 pipeline/quota.py; fi
 
@@ -115,3 +120,14 @@ jobs:
           git add -A topics.txt stories
           git commit -m "Requeue topic that failed" || exit 0
           git pull --rebase -q origin main && git push
+
+      - name: Start the next video right away (back to back while ready stories remain)
+        if: success() && steps.q.outputs.go == 'true' && github.event.inputs.story == '' && github.event.inputs.upload != 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git pull -q origin main || true
+          python3 pipeline/quota.py | tee /tmp/q.txt
+          if grep -q GO /tmp/q.txt && ls stories/*.json >/dev/null 2>&1; then
+            gh workflow run daily-short.yml --ref main -f chained=true -f upload=true && echo "next video started"
+          fi
