@@ -34,18 +34,25 @@ function pose(action: Action, t: number) {
   return { legX, armX, armZ, bob, lean, jitter };
 }
 
-export const BlockyActor: React.FC<{ m: CastMember; t: number; action: Action; face: Face; blink: boolean; yaw: number; ink: number; resY: number; tint: THREE.Color }> =
-  ({ m, t, action, face, blink, yaw, ink, resY, tint }) => {
+export const BlockyActor: React.FC<{ m: CastMember; t: number; action: Action; face: Face; blink: boolean; yaw: number; ink: number; resY: number; tint: THREE.Color; mouth?: number }> =
+  ({ m, t, action, face, blink, yaw, ink, resY, tint, mouth = -1 }) => {
     const { cv, tex } = useMemo(() => {
       const c = document.createElement('canvas'); c.width = c.height = 300;
       const x = new THREE.CanvasTexture(c); x.colorSpace = THREE.SRGBColorSpace; return { cv: c, tex: x };
     }, []);
     const ctx = cv.getContext('2d')!;
-    drawDecalFace(ctx, face, blink, !!m.beard, !!m.glasses, m.hair, m.acc === 'shades' ? (m.accColor ?? '#e0457b') : ''); tex.needsUpdate = true;
+    drawDecalFace(ctx, face, blink, !!m.beard, !!m.glasses, m.hair, m.acc === 'shades' ? (m.accColor ?? '#e0457b') : '', mouth); tex.needsUpdate = true;
 
     const H = m.height ?? 1.7, U = H / 5.3;
     const legH = 2 * U, torsoH = 2 * U, torsoW = 2 * U, limbW = U * 0.96, D = U;
-    const pz = pose(action, t); let { armX, armZ } = pz; const { legX, bob, lean, jitter } = pz;
+    const pz = pose(action, t); let { armX, armZ, lean } = pz; const { legX, bob, jitter } = pz;
+    if (mouth >= 0 && (action === 'idle' || action === 'think')) {  // talking: hand gestures that follow the voice, small nods
+      const g = Math.sin(t * 3.3) * 0.5 + 0.5;
+      armX = [armX[0] - 0.25 * g, -0.55 - 0.5 * g - mouth * 0.3]; armZ = [armZ[0] + 0.1 * g, armZ[1] - 0.25];
+      lean += Math.sin(t * 5.1) * 0.03 + mouth * 0.03;
+    }
+    // squash and stretch: stretch going up on a jump, squash on landing; a soft breath when standing
+    const sq = action === 'jump' ? 1 + 0.14 * Math.cos(t * 10) : action === 'idle' ? 1 + Math.sin(t * 2.2) * 0.012 : 1;
     if (m.gear === 'rifle' && !['cheer', 'panic', 'fall', 'jump'].includes(action)) { armX = [-1.25, -1.45]; armZ = [0.18, -0.12]; }
     if (m.gear === 'scutum' && !['cheer', 'panic', 'fall', 'jump'].includes(action)) { armX = [-0.55, armX[1] - 0.2]; armZ = [-0.25, armZ[1]]; }
     const hipY = legH, shY = legH + torsoH, head = U * 1.15;
@@ -56,7 +63,7 @@ export const BlockyActor: React.FC<{ m: CastMember; t: number; action: Action; f
     const oo = { kind: outfit, c1: m.shirt, c2: acc, skin: m.skin, sleeves: m.sleeves, shoes: m.shoes, pants: legCol };
     return (
       <group rotation={[0, yaw, 0]}>
-        <group position={[jitter, bob * H, 0]} rotation={[lean, 0, 0]}>
+        <group position={[jitter, bob * H, 0]} rotation={[lean, 0, 0]} scale={[1 / Math.sqrt(sq), sq, 1 / Math.sqrt(sq)]}>
           {[-1, 1].map((s, i) => (
             <group key={'l' + i} position={[s * U / 2, hipY, 0]} rotation={[legX[i], 0, 0]}>
               <Blk p={[0, -legH / 2, 0]} s={[limbW, legH, D]} c={legCol} mat={outfitMat('leg', oo)} ink={ink} resY={resY} />

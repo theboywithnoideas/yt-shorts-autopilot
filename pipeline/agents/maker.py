@@ -193,8 +193,28 @@ def mux(video, audio, out):
                     "-shortest", "-movflags", "+faststart", str(out)], check=True)
 
 
+def talk_track(story, voice, run_dir, fps):
+    """Lip-sync data: who is speaking when, and voice loudness per frame (drives mouth flaps + talking gestures)."""
+    import numpy as np, soundfile as sf
+    wav_p = pathlib.Path(run_dir) / "voice.wav"
+    segs = []
+    for b, ln in zip(story["beats"], voice.get("lines", [])):
+        if b.get("speaker") and b["speaker"] != "narrator":
+            segs.append([b["speaker"], round(ln["start"] * fps), round(ln["end"] * fps)])
+    if not segs or not wav_p.exists(): return segs, []
+    a, sr = sf.read(str(wav_p), dtype="float32")
+    if a.ndim > 1: a = a.mean(1)
+    hop = sr // fps; n = len(a) // hop
+    rms = np.sqrt((a[: n * hop].reshape(n, hop) ** 2).mean(1)); rms = rms / (np.percentile(rms, 95) or 1)
+    return segs, [round(float(min(1, x)), 2) for x in rms]
+
+
 def run(story, voice, run_dir):
     plan = build_plan(story, voice)
+    try:
+        plan["talk"], plan["amp"] = talk_track(story, voice, run_dir, plan["fps"])
+    except Exception as e:
+        log("maker: lip-sync skipped:", e)
     save_json(run_dir / "plan.json", plan)
     save_json(run_dir / "props.json", {"plan": plan})
     log("maker: sound design")

@@ -144,6 +144,15 @@ const skyMat = (top: string, hor: string) => new THREE.ShaderMaterial({
   fragmentShader: 'uniform vec3 uTop; uniform vec3 uHor; varying vec3 vP; void main(){ float h = clamp(normalize(vP).y*1.6,0.0,1.0); gl_FragColor = linearToOutputTexel(vec4(mix(uHor,uTop,pow(h,0.7)),1.0));} ',
 });
 
+// Who is talking on this frame (set by the scene each frame before actors render) and how open their mouth is.
+let TALK: { id: string; open: number } | null = null;
+function talkAt(plan: Plan, f: number) {
+  const seg = plan.talk?.find(([, a, b]) => f >= a && f < b);
+  if (!seg) return null;
+  const amp = plan.amp ?? []; const a = (amp[f] ?? 0) * 0.6 + (amp[f - 1] ?? 0) * 0.4;  // light smoothing, no flicker
+  return { id: seg[0], open: Math.min(1, Math.max(0, (a - 0.12) * 1.6)) };
+}
+
 const Actor3D: React.FC<{ an: ActorNow; f: number; cam: Cam; tint: THREE.Color; ink: number; resY: number }> = ({ an, f, cam, tint, ink, resY }) => {
   const camYaw = Math.atan2(cam.pos.x - an.pos.x, cam.pos.z - an.pos.z);
   const moving = !!SPEED[an.action];
@@ -158,7 +167,8 @@ const Actor3D: React.FC<{ an: ActorNow; f: number; cam: Cam; tint: THREE.Color; 
         <circleGeometry args={[0.5, 24]} />
         <meshBasicMaterial color="#1a1420" transparent opacity={0.35} depthWrite={false} />
       </mesh>
-      <BlockyActor m={an.m} t={an.t} action={an.action} face={an.face} blink={blink} yaw={yaw} ink={ink} resY={resY} tint={tint} />
+      <BlockyActor m={an.m} t={an.t} action={an.action} face={an.face} blink={blink} yaw={yaw} ink={ink} resY={resY} tint={tint}
+        mouth={TALK && TALK.id === an.m.id ? TALK.open : -1} />
     </group>
   );
 };
@@ -211,6 +221,7 @@ const FxSprite: React.FC<{ kind: any; pos: THREE.Vector3; age: number; size: num
 const Scene: React.FC<{ plan: Plan; f: number }> = ({ plan, f }) => {
   const { camera, scene } = useThree();
   const idx = shotAt(plan, f); const shot = plan.shots[idx];
+  TALK = talkAt(plan, f);
   const setting = shot.setting ?? plan.setting, light = shot.light ?? plan.light, L = LOOK[light];
   const world = useMemo(() => buildWorld(setting, plan.seed), [setting, plan.seed]);
   const water = world.water;

@@ -201,7 +201,7 @@ function drawBlocky(c: Ctx, m: CastMember, pose: Pose) {
 }
 
 // Classic block-avatar decal face: white round eyes with small pupils, thin brows, open coloured mouth. Drawn on a 300x300 canvas.
-export function drawDecalFace(c: Ctx, face: Face, blink: boolean, beard = false, glasses = false, hair = '#2a1d17', shades = '') {
+export function drawDecalFace(c: Ctx, face: Face, blink: boolean, beard = false, glasses = false, hair = '#2a1d17', shades = '', mouth = -1) {
   c.clearRect(0, 0, 300, 300);
   const ink = '#1a1418', cx = 150, ey = 128, ex = 46;
   const wide = face === 'shocked' || face === 'scared';
@@ -245,6 +245,12 @@ export function drawDecalFace(c: Ctx, face: Face, blink: boolean, beard = false,
   }
   const my = 205, fillM = '#e8553b';
   c.beginPath(); c.lineWidth = 6; c.strokeStyle = ink;
+  if (mouth >= 0.08) {  // talking: open mouth sized by the voice, keeps a hint of the expression
+    const w = face === 'happy' || face === 'laughing' ? 30 : 22, h = 6 + mouth * 26, up = face === 'sad' || face === 'angry' ? 4 : -2;
+    c.ellipse(cx, my + up + h * 0.3, w, h, 0, 0, Math.PI * 2); c.fillStyle = '#7a1f22'; c.fill(); c.stroke();
+    c.beginPath(); c.ellipse(cx, my + up + h * 0.3 + h * 0.45, w * 0.55, h * 0.4, 0, Math.PI, 0); c.fillStyle = fillM; c.fill();  // tongue
+    return;
+  }
   switch (face) {
     case 'happy': case 'laughing': c.moveTo(cx - 40, my - 12); c.quadraticCurveTo(cx, my + 40, cx + 40, my - 12); c.closePath(); c.fillStyle = fillM; c.fill(); c.stroke(); break;
     case 'shocked': case 'scared': c.moveTo(cx - 20, my + 8); c.quadraticCurveTo(cx, my - 22, cx + 20, my + 8); c.quadraticCurveTo(cx, my + 16, cx - 20, my + 8); c.fillStyle = fillM; c.fill(); c.stroke(); break;
