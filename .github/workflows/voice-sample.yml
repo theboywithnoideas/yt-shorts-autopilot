@@ -17,4 +17,4 @@ jobs:
       - name: Push samples to the voice-samples branch
         run: |
           git config user.name "shorts-bot"; git config user.email "actions@users.noreply.github.com"
-          git checkout -B voice-samples && git add -f samples/*.wav && git commit -qm "Voice samples" && git push -f origin voice-samples
+          mkdir /tmp/s && cp samples/*.wav /tmp/s/ && git checkout -q --orphan voice-samples && git rm -rqf . && mkdir -p samples && cp /tmp/s/*.wav samples/ && git add -f samples/*.wav && git commit -qm "Voice samples" && git push -f origin voice-samples
