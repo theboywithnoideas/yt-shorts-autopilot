@@ -1,5 +1,4 @@
 # Topic queue: one per line, top first. The idea agent uses these before inventing its own. Lines starting with # are ignored.
-What if a zombie invasion started inside a massive cruise ship in the middle of the Pacific Ocean?
 ClownPierce and an army of Minecraft PvP sweats vs. a 1940s WWII armored tank division.
 In this town, nobody is allowed to look up at the sky between midnight and 3:00 AM.
 How a mechanical watch keeps exact time without a single battery or microchip inside.
