@@ -93,10 +93,27 @@ const Hair: React.FC<{ m: CastMember; head: number; ink: number; resY: number }>
   const pieces: React.ReactNode[] = [];
   pieces.push(<group key="cap">{B([0, h * 0.27, -h * 0.06], [h * 1.3, h * 0.66, h * 1.16], [0, 0, 0], 'hemi')}</group>);
   pieces.push(<group key="back">{B([0, -h * 0.05, -h * 0.4], [h * 1.24, h * 0.8, h * 0.32], [0, 0, 0], 'head')}</group>);
-  if (style === 'messy') for (let i = 0; i < 12; i++) {
-    const a = -Math.PI / 2 - 0.2 + (i / 11) * (Math.PI + 0.4) + (rnd() - 0.5) * 0.2; // front arc, tips flop down/out
-    const x = Math.sin(a) * h * 0.52, z = Math.cos(a) * h * 0.45 + h * 0.02, sc = 0.38 + rnd() * 0.22;
-    pieces.push(<group key={'t' + i}>{B([x, h * 0.52 + rnd() * h * 0.06, z], [h * sc, h * sc * 1.4, h * sc * 0.7], [Math.cos(a) * 2.0, 0, -Math.sin(a) * 1.3], 'cone')}</group>);
+  if (style === 'messy') {
+    pieces.length = 0;  // fuller volume: big rounded mop + chunky strands that fall outward and down
+    pieces.push(<group key="mop">{B([0, h * 0.26, -h * 0.08], [h * 1.42, h * 0.86, h * 1.3], [0, 0, 0], 'hemi')}</group>);
+    pieces.push(<group key="back">{B([0, -h * 0.02, -h * 0.42], [h * 1.3, h * 0.9, h * 0.4], [0, 0, 0], 'head')}</group>);
+    for (let i = 0; i < 18; i++) {
+      const a = (i / 18) * Math.PI * 2 + (rnd() - 0.5) * 0.25;           // around the head
+      const front = Math.cos(a) > 0.55;
+      const y = front ? h * (0.3 + rnd() * 0.08) : h * (0.22 + rnd() * 0.35);
+      const rr = h * (front ? 0.5 : 0.62);
+      const x = Math.sin(a) * rr, z = Math.cos(a) * rr * 0.95 - h * 0.06;
+      const len = h * (0.45 + rnd() * 0.3), wid = h * (0.26 + rnd() * 0.12);
+      // tip points outward and droops; front strands hang over the forehead
+      const tilt = front ? 2.5 : 1.5 + rnd() * 0.5;
+      pieces.push(<group key={'s' + i} position={[x, y, z]} rotation={[0, a, 0]}>
+        {B([0, 0, 0], [wid, len, wid * 0.7], [tilt, 0, (rnd() - 0.5) * 0.6], 'pyr')}
+      </group>);
+    }
+    for (let i = 0; i < 5; i++) {  // a few strands sticking up on top
+      const a = rnd() * Math.PI * 2, r0 = h * 0.25 * rnd();
+      pieces.push(<group key={'u' + i}>{B([Math.sin(a) * r0, h * 0.62, Math.cos(a) * r0 - h * 0.1], [h * 0.3, h * 0.4, h * 0.22], [-0.5 + rnd() * 0.4, a, (rnd() - 0.5) * 0.9], 'pyr')}</group>);
+    }
   }
   if (style === 'swoop') {
     pieces.push(<group key="f1">{B([-h * 0.15, h * 0.42, h * 0.42], [h * 0.9, h * 0.25, h * 0.35], [0.5, 0, 0.35])}</group>);

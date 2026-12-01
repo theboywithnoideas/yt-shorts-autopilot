@@ -245,11 +245,16 @@ const Scene: React.FC<{ plan: Plan; f: number }> = ({ plan, f }) => {
   const actors = actorsNow(plan, shot, f);
   // crowd extras
   const crowd = useMemo(() => {
-    const r = rng(plan.seed + 99); const n = Math.min(14, shot.crowd ?? 0); const arr: ActorInShot[] = []; const ms: CastMember[] = [];
+    const r = rng(plan.seed + 99); const n = Math.min(21, shot.crowd ?? 0); const arr: ActorInShot[] = []; const ms: CastMember[] = [];
     const shirts = ['#c0503e', '#3f6fb0', '#e0b13a', '#5d9a5a', '#8a5aa8', '#e07b39', '#7c8b99'];
     for (let i = 0; i < n; i++) {
       const id = 'x' + i;
       ms.push({ id, skin: ['#f2c9a0', '#d9a77c', '#a8714a', '#7a4b2e'][Math.floor(r() * 4)], shirt: shirts[Math.floor(r() * shirts.length)], pants: '#3b3346', hair: ['#3a2a1e', '#7a4a22', '#1d1b22', '#c9a050'][Math.floor(r() * 4)], hat: (['none', 'cap', 'bowler', 'top', 'none'] as const)[Math.floor(r() * 5)], hatColor: shirts[Math.floor(r() * shirts.length)], height: 1.55 + r() * 0.3 });
+      if (plan.cast[0]?.style === 'blocky') Object.assign(ms[ms.length - 1], {
+        style: 'blocky', outfit: (['plain', 'stripes', 'trim', 'jacket', 'twotone', 'plaid'] as const)[Math.floor(r() * 6)],
+        shirt2: ['#2b2b6e', '#e8e8e8', '#1d1d24', '#c9d3e0', '#f3c623'][Math.floor(r() * 5)],
+        hairStyle: (['messy', 'swoop', 'long', 'slick'] as const)[Math.floor(r() * 4)], hat: (['none', 'none', 'none', 'cap', 'hood'] as const)[Math.floor(r() * 5)],
+        pants: ['#2b2f3a', '#3f5f8a', '#5a4a3a', '#1d1d24'][Math.floor(r() * 4)], height: 1.6 + r() * 0.2 });
       arr.push({ id, x: (i % 7 - 3) * 1.3 + (r() - 0.5) * 0.5, z: -2.5 - Math.floor(i / 7) * 1.6 - r() * 0.4, action: 'idle', face: 'neutral' });
     }
     return { arr, ms };

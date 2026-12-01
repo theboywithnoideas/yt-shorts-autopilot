@@ -110,8 +110,17 @@ def build_plan(story, voice):
             c.setdefault("hairStyle", ["swoop", "long" if c.get("dress") else "slick", "messy", "swoop"][h % 4])
             if c["outfit"] != "plain" and not c.get("shirt2"):
                 c["shirt2"] = ["#2b2b6e", "#e8e8e8", "#1d1d24", "#c9d3e0", "#f3c623"][h % 5]
-    if town and story["cast"]:  # the recurring main character
-        story["cast"][0].update(MAIN_CHARACTER)
+    if town:  # busy town: background townsfolk in wider shots
+        for sh in shots:
+            if sh["camera"]["type"] in ("wide", "aerial"): sh["crowd"] = max(sh.get("crowd", 0), 12)
+            elif sh["camera"]["type"] in ("medium", "low"): sh["crowd"] = max(sh.get("crowd", 0), 7)
+    if town and story["cast"]:  # the recurring main character = whoever is on screen most
+        seen = {}
+        for sh in shots:
+            for a in sh["actors"]:
+                seen[a["id"]] = seen.get(a["id"], 0) + sh["to"] - sh["from"]
+        hero = max(story["cast"], key=lambda c: seen.get(c["id"], 0))
+        hero.update(MAIN_CHARACTER)
     return {"seed": random.randint(1, 10_000), "fps": FPS, "durationInFrames": total, "width": W, "height": H,
             "setting": story["setting"], "light": story["light"], "cast": story["cast"],
             "prop": story["prop"], "shots": shots,

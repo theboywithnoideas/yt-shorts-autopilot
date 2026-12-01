@@ -1,3 +1,4 @@
+import os
 """Ready-written stories (stories/*.json) are made before anything else and need no Claude API key.
 
 Each file is a story in the idea agent's format plus optional "meta": {title, description, tags} and "queue_topic"
@@ -10,8 +11,21 @@ POSTED = DIR / "posted"
 FAILED = DIR / "failed"
 
 
+def _town(p):
+    import json
+    try:
+        s = json.loads(p.read_text())
+        return s.get("look") == "blocky" or s["beats"][0]["text"].lower().startswith("in this town")
+    except Exception:
+        return False
+
+
 def pending():
-    return sorted(p for p in DIR.glob("*.json")) if DIR.exists() else []
+    """Ready stories; "In this town" ones first (TOWN_FIRST=0 turns that off)."""
+    files = sorted(p for p in DIR.glob("*.json")) if DIR.exists() else []
+    if os.environ.get("TOWN_FIRST", "1") != "0":
+        files.sort(key=lambda p: not _town(p))
+    return files
 
 
 def normalize(story):
