@@ -250,9 +250,9 @@ function state(f) {
   const front = -(10 - z) * 0.9 - 6;           // metres: Roman front rank on the x axis (Marines stand near x = 0)
   const moving = Math.abs(z - zp) > 0.002, retreat = z < zp - 0.002;
   const loss = pathAt(R.losses.map(([a, b]) => [a, b]), f);
-  return { front, moving, retreat, loss, testudo: inWin(R.testudo, f), fire: inWin(M.fire, f), wall: clamp((f - 1760) / 190), t: f / FPS };
+  return { front, moving, retreat, loss, testudo: inWin(R.testudo, f), fire: inWin(M.fire, f), wall: clamp((f - P.shots[20].from - 7) / Math.max(1, P.shots[22].from - P.shots[20].from - 10)), t: f / FPS };
 }
-function lightAt(s) { return s.light || (s.from >= 1448 && s.from < 1526 ? 'dusk' : 'day'); }
+function lightAt(s) { return s.light || (P.shots.indexOf(s) === 17 ? 'dusk' : 'day'); }
 const LIGHT = {
   day: { sky: ['#2f86f0', '#a8d8ff'], far: '#8fb7e0', hill: '#86c06a', hill2: '#6aa851', ground: '#86c454', ground2: '#6fae43', tint: null },
   dusk: { sky: ['#5b6fd0', '#ffb47a'], far: '#8f86b8', hill: '#7fa25e', hill2: '#628a4b', ground: '#7fae4c', ground2: '#678f3c', tint: '#ffd8b8' },
@@ -375,7 +375,7 @@ function topScene(st, f, L, cam) {
 function talkAmp(id, f) { const on = (P.talk || []).some(([who, a, b]) => who === id && f >= a && f < b); return on ? clamp((P.amp[f] || 0) * 1.3) : -1; }
 function castShot(s, f, L, st) {
   const id = s.camera.target.split(':')[1], k = (f - s.from) / (s.to - s.from), t = f / FPS, type = s.camera.type;
-  const isCent = id === 'cent';
+  const isCent = id === 'cent', I = P.shots.indexOf(s);
   // background: blurred field, Romans behind the centurion, Marines (and the wall) behind the sergeant
   const bg = BG.getContext('2d'); const old = g; g = bg;
   CAM = isCent ? { x: st.front - 14 + k * 1.5, z: -68, h: type === 'low' ? 0.6 : 1.7, hor: type === 'low' ? 1250 : 820, foc: 1200 } : { x: 6 - k * 1.5, z: MZ - 8, h: type === 'low' ? 0.6 : 1.7, hor: type === 'low' ? 1250 : 820, foc: 1200 };
@@ -390,13 +390,13 @@ function castShot(s, f, L, st) {
   const mouth = talkAmp(id, f), nod = mouth > 0 ? Math.sin(t * 9) * 0.03 * mouth : 0, blink = (t % 3.3) < 0.1;
   g.save(); g.translate(x, base + (type === 'low' ? 0 : Math.sin(t * 2) * 3)); g.scale(isCent ? sc : -sc, sc * (1 + Math.sin(t * 2.2) * 0.006));
   if (isCent) {
-    const arm = (s.from === 302) ? 1 : (s.from === 530 || s.from === 2284) ? 2 : 0;
-    const shield = s.from === 815 ? (f > 840 ? 'up' : 'front') : 'side';
-    drawRoman({ cent: true, mouth, t, blink, shield, arm, talkNod: nod, brow: s.from === 815 ? 1 : 0, worried: s.from === 611 || s.from === 2230 ? 1 : 0, pilum: s.from === 530 });
+    const arm = I === 3 ? 1 : (I === 6 || I === 27) ? 2 : 0;
+    const shield = I === 10 ? (f > s.from + 25 ? 'up' : 'front') : 'side';
+    drawRoman({ cent: true, mouth, t, blink, shield, arm, talkNod: nod, brow: I === 10 ? 1 : 0, worried: I === 7 || I === 26 ? 1 : 0, pilum: I === 6 });
   } else {
-    const fx = s.fx || [], sweat = fx.some((e) => e.kind === 'sweat') ? Math.max(0, t - 36.9) : 0, sleepy = fx.some((e) => e.kind === 'zzz') ? clamp((f - 1470) / 40) : 0;
-    const pose = s.from === 2386 ? 'free' : type === 'low' ? 'aim' : 'ready';
-    drawMarine({ sarge: true, mouth, t, blink, pose, talkNod: nod, sweat, sleepy, crayon: s.from === 2386 ? 1 : 0, recoil: type === 'low' && st.fire ? (Math.floor(t * 6) % 2) : 0, brow: s.from === 364 ? 1 : 0 });
+    const fx = s.fx || [], sw = fx.find((e) => e.kind === 'sweat'), zz = fx.find((e) => e.kind === 'zzz'), sweat = sw ? Math.max(0, (f - sw.at) / FPS + 0.5) : 0, sleepy = zz ? clamp((f - zz.at + 41) / 40) : 0;
+    const pose = I === 29 ? 'free' : type === 'low' ? 'aim' : 'ready';
+    drawMarine({ sarge: true, mouth, t, blink, pose, talkNod: nod, sweat, sleepy, crayon: I === 29 ? 1 : 0, recoil: type === 'low' && st.fire ? (Math.floor(t * 6) % 2) : 0, brow: I === 4 ? 1 : 0 });
   }
   g.restore();
   if (type === 'low' && !isCent && TIP && Math.floor(t * 6) % 2 && st.fire) GLOWS.push([TIP[0], TIP[1], 60, 'flash']);
