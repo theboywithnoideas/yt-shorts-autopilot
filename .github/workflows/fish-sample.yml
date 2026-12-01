@@ -22,6 +22,7 @@ jobs:
           FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
           DIGITAL_MAKER_API_KEY: ${{ secrets.DIGITAL_MAKER_API_KEY }}
       - name: Push samples
+        if: always()
         run: |
           ls samples/* || exit 0
           cd samples && git init -q -b fish-samples && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm samples

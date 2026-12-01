@@ -17,9 +17,11 @@ for k in range(TAKES):
         tagged = text if k == 0 else (f"({emo}) {text}" if k == 1 else f"[{emo}] {text}")
         d = tts(tagged, spec["voices"][who], spec["speed"].get(who, 1.0), 0.8 + 0.1 * k)
         if d: (OUT / f"t{k}_{i:02d}.mp3").write_bytes(d); print(k, i, len(d), flush=True)
+import subprocess, numpy as np
 from faster_whisper import WhisperModel
 m = WhisperModel("base.en", device="cpu", compute_type="int8"); words = {}
 for f in sorted(OUT.glob("t*_*.mp3")):
-    segs, _ = m.transcribe(str(f), word_timestamps=True, beam_size=5)
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    segs, _ = m.transcribe(np.frombuffer(raw, np.float32), word_timestamps=True, beam_size=5)
     words[f.name] = [[w.word.strip(), round(w.start, 3), round(w.end, 3)] for s in segs for w in s.words]
 (OUT / "words.json").write_text(json.dumps(words))
