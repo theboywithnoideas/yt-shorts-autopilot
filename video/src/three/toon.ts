@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 const grad = (() => {
-  const d = new Uint8Array([90, 90, 90, 255, 200, 200, 200, 255, 255, 255, 255, 255]);
-  const t = new THREE.DataTexture(d, 3, 1, THREE.RGBAFormat);
+  const d = new Uint8Array([168, 168, 168, 255, 255, 255, 255, 255]);
+  const t = new THREE.DataTexture(d, 2, 1, THREE.RGBAFormat);
   t.minFilter = THREE.NearestFilter; t.magFilter = THREE.NearestFilter; t.needsUpdate = true;
   return t;
 })();
@@ -13,6 +13,16 @@ function makePaint(size: number, seed: number, strokes: number, dark: number, gr
   const cv = document.createElement('canvas'); cv.width = cv.height = size; const c = cv.getContext('2d')!;
   let s = seed; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
   c.fillStyle = '#ffffff'; c.fillRect(0, 0, size, size);
+  if (!grass) {
+    for (let i = 0; i < strokes; i++) {
+      const y = r() * size, x = r() * size, l = size * (0.15 + r() * 0.45), amp = size * 0.004 * (r() - 0.5);
+      const v = Math.round(255 * (1 - dark * r())); c.strokeStyle = `rgba(${v},${v - 5},${v - 12},${0.18 + r() * 0.3})`;
+      c.lineWidth = size * (0.002 + r() * 0.004);
+      for (const ox of [-size, 0, size]) { c.beginPath(); c.moveTo(x + ox, y); c.bezierCurveTo(x + ox + l / 3, y + amp, x + ox + l * 2 / 3, y - amp, x + ox + l, y + amp * 0.5); c.stroke(); }
+    }
+    const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+    return t;
+  }
   for (let i = 0; i < 70; i++) {
     const x = r() * size, y = r() * size, rad = size * (0.05 + r() * 0.2); const g = c.createRadialGradient(x, y, 0, x, y, rad);
     const v = Math.round(255 * (1 - dark * r())); g.addColorStop(0, `rgba(${v},${v - 6},${v - 14},0.5)`); g.addColorStop(1, 'rgba(255,255,255,0)');
@@ -30,7 +40,7 @@ let paintTex: THREE.Texture | null = null;
 let groundTexs = new Map<number, THREE.Texture>();
 export function groundTex(repeat: number) {
   let t = groundTexs.get(repeat);
-  if (!t) { t = makePaint(512, 99, 2600, 0.32, true); t.repeat.set(repeat, repeat); groundTexs.set(repeat, t); }
+  if (!t) { t = makePaint(512, 99, 1400, 0.2, true); t.repeat.set(repeat, repeat); groundTexs.set(repeat, t); }
   return t;
 }
 const matCache = new Map<string, THREE.Material>();
@@ -38,9 +48,9 @@ export function toonMat(color: string, emissive = 0): THREE.Material {
   const k = color + '|' + emissive;
   let m = matCache.get(k);
   if (!m) {
-    if (!paintTex) paintTex = makePaint(512, 7, 900, 0.22);
+    if (!paintTex) paintTex = makePaint(1024, 7, 700, 0.2);
     m = new THREE.MeshToonMaterial({ color: new THREE.Color(color), gradientMap: grad, map: paintTex,
-      emissive: new THREE.Color(color), emissiveIntensity: emissive });
+      emissive: new THREE.Color(color), emissiveIntensity: emissive, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
     matCache.set(k, m);
   }
   return m;
@@ -73,7 +83,7 @@ export function outlineMat(px: number, resY: number): THREE.ShaderMaterial {
 }
 
 export type Shape = 'box' | 'cyl' | 'cone' | 'sphere' | 'torus' | 'pyr' | 'hemi' | 'head';
-const geoCache = new Map<string, { g: THREE.BufferGeometry; o: THREE.BufferGeometry }>();
+const geoCache = new Map<string, { g: THREE.BufferGeometry; o: THREE.BufferGeometry; e: THREE.BufferGeometry }>();
 export function geo(shape: Shape) {
   let e = geoCache.get(shape);
   if (!e) {
@@ -97,7 +107,7 @@ export function geo(shape: Shape) {
     }
     const o = g.clone(); o.deleteAttribute('normal'); o.deleteAttribute('uv');
     const om = mergeVertices(o); om.computeVertexNormals();
-    e = { g, o: om };
+    e = { g, o: om, e: new THREE.EdgesGeometry(g, 35) };
     geoCache.set(shape, e);
   }
   return e;
@@ -207,4 +217,11 @@ export function scutumMat(red = '#a8231f', gold = '#e0b23c'): THREE.Material {
     x.beginPath(); x.moveTo(N / 2 + s * 20, N); x.quadraticCurveTo(N / 2 + s * 50, N + 50, N / 2 + s * 30, N + 90); x.stroke(); }
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace;
   m = new THREE.MeshToonMaterial({ map: t, gradientMap: grad }); scutumCache.set(red, m); return m;
+}
+
+const lineCache = new Map<number, THREE.LineBasicMaterial>();
+export function edgeMat(opacity = 0.85) {
+  const k = Math.round(opacity * 100); let m = lineCache.get(k);
+  if (!m) { m = new THREE.LineBasicMaterial({ color: INK, transparent: opacity < 1, opacity }); lineCache.set(k, m); }
+  return m;
 }

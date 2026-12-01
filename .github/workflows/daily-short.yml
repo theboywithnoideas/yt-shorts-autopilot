@@ -76,7 +76,7 @@ jobs:
 
       - name: System packages
         if: steps.q.outputs.go == 'true'
-        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg espeak-ng
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg espeak-ng fonts-montserrat
 
       - name: Python packages
         if: steps.q.outputs.go == 'true'

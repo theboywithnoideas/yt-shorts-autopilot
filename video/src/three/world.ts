@@ -4,9 +4,9 @@ import { rng, shade } from './rng';
 
 export interface LookPreset { skyTop: string; skyHor: string; fogNear: number; fogFar: number; sun: string; sunI: number; amb: string; ambI: number; hemiG: string; sunDir: [number, number, number]; }
 export const LOOK: Record<Light, LookPreset> = {
-  day: { skyTop: '#5e93d9', skyHor: '#b8d0ec', fogNear: 30, fogFar: 260, sun: '#fff4e0', sunI: 2.4, amb: '#b9c6e6', ambI: 0.9, hemiG: '#8a7f66', sunDir: [0.6, 1, 0.8] },
-  golden: { skyTop: '#f0a070', skyHor: '#ffd8a0', fogNear: 30, fogFar: 240, sun: '#ffc896', sunI: 1.9, amb: '#a49ad0', ambI: 1.3, hemiG: '#7a5a52', sunDir: [-0.8, 0.45, 0.2] },
-  night: { skyTop: '#0b1033', skyHor: '#2a3570', fogNear: 20, fogFar: 160, sun: '#9fb6ff', sunI: 1.2, amb: '#3a4a8a', ambI: 0.9, hemiG: '#1a1830', sunDir: [-0.4, 1, 0.5] },
+  day: { skyTop: '#3d83e6', skyHor: '#86b9f2', fogNear: 90, fogFar: 520, sun: '#fff4e0', sunI: 2.4, amb: '#b9c6e6', ambI: 0.9, hemiG: '#8a7f66', sunDir: [0.6, 1, 0.8] },
+  golden: { skyTop: '#ee8f5c', skyHor: '#ffd08f', fogNear: 90, fogFar: 480, sun: '#ffc896', sunI: 1.9, amb: '#a49ad0', ambI: 1.3, hemiG: '#7a5a52', sunDir: [-0.8, 0.45, 0.2] },
+  night: { skyTop: '#0d1650', skyHor: '#243a96', fogNear: 60, fogFar: 340, sun: '#9fb6ff', sunI: 1.2, amb: '#3a4a8a', ambI: 0.9, hemiG: '#1a1830', sunDir: [-0.4, 1, 0.5] },
 };
 
 export interface WorldDef { ground: string; water?: string; parts: Part[]; stars?: boolean; indoor?: boolean }

@@ -1,6 +1,6 @@
 import React from 'react';
 import * as THREE from 'three';
-import { geo, toonMat, outlineMat, Shape } from './toon';
+import { geo, toonMat, outlineMat, edgeMat, Shape } from './toon';
 
 export interface Part { sh: Shape; p: [number, number, number]; s: [number, number, number]; r?: [number, number, number]; c: string; e?: number; noInk?: boolean }
 export interface PartXf { dp?: [number, number, number]; dr?: [number, number, number]; ds?: number; hide?: boolean }
@@ -15,6 +15,7 @@ export const PartMesh: React.FC<{ part: Part; xf?: PartXf; ink: number; resY: nu
       scale={[part.s[0] * ds, part.s[1] * ds, part.s[2] * ds]}>
       <mesh geometry={g.g} material={toonMat(part.c, part.e ?? 0)} />
       {!part.noInk && ink > 0 ? <mesh geometry={g.o} material={outlineMat(ink, resY)} /> : null}
+      {!part.noInk && ink > 0 && part.sh !== 'sphere' && part.sh !== 'hemi' && part.sh !== 'torus' ? <lineSegments geometry={g.e} material={edgeMat()} /> : null}
     </group>
   );
 };

@@ -92,7 +92,7 @@ def main():
         meta = {"title": story["topic"][:90] + " #Shorts", "description": "", "tags": []}
     try:
         from . import thumbnail
-        meta["thumbnail"] = str(thumbnail.make(final, load_json(run_dir / "plan.json", {}), meta, run_dir / "thumbnail.jpg", town=is_town(story)))
+        meta["thumbnail"] = str(thumbnail.make(final, load_json(run_dir / "plan.json", {}), meta, run_dir / "thumbnail.jpg", town=is_town(story), thumb=(story or {}).get("thumb")))
         log("thumbnail:", meta["thumbnail"])
     except Exception as e:
         log("thumbnail: skipped:", e)

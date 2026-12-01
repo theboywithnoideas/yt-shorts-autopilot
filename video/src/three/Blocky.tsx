@@ -1,7 +1,7 @@
 // Real 3D blocky avatars (original block-figure design: box limbs, rounded block head, flat decal face).
 import React, { useMemo } from 'react';
 import * as THREE from 'three';
-import { geo, toonMat, outlineMat, outfitMat, Outfit, scutumMat } from './toon';
+import { geo, toonMat, outlineMat, outfitMat, Outfit, scutumMat, edgeMat } from './toon';
 import { drawDecalFace } from './draw';
 import type { Action, CastMember, Face } from '../types';
 
@@ -12,6 +12,7 @@ const Blk: React.FC<{ p: [number, number, number]; s: [number, number, number]; 
       <group position={p} scale={s} rotation={r}>
         <mesh geometry={g.g} material={mat ?? toonMat(c)} />
         <mesh geometry={g.o} material={outlineMat(ink, resY)} />
+        {sh === 'box' || sh === 'cyl' || sh === 'pyr' ? <lineSegments geometry={g.e} material={edgeMat(0.7)} /> : null}
       </group>
     );
   };
@@ -112,16 +113,16 @@ export const BlockyActor: React.FC<{ m: CastMember; t: number; action: Action; f
             </> : null}
             {m.hat === 'hood' ? <Blk p={[0, head * 0.1, -head * 0.12]} s={[head * 1.45, head * 1.2, head * 1.05]} c={m.hatColor ?? m.shirt} ink={ink} resY={resY} /> : null}
             {m.hat === 'galea' || m.hat === 'galea_centurion' ? <>
-              <Blk p={[0, head * 0.22, -head * 0.02]} s={[head * 1.32, head * 0.8, head * 1.2]} c="#c3c8d0" ink={ink} resY={resY} sh="hemi" />
+              <Blk p={[0, head * 0.18, -head * 0.02]} s={[head * 1.42, head * 0.98, head * 1.3]} c="#c3c8d0" ink={ink} resY={resY} sh="hemi" />
               <Blk p={[0, head * 0.2, -head * 0.62]} s={[head * 1.25, head * 0.12, head * 0.35]} c="#a9aeb8" ink={ink} resY={resY} />
               {[-1, 1].map((sd) => <Blk key={sd} p={[sd * head * 0.62, -head * 0.12, head * 0.15]} s={[head * 0.1, head * 0.55, head * 0.45]} c="#c3c8d0" ink={ink} resY={resY} />)}
               <Blk p={[0, head * 0.28, head * 0.6]} s={[head * 1.1, head * 0.08, head * 0.12]} c="#d9b44a" ink={ink} resY={resY} />
               {m.hat === 'galea_centurion'
-                ? <Blk p={[0, head * 0.78, 0]} s={[head * 1.6, head * 0.42, head * 0.22]} c="#c0201c" ink={ink} resY={resY} />
-                : <Blk p={[0, head * 0.78, -head * 0.05]} s={[head * 0.22, head * 0.42, head * 1.1]} c="#c0201c" ink={ink} resY={resY} />}
+                ? <Blk p={[0, head * 0.52, 0]} s={[head * 1.7, head * 1.0, head * 0.24]} c="#c0201c" ink={ink} resY={resY} sh="hemi" />
+                : <Blk p={[0, head * 0.52, -head * 0.05]} s={[head * 0.24, head * 0.9, head * 1.25]} c="#c0201c" ink={ink} resY={resY} sh="hemi" />}
             </> : null}
             {m.hat === 'combat' ? <>
-              <Blk p={[0, head * 0.2, -head * 0.04]} s={[head * 1.38, head * 0.86, head * 1.26]} c={m.hatColor ?? '#7a7350'} ink={ink} resY={resY} sh="hemi" />
+              <Blk p={[0, head * 0.16, -head * 0.04]} s={[head * 1.46, head * 1.0, head * 1.34]} c={m.hatColor ?? '#7a7350'} ink={ink} resY={resY} sh="hemi" />
               <Blk p={[0, head * 0.36, head * 0.5]} s={[head * 0.7, head * 0.2, head * 0.2]} c="#2a2a2a" ink={ink} resY={resY} />
               <Blk p={[0, head * 0.22, 0]} s={[head * 1.4, head * 0.1, head * 1.28]} c="#5e583c" ink={ink} resY={resY} sh="cyl" />
             </> : null}

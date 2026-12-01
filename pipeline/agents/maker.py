@@ -7,7 +7,7 @@ from ..common import VIDEO_DIR, FPS, save_json, log
 from ..audio import sound
 
 # Render size (GitHub's 2-core runner has no GPU): render 720x1280, upscale to 1080x1920 when muxing.
-W, H = int(os.environ.get("VIDEO_W", 720)), int(os.environ.get("VIDEO_H", 1280))
+W, H = int(os.environ.get("VIDEO_W", 1080)), int(os.environ.get("VIDEO_H", 1920))  # native 1080p: crisp ink lines
 OUT_W, OUT_H = 1080, 1920
 
 
