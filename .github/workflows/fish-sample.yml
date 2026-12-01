@@ -1,0 +1,17 @@
+name: fish-sample
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tools/fish_sample.py
+        env:
+          FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
+      - name: Push samples
+        run: |
+          ls samples/*.mp3 || exit 0
+          cd samples && git init -q -b fish-samples && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm samples
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" fish-samples
