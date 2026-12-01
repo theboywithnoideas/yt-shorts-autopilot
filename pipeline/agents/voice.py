@@ -189,7 +189,7 @@ def run(beats, out_dir, cast=(), town=False):
         clips = _kokoro(lines, voices, speeds)
     # Narrator upgrades: fish.audio voice for "In this town" videos, else Chatterbox when NARRATOR_ENGINE=chatterbox.
     narr = [i for i, v in enumerate(voices) if v == NARRATOR]
-    alt = "fish" if town and os.environ.get("FISH_API_KEY") else os.environ.get("NARRATOR_ENGINE", "")
+    alt = "fish" if town and os.environ.get("FISH_API_KEY") else ("" if engine == "puter" else os.environ.get("NARRATOR_ENGINE", ""))
     if engine != "test" and alt in ("fish", "chatterbox") and narr:
         try:
             got = [_fish(lines[i]) for i in narr] if alt == "fish" else _chatterbox([lines[i] for i in narr])
