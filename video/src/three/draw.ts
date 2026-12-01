@@ -201,7 +201,7 @@ function drawBlocky(c: Ctx, m: CastMember, pose: Pose) {
 }
 
 // Classic block-avatar decal face: white round eyes with small pupils, thin brows, open coloured mouth. Drawn on a 300x300 canvas.
-export function drawDecalFace(c: Ctx, face: Face, blink: boolean, beard = false, glasses = false, hair = '#2a1d17') {
+export function drawDecalFace(c: Ctx, face: Face, blink: boolean, beard = false, glasses = false, hair = '#2a1d17', shades = '') {
   c.clearRect(0, 0, 300, 300);
   const ink = '#1a1418', cx = 150, ey = 128, ex = 46;
   const wide = face === 'shocked' || face === 'scared';
@@ -237,6 +237,12 @@ export function drawDecalFace(c: Ctx, face: Face, blink: boolean, beard = false,
   if (glasses) { c.lineWidth = 6; c.strokeStyle = '#1a1418'; for (const s of [-1, 1]) { c.beginPath(); c.arc(cx + s * ex, ey, 32, 0, Math.PI * 2); c.stroke(); } c.beginPath(); c.moveTo(cx - 14, ey); c.lineTo(cx + 14, ey); c.stroke(); }
   if (beard) { c.fillStyle = hair; c.beginPath(); c.moveTo(20, 150); c.quadraticCurveTo(30, 300, 150, 298); c.quadraticCurveTo(270, 300, 280, 150); c.lineTo(250, 160); c.quadraticCurveTo(240, 250, 150, 252); c.quadraticCurveTo(60, 250, 50, 160); c.closePath(); c.fill();
     c.beginPath(); c.moveTo(100, 195); c.quadraticCurveTo(150, 170, 200, 195); c.quadraticCurveTo(150, 188, 100, 195); c.fill(); }
+  if (shades) {  // tinted sunglasses over the eyes
+    c.lineWidth = 6; c.strokeStyle = '#1a1418';
+    for (const s of [-1, 1]) { c.beginPath(); c.ellipse(cx + s * ex, ey + 4, 38, 28, 0, 0, Math.PI * 2); c.fillStyle = shades; c.globalAlpha = 0.92; c.fill(); c.globalAlpha = 1; c.stroke();
+      c.beginPath(); c.ellipse(cx + s * ex - 10, ey - 6, 12, 6, -0.4, 0, Math.PI * 2); c.fillStyle = 'rgba(255,255,255,0.55)'; c.fill(); }
+    c.beginPath(); c.moveTo(cx - 10, ey - 4); c.lineTo(cx + 10, ey - 4); c.moveTo(cx - ex - 38, ey); c.lineTo(10, ey - 6); c.moveTo(cx + ex + 38, ey); c.lineTo(290, ey - 6); c.stroke();
+  }
   const my = 205, fillM = '#e8553b';
   c.beginPath(); c.lineWidth = 6; c.strokeStyle = ink;
   switch (face) {

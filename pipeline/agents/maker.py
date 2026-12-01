@@ -1,3 +1,5 @@
+import pathlib
+import json
 """Maker agent: turns story + voice timings into a frame-accurate shot plan, renders the 3D cartoon, mixes sound, muxes."""
 import os, re, subprocess, random
 from ..common import VIDEO_DIR, FPS, save_json, log
@@ -72,6 +74,37 @@ MAIN_CHARACTER = {"skin": "#f2d7b6", "shirt": "#e23b3b", "shirt2": "#f4f4f4", "o
                   "hair": "#ff8a1f", "hairStyle": "messy", "hat": "none", "dress": False, "beard": False, "glasses": False}
 
 
+ROSTER = json.loads((pathlib.Path(__file__).resolve().parent.parent / "characters.json").read_text())
+
+
+def cast_from_roster(story, shots):
+    """Town videos: the most on-screen cast member becomes Max (the recurring hero); the others take looks from the
+    roster (gender kept); non-human members (very dark 'shadow' skins) keep their own look. Returns crowd extras."""
+    seen = {}
+    for sh in shots:
+        for a in sh["actors"]:
+            seen[a["id"]] = seen.get(a["id"], 0) + sh["to"] - sh["from"]
+    cast = story["cast"]
+    hero = max(cast, key=lambda c: seen.get(c["id"], 0))
+    rng = random.Random(story.get("queue_topic") or story["beats"][0]["text"])
+    pool = [r for r in ROSTER if not r.get("hero")]
+    rng.shuffle(pool)
+    look = ("skin", "shirt", "shirt2", "outfit", "sleeves", "pants", "hair", "hairStyle", "shoes", "acc", "accColor",
+            "glasses", "beard", "hat", "hatColor")
+    for c in cast:
+        if c is not hero and int(c.get("skin", "#fff")[1:3], 16) < 0x40:
+            continue  # shadow / monster characters stay as written
+        female = bool(c.get("dress")) or str(c.get("voice", ""))[1:2] == "f"
+        src = ROSTER[0] if c is hero else next((r for r in pool if r["female"] == female), pool[0])
+        if c is not hero:
+            pool.remove(src)
+        for k in look:
+            c.pop(k, None)
+            if k in src: c[k] = src[k]
+        c["dress"] = False; c["name"] = src["name"]
+    return [dict(r, id="x%d" % i) for i, r in enumerate(pool[:21])]
+
+
 def build_plan(story, voice):
     lines, total = voice["lines"], round(voice["duration"] * FPS)
     shots = []
@@ -105,25 +138,16 @@ def build_plan(story, voice):
         c.setdefault("hatColor", "#3b3346")
         if town:  # original blocky avatars for "In this town" videos
             c["style"] = "blocky"
-            h = sum(map(ord, c["id"]))
-            c.setdefault("outfit", ["plain", "trim", "jacket", "twotone", "plaid", "stripes"][h % 6])
-            c.setdefault("hairStyle", ["swoop", "long" if c.get("dress") else "slick", "spiky", "curly", "swoop", "long" if c.get("dress") else "messy"][h % 6])
-            if c["outfit"] != "plain" and not c.get("shirt2"):
-                c["shirt2"] = ["#2b2b6e", "#e8e8e8", "#1d1d24", "#c9d3e0", "#f3c623"][h % 5]
     if town:  # busy town: background townsfolk in wider shots
         for sh in shots:
             if sh["camera"]["type"] in ("wide", "aerial"): sh["crowd"] = max(sh.get("crowd", 0), 12)
             elif sh["camera"]["type"] in ("medium", "low"): sh["crowd"] = max(sh.get("crowd", 0), 7)
-    if town and story["cast"]:  # the recurring main character = whoever is on screen most
-        seen = {}
-        for sh in shots:
-            for a in sh["actors"]:
-                seen[a["id"]] = seen.get(a["id"], 0) + sh["to"] - sh["from"]
-        hero = max(story["cast"], key=lambda c: seen.get(c["id"], 0))
-        hero.update(MAIN_CHARACTER)
+    extras = []
+    if town and story["cast"]:
+        extras = cast_from_roster(story, shots)
     return {"seed": random.randint(1, 10_000), "fps": FPS, "durationInFrames": total, "width": W, "height": H,
             "setting": story["setting"], "light": story["light"], "cast": story["cast"],
-            "prop": story["prop"], "shots": shots,
+            "prop": story["prop"], "shots": shots, "extras": extras,
             "captions": build_captions(story, voice) if os.environ.get("CAPTIONS", "1") != "0" else []}
 
 

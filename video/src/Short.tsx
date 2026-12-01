@@ -250,6 +250,7 @@ const Scene: React.FC<{ plan: Plan; f: number }> = ({ plan, f }) => {
     for (let i = 0; i < n; i++) {
       const id = 'x' + i;
       ms.push({ id, skin: ['#f2c9a0', '#d9a77c', '#a8714a', '#7a4b2e'][Math.floor(r() * 4)], shirt: shirts[Math.floor(r() * shirts.length)], pants: '#3b3346', hair: ['#3a2a1e', '#7a4a22', '#1d1b22', '#c9a050'][Math.floor(r() * 4)], hat: (['none', 'cap', 'bowler', 'top', 'none'] as const)[Math.floor(r() * 5)], hatColor: shirts[Math.floor(r() * shirts.length)], height: 1.55 + r() * 0.3 });
+      if (plan.extras?.length) { ms[ms.length - 1] = { ...plan.extras[i % plan.extras.length], id }; } else
       if (plan.cast[0]?.style === 'blocky') Object.assign(ms[ms.length - 1], {
         style: 'blocky', outfit: (['plain', 'stripes', 'trim', 'jacket', 'twotone', 'plaid'] as const)[Math.floor(r() * 6)],
         shirt2: ['#2b2b6e', '#e8e8e8', '#1d1d24', '#c9d3e0', '#f3c623'][Math.floor(r() * 5)],
@@ -258,7 +259,7 @@ const Scene: React.FC<{ plan: Plan; f: number }> = ({ plan, f }) => {
       arr.push({ id, x: (i % 7 - 3) * 1.3 + (r() - 0.5) * 0.5, z: -2.5 - Math.floor(i / 7) * 1.6 - r() * 0.4, action: 'idle', face: 'neutral' });
     }
     return { arr, ms };
-  }, [shot.crowd, plan.seed]);
+  }, [shot.crowd, plan.seed, plan.extras]);
   const lead = actors[0]?.action;
   const crowdAction: Action = lead === 'march' || lead === 'walk' ? lead : lead === 'cheer' || lead === 'panic' || lead === 'shiver' ? lead : 'idle';
   const crowdNow: ActorNow[] = crowd.arr.map((a, i) => {

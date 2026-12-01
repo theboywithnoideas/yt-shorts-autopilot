@@ -16,7 +16,8 @@ export interface CastMember {
   hat: Hat; hatColor?: string; height?: number; // meters, default 1.7
   beard?: boolean; glasses?: boolean; dress?: boolean;
   style?: 'bean' | 'blocky'; shirt2?: string;
-  outfit?: 'plain' | 'stripes' | 'trim' | 'jacket' | 'twotone' | 'plaid'; hairStyle?: 'messy' | 'swoop' | 'long' | 'slick' | 'spiky' | 'curly' | 'bald';
+  outfit?: 'plain' | 'stripes' | 'trim' | 'jacket' | 'twotone' | 'plaid' | 'floral' | 'robe' | 'hoodie' | 'overalls';
+  sleeves?: 'long' | 'short'; shoes?: string; acc?: 'none' | 'shades' | 'crown' | 'bag' | 'headphones'; accColor?: string; name?: string; hairStyle?: 'messy' | 'swoop' | 'long' | 'slick' | 'spiky' | 'curly' | 'bald';
 }
 export interface ActorInShot {
   id: string; x: number; z: number; action: Action; face: Face;
@@ -34,6 +35,7 @@ export interface Shot {
 }
 export interface Caption { t: string; from: number; to: number; hot?: boolean }
 export interface Plan {
+  extras?: CastMember[];
   captions?: Caption[];
   seed: number; fps: number; durationInFrames: number; width: number; height: number;
   setting: Setting; light: Light;

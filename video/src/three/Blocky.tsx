@@ -40,7 +40,7 @@ export const BlockyActor: React.FC<{ m: CastMember; t: number; action: Action; f
       const x = new THREE.CanvasTexture(c); x.colorSpace = THREE.SRGBColorSpace; return { cv: c, tex: x };
     }, []);
     const ctx = cv.getContext('2d')!;
-    drawDecalFace(ctx, face, blink, !!m.beard, !!m.glasses, m.hair); tex.needsUpdate = true;
+    drawDecalFace(ctx, face, blink, !!m.beard, !!m.glasses, m.hair, m.acc === 'shades' ? (m.accColor ?? '#e0457b') : ''); tex.needsUpdate = true;
 
     const H = m.height ?? 1.7, U = H / 5.3;
     const legH = 2 * U, torsoH = 2 * U, torsoW = 2 * U, limbW = U * 0.96, D = U;
@@ -50,21 +50,34 @@ export const BlockyActor: React.FC<{ m: CastMember; t: number; action: Action; f
     const hairOn = (m.hat === 'none' || m.hat === 'bun') && (m.hairStyle as string) !== 'bald';
     const outfit: Outfit = m.outfit ?? (m.shirt2 ? 'stripes' : 'plain');
     const acc = m.shirt2 ?? '#2b2b55';
+    const oo = { kind: outfit, c1: m.shirt, c2: acc, skin: m.skin, sleeves: m.sleeves, shoes: m.shoes, pants: legCol };
     return (
       <group rotation={[0, yaw, 0]}>
         <group position={[jitter, bob * H, 0]} rotation={[lean, 0, 0]}>
           {[-1, 1].map((s, i) => (
             <group key={'l' + i} position={[s * U / 2, hipY, 0]} rotation={[legX[i], 0, 0]}>
-              <Blk p={[0, -legH / 2, 0]} s={[limbW, legH, D]} c={legCol} mat={outfitMat(outfit === 'trim' ? 'trim' : 'plain', 'leg', legCol, acc)} ink={ink} resY={resY} />
+              <Blk p={[0, -legH / 2, 0]} s={[limbW, legH, D]} c={legCol} mat={outfitMat('leg', oo)} ink={ink} resY={resY} />
             </group>
           ))}
-          <Blk p={[0, hipY + torsoH / 2, 0]} s={[torsoW, torsoH, D]} c={m.shirt} mat={outfitMat(outfit, 'torso', m.shirt, acc)} ink={ink} resY={resY} />
+          <Blk p={[0, hipY + torsoH / 2, 0]} s={[torsoW, torsoH, D]} c={m.shirt} mat={outfitMat('torso', oo)} ink={ink} resY={resY} />
           {[-1, 1].map((s, i) => (
             <group key={'a' + i} position={[s * (torsoW / 2 + limbW / 2), shY - U * 0.35, 0]} rotation={[armX[i], 0, armZ[i]]}>
-              <Blk p={[0, -U + U * 0.35, 0]} s={[limbW, 2 * U, D]} c={m.shirt} mat={outfitMat(outfit, 'arm', m.shirt, acc)} ink={ink} resY={resY} />
+              <Blk p={[0, -U + U * 0.35, 0]} s={[limbW, 2 * U, D]} c={m.shirt} mat={outfitMat('arm', oo)} ink={ink} resY={resY} />
             </group>
           ))}
+          {m.acc === 'bag' ? <>
+            <mesh position={[0, hipY + torsoH / 2, D * 0.52]} rotation={[0, 0, -0.75]} scale={[torsoW * 1.35, U * 0.12, 0.02]} geometry={geo('box').g} material={toonMat('#5a3a22')} />
+            <Blk p={[torsoW * 0.32, hipY + torsoH * 0.18, D * 0.6]} s={[U * 0.55, U * 0.45, U * 0.2]} c={m.accColor ?? '#8a5a32'} ink={ink} resY={resY} />
+          </> : null}
           <group position={[0, shY + head / 2 + U * 0.04, 0]}>
+            {m.acc === 'crown' ? <group position={[0, head * 0.62, 0]}>
+              <Blk p={[0, 0, 0]} s={[head * 1.05, head * 0.25, head * 1.0]} c={m.accColor ?? '#f2c230'} ink={ink} resY={resY} sh="cyl" />
+              {[0, 1, 2, 3, 4, 5].map((i) => <Blk key={i} p={[Math.sin(i * 1.047) * head * 0.45, head * 0.2, Math.cos(i * 1.047) * head * 0.45]} s={[head * 0.2, head * 0.25, head * 0.2]} c={m.accColor ?? '#f2c230'} ink={ink} resY={resY} sh="pyr" />)}
+            </group> : null}
+            {m.acc === 'headphones' ? <>
+              <Blk p={[0, head * 0.6, 0]} s={[head * 1.3, head * 0.1, head * 0.22]} c={m.accColor ?? '#222'} ink={ink} resY={resY} />
+              {[-1, 1].map((sd) => <Blk key={sd} p={[sd * head * 0.65, head * 0.05, 0]} s={[head * 0.18, head * 0.45, head * 0.45]} c={m.accColor ?? '#222'} ink={ink} resY={resY} sh="cyl" />)}
+            </> : null}
             <Blk p={[0, 0, 0]} s={[head * 1.2, head * 1.05, head * 1.05]} c={m.skin} ink={ink} resY={resY} sh="head" />
             <mesh position={[0, -head * 0.02, head * 0.545]}>
               <planeGeometry args={[head * 1.2, head * 1.2]} />
