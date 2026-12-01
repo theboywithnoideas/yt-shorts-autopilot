@@ -14,6 +14,10 @@ from . import stories
 QUEUE = ROOT / "topics.txt"
 
 
+def is_town(story):
+    return story.get("look") == "blocky" or story["beats"][0]["text"].lower().startswith("in this town")
+
+
 def _queue_lines():
     return QUEUE.read_text(encoding="utf-8").splitlines() if QUEUE.exists() else []
 
@@ -70,7 +74,7 @@ def main():
     log("topic:", story["topic"])
 
     # 2. voice agent
-    timings = voice.run(story["beats"], run_dir, story.get("cast", []))
+    timings = voice.run(story["beats"], run_dir, story.get("cast", []), town=is_town(story))
     save_json(run_dir / "timings.json", timings)
 
     # 3. maker agent

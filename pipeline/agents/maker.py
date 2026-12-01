@@ -95,8 +95,11 @@ def build_plan(story, voice):
             shot["fx"].append({"kind": "flash", "at": max(0, end - 6)})
         shots.append(shot)
     shots = split_long(shots, lines)
+    town = story.get("look") == "blocky" or story["beats"][0]["text"].lower().startswith("in this town")
     for c in story["cast"]:
         c.setdefault("hatColor", "#3b3346")
+        if town:  # original blocky avatars for "In this town" videos
+            c["style"] = "blocky"
     return {"seed": random.randint(1, 10_000), "fps": FPS, "durationInFrames": total, "width": W, "height": H,
             "setting": story["setting"], "light": story["light"], "cast": story["cast"],
             "prop": story["prop"], "shots": shots,

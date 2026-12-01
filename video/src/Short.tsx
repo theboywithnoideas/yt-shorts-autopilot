@@ -98,7 +98,7 @@ function camFor(plan: Plan, idx: number, f: number, prop: { h: number; w: number
   let d = 7, h = 1.0, fov = 34, lookUp = 0;
   switch (cam.type) {
     case 'wide': d = Math.max(13, w * 0.85 + 5); h = d * 0.16; fov = 40; break;
-    case 'medium': d = isActor ? 4.6 : Math.max(6.5, Math.min(14, w * 0.7 + 4)); h = 0.5; fov = 34; lookUp = isActor ? -0.15 : 0; break;
+    case 'medium': d = isActor ? 4.6 : Math.max(6.5, Math.min(18, Math.max(w * 0.7 + 4, cam.target === 'prop' ? prop.h * 1.7 : 0))); h = 0.5; fov = 34; lookUp = isActor ? -0.15 : 0; break;
     case 'close': d = isActor ? 2.3 : 4.5; h = 0.1; fov = 30; lookUp = isActor ? 0.05 : -0.2; break;
     case 'aerial': d = Math.max(18, w * 1.2); h = d * 1.05; fov = 40; break;
     case 'low': d = 5; h = -T.y + 0.3; fov = 46; lookUp = 1.4; break;

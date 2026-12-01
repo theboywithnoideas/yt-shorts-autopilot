@@ -3,7 +3,7 @@
 Default engine: Kokoro-82M (Apache-2.0, runs on CPU, no account or API key).
 Optional: VOICE_ENGINE=voxcpm uses OpenBMB VoxCPM (the engine inside the 'Freeelevenlabs' desktop app) when a GPU is available.
 """
-import os, re
+import os, pathlib, re
 import numpy as np
 import soundfile as sf
 from ..common import log
@@ -74,13 +74,47 @@ def _puter(lines, voices, speeds):
             data, ctype = r.read(), r.headers.get("Content-Type", "")
         if "json" in ctype or data[:1] == b"{":
             raise RuntimeError(f"puter tts error: {data[:300]!r}")
-        with tempfile.NamedTemporaryFile(suffix=".audio") as f:
-            f.write(data); f.flush()
-            pcm = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", f.name, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"],
-                                 check=True, capture_output=True).stdout
-        out.append((np.frombuffer(pcm, dtype=np.float32).copy(), []))
+        out.append((_decode(data), []))
     log(f"voice: puter/elevenlabs voices {table} narrator {EL_NARRATOR}")
     return out
+
+
+def _decode(data):
+    import subprocess, tempfile
+    with tempfile.NamedTemporaryFile(suffix=".audio") as f:
+        f.write(data); f.flush()
+        pcm = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", f.name, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"],
+                             check=True, capture_output=True).stdout
+    return np.frombuffer(pcm, dtype=np.float32).copy()
+
+
+# fish.audio (pay-as-you-go API, https://fish.audio). Used for the narrator of "In this town" videos.
+FISH_TOWN_VOICE = os.environ.get("FISH_TOWN_VOICE", "5355e61fa47849b4bac5a3417837eb58")
+
+
+def _fish(text):
+    import json, urllib.request
+    req = urllib.request.Request("https://api.fish.audio/v1/tts",
+                                 data=json.dumps({"text": text, "reference_id": FISH_TOWN_VOICE, "format": "mp3",
+                                                  "latency": "normal"}).encode(),
+                                 headers={"Authorization": f"Bearer {os.environ['FISH_API_KEY']}",
+                                          "Content-Type": "application/json",
+                                          "model": os.environ.get("FISH_MODEL", "s1")})
+    with urllib.request.urlopen(req, timeout=180) as r:
+        data = r.read()
+    if data[:1] == b"{":
+        raise RuntimeError(f"fish tts error: {data[:300]!r}")
+    return _decode(data)
+
+
+def _chatterbox(lines):
+    """Chatterbox Turbo (MIT, CPU) in its own venv (CHATTERBOX_PY), because it pins an older torch."""
+    import json, subprocess, tempfile
+    with tempfile.TemporaryDirectory() as d:
+        job = pathlib.Path(d) / "job.json"
+        job.write_text(json.dumps({"lines": lines, "out": d, "ref": os.environ.get("CHATTERBOX_REF", "")}))
+        subprocess.run([os.environ.get("CHATTERBOX_PY", "python"), "-m", "pipeline.chatterbox_tts", str(job)], check=True)
+        return [_decode(pathlib.Path(d, f"{i}.wav").read_bytes()) for i in range(len(lines))]
 
 
 def _voxcpm(lines, voices, speeds):
@@ -137,7 +171,7 @@ def cast_voices(cast):
     return out
 
 
-def run(beats, out_dir, cast=()):
+def run(beats, out_dir, cast=(), town=False):
     engine = os.environ.get("VOICE_ENGINE") or "auto"
     if engine == "auto":
         engine = "puter" if os.environ.get("PUTER_AUTH_TOKEN") else "kokoro"
@@ -153,6 +187,17 @@ def run(beats, out_dir, cast=()):
         if engine != "puter": raise
         log("voice: puter failed, using the free voice instead:", e)
         clips = _kokoro(lines, voices, speeds)
+    # Narrator upgrades: fish.audio voice for "In this town" videos, else Chatterbox when NARRATOR_ENGINE=chatterbox.
+    narr = [i for i, v in enumerate(voices) if v == NARRATOR]
+    alt = "fish" if town and os.environ.get("FISH_API_KEY") else os.environ.get("NARRATOR_ENGINE", "")
+    if engine != "test" and alt in ("fish", "chatterbox") and narr:
+        try:
+            got = [_fish(lines[i]) for i in narr] if alt == "fish" else _chatterbox([lines[i] for i in narr])
+            for i, a in zip(narr, got):
+                clips[i] = (a, [])
+            log(f"voice: narrator lines by {alt}")
+        except Exception as e:
+            log(f"voice: {alt} failed, keeping {engine} narrator:", e)
     pieces, timings, t = [np.zeros(int(LEAD * SR), np.float32)], [], LEAD
     for (audio, toks), text, v in zip(clips, lines, voices):
         audio, cut = _trim(audio)
