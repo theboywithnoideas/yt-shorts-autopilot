@@ -94,7 +94,7 @@ function camFor(plan: Plan, idx: number, f: number, prop: { h: number; w: number
   if (isActor && Math.abs(side) < 0.35 && plan.prop.kind !== 'none') side = idx % 2 ? 0.45 : -0.45; // keep big props from filling the background
   const az = side * 0.9;
   // constant ease-in push so no frame is ever static (explainer-short style)
-  const push = 1 - Math.max(0.25, cam.push ?? 0.25) * 0.35 * smoother(k);
+  const push = 1 - Math.max(0.3, cam.push ?? 0.3) * 0.4 * smoother(k);
   let d = 7, h = 1.0, fov = 34, lookUp = 0;
   switch (cam.type) {
     case 'wide': d = Math.max(13, w * 0.85 + 5); h = d * 0.16; fov = 40; break;
@@ -121,19 +121,6 @@ function camAt(plan: Plan, idx: number, f: number, prop: { h: number; w: number;
     const s = smoother((f - shot.from) / G);
     c = { pos: prev.pos.clone().lerp(c.pos, s), look: prev.look.clone().lerp(c.look, s), fov: prev.fov + (c.fov - prev.fov) * s, roll: prev.roll + (c.roll - prev.roll) * s };
   }
-  // punch-in zoom on every cue word (fx / prop change): snap in over 4 frames, ease out over 14
-  const cues: number[] = (shot.fx ?? []).filter((x) => x.kind !== 'dust' && x.kind !== 'zzz' && x.kind !== 'smoke').map((x) => x.at);
-  if (shot.prop) cues.push(shot.prop.at);
-  let punch = 0;
-  for (const at of cues) {
-    const dt = f - at;
-    if (dt >= 0 && dt < 4) punch = Math.max(punch, smoother(dt / 4));
-    else if (dt >= 4 && dt < 18) punch = Math.max(punch, 1 - smoother((dt - 4) / 14));
-  }
-  c.fov *= 1 - 0.16 * punch;
-  // gentle handheld sway
-  const sw = c.pos.distanceTo(c.look) * 0.004;
-  c.pos.add(V(Math.sin(f * 0.07) * sw, Math.sin(f * 0.053 + 1) * sw, 0));
   for (const fx of shot.fx ?? []) if (fx.kind === 'shake' && f >= fx.at && f < fx.at + 8) {
     const kk = f - fx.at; const amp = (kk % 2 ? 1 : -1) * (1 - kk / 8) * 0.06 * c.pos.distanceTo(c.look) ** 0.7;
     c.pos.add(V(amp, amp * 0.6, 0)); c.look.add(V(amp * 0.5, amp * 0.3, 0)); c.roll += amp * 0.05;

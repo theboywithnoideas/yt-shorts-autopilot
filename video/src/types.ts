@@ -15,6 +15,7 @@ export interface CastMember {
   skin: string; shirt: string; pants: string; hair: string;
   hat: Hat; hatColor?: string; height?: number; // meters, default 1.7
   beard?: boolean; glasses?: boolean; dress?: boolean;
+  style?: 'bean' | 'blocky'; shirt2?: string;
 }
 export interface ActorInShot {
   id: string; x: number; z: number; action: Action; face: Face;

@@ -20,6 +20,7 @@ export interface Pose { t: number; action: Action; face: Face; blink: boolean; f
 
 export function drawCharacter(c: Ctx, m: CastMember, pose: Pose) {
   c.clearRect(0, 0, CW, CH);
+  if (m.style === 'blocky') return drawBlocky(c, m, pose);
   const { t, action } = pose;
   const HH = 268, headW = 290, cx = CW / 2;
   let bob = 0, lean = 0, jitter = 0;
@@ -138,4 +139,63 @@ function drawHat(c: Ctx, hat: string, col: string, hy: number, hw: number, hh: n
     case 'chef': c.rect(-hw * 0.6, top - 60, hw * 1.2, 90); fillInk(c, '#f6f6f2'); c.beginPath(); c.ellipse(0, top - 90, hw * 0.85, 70, 0, 0, Math.PI * 2); fillInk(c, '#f6f6f2'); break;
     case 'hood': c.ellipse(0, hy, hw * 1.12, hh * 1.12, 0, Math.PI * 1.02, -0.02); fillInk(c, col); break;
   }
+}
+
+
+// ---------- blocky avatar style (original block-figure look: box limbs, rounded block head, decal face) ----------
+function box(c: Ctx, x: number, y: number, w: number, h: number, ang: number, col: string, col2?: string) {
+  // a rigid block hanging from its top-centre pivot (x, y), rotated by ang
+  c.save(); c.translate(x, y); c.rotate(-ang);
+  c.beginPath(); c.rect(-w / 2, 0, w, h); c.fillStyle = col; c.fill();
+  if (col2) { c.fillStyle = col2; for (let yy = 0; yy < h; yy += 44) c.fillRect(-w / 2, yy + 22, w, 22); }
+  c.beginPath(); c.rect(-w / 2, 0, w, h); c.strokeStyle = INK; c.lineWidth = 7; c.lineJoin = 'miter'; c.stroke();
+  c.restore();
+}
+function rrect(c: Ctx, x: number, y: number, w: number, h: number, r: number) {
+  c.beginPath(); c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r); c.lineTo(x + w, y + h - r);
+  c.quadraticCurveTo(x + w, y + h, x + w - r, y + h); c.lineTo(x + r, y + h); c.quadraticCurveTo(x, y + h, x, y + h - r);
+  c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y); c.closePath();
+}
+function drawBlocky(c: Ctx, m: CastMember, pose: Pose) {
+  const { t, action } = pose;
+  let legA = [0, 0], armA = [0.04, -0.04], bob = 0, lean = 0, jitter = 0;
+  const ph = t * (action === 'run' ? 11 : action === 'march' ? 7 : 6.5);
+  switch (action) {
+    case 'walk': case 'march': case 'run': { const sw = action === 'run' ? 0.7 : 0.45; legA = [Math.sin(ph) * sw, -Math.sin(ph) * sw]; armA = [-Math.sin(ph) * sw, Math.sin(ph) * sw]; bob = Math.abs(Math.sin(ph)) * 10; lean = action === 'run' ? 0.08 : 0; break; }
+    case 'jump': { const j = Math.abs(Math.sin(t * 5)); bob = j * 120; armA = [-2.9, 2.9]; legA = [-0.25 * j, 0.25 * j]; break; }
+    case 'cheer': { const w = Math.sin(t * 12) * 0.25; armA = [-(2.8 + w), 2.8 + w]; bob = Math.abs(Math.sin(t * 6)) * 18; break; }
+    case 'point': armA = [0.05, 1.57]; break;
+    case 'think': armA = [0.05, 2.5]; break;
+    case 'panic': { const w = Math.sin(t * 20); armA = [-(2.6 + w * 0.4), 2.6 - w * 0.4]; jitter = Math.sin(t * 40) * 6; legA = [Math.sin(t * 16) * 0.25, -Math.sin(t * 16) * 0.25]; break; }
+    case 'shiver': jitter = Math.sin(t * 60) * 4; armA = [0.5, -0.5]; break;
+    case 'fall': { const w = Math.sin(t * 14); armA = [-(2.3 + w * 0.5), 2.3 - w * 0.5]; legA = [0.5 + w * 0.3, -0.4 - w * 0.3]; break; }
+    default: { const br = Math.sin(t * 2.2); bob = br * 2; }
+  }
+  c.save();
+  c.translate(CW / 2 + jitter, 0);
+  if (pose.facing < 0) c.scale(-1, 1);
+  c.translate(0, SOLE); c.rotate(lean); c.translate(0, -SOLE - bob);
+  const U = 118;                               // one block unit
+  const legH = 2 * U, torsoH = 2 * U, torsoW = 2 * U, limbW = U * 0.98;
+  const hipY = SOLE - legH, shY = hipY - torsoH;
+  for (let i = 0; i < 2; i++) box(c, (i ? 1 : -1) * U / 2, hipY, limbW, legH, legA[i], m.dress ? m.shirt : m.pants);
+  // torso
+  c.beginPath(); c.rect(-torsoW / 2, shY, torsoW, torsoH); c.fillStyle = m.shirt; c.fill();
+  if (m.shirt2) { c.fillStyle = m.shirt2; for (let yy = 0; yy < torsoH; yy += 44) c.fillRect(-torsoW / 2, shY + yy + 22, torsoW, Math.min(22, torsoH - yy - 22)); }
+  c.beginPath(); c.rect(-torsoW / 2, shY, torsoW, torsoH); c.strokeStyle = INK; c.lineWidth = 8; c.stroke();
+  for (let i = 0; i < 2; i++) box(c, (i ? 1 : -1) * (torsoW / 2 + limbW / 2), shY + 6, limbW, 2 * U - 6, armA[i], m.shirt, m.shirt2);
+  // head: rounded block
+  const hw = U * 0.62, hh = U * 0.6, hy = shY - hh - 6;
+  rrect(c, -hw, hy - hh, hw * 2, hh * 2, hw * 0.45); c.fillStyle = m.skin; c.fill(); c.strokeStyle = INK; c.lineWidth = 8; c.stroke();
+  // spiky block hair
+  if (m.hat === 'none' || m.hat === 'bun') {
+    c.beginPath(); c.moveTo(-hw * 1.08, hy - hh * 0.1);
+    const spikes = 7;
+    for (let i = 0; i <= spikes; i++) { const x = -hw * 1.08 + (hw * 2.16 * i) / spikes; c.lineTo(x, hy - hh * (i % 2 ? 1.35 : 0.95)); }
+    c.lineTo(hw * 1.08, hy - hh * 0.1); c.lineTo(hw * 0.9, hy - hh * 0.55); c.lineTo(-hw * 0.9, hy - hh * 0.55); c.closePath();
+    fillInk(c, m.hair, 7);
+  }
+  drawFace(c, pose.face, pose.blink, hy + hh * 0.05, hw * 1.15, hh * 0.95, !!m.glasses);
+  drawHat(c, m.hat, m.hatColor ?? '#3b3346', hy, hw * 1.05, hh);
+  c.restore();
 }

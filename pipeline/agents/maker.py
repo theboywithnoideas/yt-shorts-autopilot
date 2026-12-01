@@ -46,8 +46,8 @@ MAX_SHOT = float(os.environ.get("MAX_SHOT_S", "2.4"))
 
 
 def split_long(shots, lines):
-    """Fast-cut pacing: a shot longer than MAX_SHOT seconds is cut in two at a word gap near the middle,
-    the second half from a tighter angle on the other side."""
+    """Reference pacing: the camera is almost never still and rarely hard-cuts. A shot longer than MAX_SHOT seconds
+    gets a second, tighter framing that the camera glides into (ease in-out) halfway through."""
     out = []
     for sh in shots:
         n = sh["to"] - sh["from"]
@@ -57,7 +57,7 @@ def split_long(shots, lines):
         a, b = dict(sh), dict(sh)
         a["to"], b["from"] = mid, mid
         cam = dict(sh["camera"]); cam["type"] = TIGHTER.get(cam["type"], "medium")
-        cam["side"] = -(cam.get("side") or 0.35); cam["glide"] = False; cam["roll"] = 0
+        cam["side"] = -(cam.get("side") or 0.35) * 0.6; cam["glide"] = True; cam["roll"] = 0  # continuous move, not a cut
         b["camera"] = cam
         a["fx"] = [x for x in sh["fx"] if x["at"] < mid]; b["fx"] = [x for x in sh["fx"] if x["at"] >= mid]
         if sh.get("prop"):
@@ -74,7 +74,11 @@ def build_plan(story, voice):
         start = 0 if i == 0 else round(ln["start"] * FPS) - 3  # cut just before the line
         end = total if i == len(lines) - 1 else round(lines[i + 1]["start"] * FPS) - 3
         cam = dict(b["camera"])
-        cam["glide"] = bool(cam.get("glide")) and i > 0
+        prevb = story["beats"][i - 1] if i else None
+        same_place = prevb is not None and (b.get("setting") or story["setting"]) == (prevb.get("setting") or story["setting"]) \
+            and (b.get("light") or story["light"]) == (prevb.get("light") or story["light"])
+        # glide between beats that stay on the same subject in the same place, hard cut otherwise
+        cam["glide"] = i > 0 and (bool(cam.get("glide")) or (same_place and cam.get("target") == prevb["camera"].get("target")))
         actors = []
         for a in b["actors"]:
             x = {k: a[k] for k in ("id", "x", "z", "action", "face", "facing")}
