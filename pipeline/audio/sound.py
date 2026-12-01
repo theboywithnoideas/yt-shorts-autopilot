@@ -224,7 +224,8 @@ def make(plan, voice, out_dir):
             _add(sfx, pop(), sh["from"] / fps, 0.35)
     import pathlib
     track = pathlib.Path(__file__).resolve().parent.parent.parent / "assets" / "music" / ("town.mp3" if town else "default.mp3")
-    if track.exists():
+    from ..clearance import check as _clear
+    if track.exists() and track.name not in _clear():
         music = music_file(track, dur)
     else:
         music = town_score(dur, rng, silence) if town else score(dur, rng, silence)

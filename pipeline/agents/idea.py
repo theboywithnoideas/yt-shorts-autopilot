@@ -102,7 +102,8 @@ they are stories, but every science or history claim inside them must be real an
 def run(topic_hint: str | None = None) -> dict:
     hist = load_json(HISTORY, [])
     used = "\n".join(f"- {h['topic']}" for h in hist[-200:]) or "(none yet)"
-    q = f"Already covered (do NOT repeat):\n{used}\n\n" + (f"TOPIC (use this, adapt it into the best Short you can): {topic_hint}\n" if topic_hint else "Pick a fresh topic.")
+    from ..analytics import summary
+    q = summary() + f"Already covered (do NOT repeat):\n{used}\n\n" + (f"TOPIC (use this, adapt it into the best Short you can): {topic_hint}\n" if topic_hint else "Pick a fresh topic.")
     log("idea: researching a topic")
     research = ask_text(QUEUED_RESEARCH if topic_hint else RESEARCH_SYSTEM, q, effort="medium",
                         tools=[{"type": "web_search_20260209", "name": "web_search", "max_uses": 8}])
@@ -115,6 +116,8 @@ def run(topic_hint: str | None = None) -> dict:
 def validate(story: dict) -> list[str]:
     errs = []
     words = sum(len(b["text"].split()) for b in story["beats"])
+    if story["beats"] and len(story["beats"][0]["text"].split()) > 14:  # hook check: first ~2 seconds must grab
+        errs.append("opening line is too long for a hook (want <= 14 words, ending on a surprise or question)")
     if not 140 <= words <= 260:
         errs.append(f"script is {words} words (want 170-220)")
     ids = {c["id"] for c in story["cast"]}

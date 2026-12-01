@@ -255,6 +255,7 @@ def run(beats, out_dir, cast=(), town=False):
             for i, a in zip(idx, got):
                 clips[i] = (a, [])
             log(f"voice: {len(idx)} lines by fish.audio {fc}")
+            (pathlib.Path(out_dir) / "fish_used").write_text("1")
         except Exception as e:  # keep whatever voice each line already has
             log("voice: fish.audio failed, keeping the other voices:", e)
     pieces, timings, t = [np.zeros(int(LEAD * SR), np.float32)], [], LEAD

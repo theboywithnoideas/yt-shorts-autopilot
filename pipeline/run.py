@@ -1,4 +1,15 @@
-"""Hands-free YouTube Shorts pipeline: idea -> voice -> 3D cartoon -> metadata -> upload.
+"""YouTube Shorts pipeline, stage by stage:
+
+ 1. Topic & hook research      (analytics feedback from past uploads -> idea agent, web research)
+ 2. Script & scene breakdown   (Claude writes beats, cast, shots; plan check + hook check, retry once)
+ 3. Voice & audio              (fish.audio Adrian/Ethan/Caleb, Chatterbox/Kokoro fallback; original score + SFX)
+    Visuals & motion           (three.js toon world, block characters, armies, camera moves)
+    Copyright clearance        (only original or licence-noted music)
+ 4. Assembly, captions, export (Remotion render 1080x1920 30fps, captions, loudness -14 LUFS)
+ 5. Quality judge              (hook, pacing, audio, picture, captions; re-render once on failure, else hold back)
+ 6. Metadata & thumbnail
+ 7. Approval                   (review mode: preview branch, ichi approves, then publish-preview.yml uploads)
+ 8. Upload & analytics         (YouTube Data API; stats feed back into step 1)
 
 python -m pipeline.run                 # full run (needs ANTHROPIC_API_KEY + YT_* secrets)
 python -m pipeline.run --no-upload     # make the video only
@@ -61,6 +72,10 @@ def main():
     if not a.story and not a.topic:
         queued = next_topic()
         if queued: a.topic = queued; log("queue: next topic ->", queued)
+    log("stage: topic & hook research")
+    if not a.story:
+        from . import analytics
+        analytics.refresh()
     if a.story:
         story = stories.normalize(load_json(a.story))
 
@@ -79,9 +94,20 @@ def main():
     timings = voice.run(story["beats"], run_dir, story.get("cast", []), town=is_town(story))
     save_json(run_dir / "timings.json", timings)
 
-    # 3. maker agent
+    # 3-4. visuals, motion, music (clearance-checked), assembly, captions, export
+    log("stage: visuals + assembly")
     final = maker.run(story, timings, run_dir)
     log("video:", final)
+
+    # 5. quality judge (re-render once if the picture/audio side failed; a weak script is held back instead)
+    from . import judge
+    verdict = judge.run(final, story, timings, load_json(run_dir / "plan.json", {}), run_dir)
+    if not verdict["pass"] and any(p.split(":")[0] in ("picture", "audio") for p in verdict["problems"]):
+        log("judge: re-rendering once")
+        final = maker.run(story, timings, run_dir)
+        verdict = judge.run(final, story, timings, load_json(run_dir / "plan.json", {}), run_dir)
+    if not verdict["pass"] and not a.no_upload and os.environ.get("JUDGE_STRICT", "1") == "1":
+        log("judge: failed twice, not uploading. Problems:", verdict["problems"]); a.no_upload = True
 
     # 4. publisher agent
     try:
