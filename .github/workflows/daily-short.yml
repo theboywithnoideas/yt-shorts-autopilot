@@ -42,7 +42,7 @@ jobs:
       VOICE_ENGINE: ${{ vars.VOICE_ENGINE || 'auto' }}
       PUTER_AUTH_TOKEN: ${{ secrets.PUTER_AUTH_TOKEN }}
       FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
-      NARRATOR_ENGINE: ${{ vars.NARRATOR_ENGINE || '' }}
+      NARRATOR_ENGINE: ${{ vars.NARRATOR_ENGINE || 'chatterbox' }}
       CHATTERBOX_PY: /tmp/cb/bin/python
       MAX_PER_DAY: ${{ vars.MAX_PER_DAY || '6' }}
       OWN_PER_DAY: ${{ vars.OWN_PER_DAY || '1' }}
@@ -78,7 +78,7 @@ jobs:
         run: pip install --extra-index-url https://download.pytorch.org/whl/cpu torch -r requirements.txt
 
       - name: Chatterbox narrator (separate venv, older torch)
-        if: steps.q.outputs.go == 'true' && vars.NARRATOR_ENGINE == 'chatterbox'
+        if: steps.q.outputs.go == 'true' && env.NARRATOR_ENGINE == 'chatterbox'
         run: python -m venv /tmp/cb && /tmp/cb/bin/pip install -q --extra-index-url https://download.pytorch.org/whl/cpu torch==2.6.0 torchaudio==2.6.0 chatterbox-tts
 
       - name: Cache voice model

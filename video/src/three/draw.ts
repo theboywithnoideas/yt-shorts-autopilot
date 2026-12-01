@@ -94,7 +94,7 @@ export function drawCharacter(c: Ctx, m: CastMember, pose: Pose) {
   c.restore();
 }
 
-function drawFace(c: Ctx, face: Face, blink: boolean, hy: number, hw: number, hh: number, glasses: boolean) {
+export function drawFace(c: Ctx, face: Face, blink: boolean, hy: number, hw: number, hh: number, glasses: boolean) {
   const ex = hw * 0.26 * 2 * 0.5 + 6, ox = hw * 0.18, ey = hy - hh * 0.02;
   const big = face === 'shocked' || face === 'scared';
   for (const s of [-1, 1]) {

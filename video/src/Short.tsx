@@ -7,6 +7,7 @@ import type { Plan, Shot, ActorInShot, CastMember, PropState, Action } from './t
 import { buildProp } from './three/props';
 import { buildWorld, LOOK } from './three/world';
 import { PartMesh, Part, PartXf } from './three/Parts';
+import { BlockyActor } from './three/Blocky';
 import { drawCharacter, CW, CH, SOLE } from './three/draw';
 import { fxTexture } from './three/fxsprites';
 import { groundTex } from './three/toon';
@@ -136,7 +137,27 @@ const skyMat = (top: string, hor: string) => new THREE.ShaderMaterial({
   fragmentShader: 'uniform vec3 uTop; uniform vec3 uHor; varying vec3 vP; void main(){ float h = clamp(normalize(vP).y*1.6,0.0,1.0); gl_FragColor = linearToOutputTexel(vec4(mix(uHor,uTop,pow(h,0.7)),1.0));} ',
 });
 
-const ActorCard: React.FC<{ an: ActorNow; f: number; cam: Cam; tint: THREE.Color; small?: boolean }> = ({ an, f, cam, tint, small }) => {
+const Actor3D: React.FC<{ an: ActorNow; f: number; cam: Cam; tint: THREE.Color; ink: number; resY: number }> = ({ an, f, cam, tint, ink, resY }) => {
+  const camYaw = Math.atan2(cam.pos.x - an.pos.x, cam.pos.z - an.pos.z);
+  const moving = !!SPEED[an.action];
+  const dirYaw = (an.facingWorld >= 0 ? 1 : -1) * Math.PI / 2;
+  let dlt = dirYaw - camYaw; while (dlt > Math.PI) dlt -= 2 * Math.PI; while (dlt < -Math.PI) dlt += 2 * Math.PI;
+  const yaw = camYaw + dlt * (moving ? 0.75 : 0.18);
+  const hsh = hash(an.m.id); const period = Math.round(30 * (0.6 + hsh * 1.7));
+  const blink = (f + Math.round(hsh * 97)) % period < 4;
+  return (
+    <group position={an.pos}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]}>
+        <circleGeometry args={[0.5, 24]} />
+        <meshBasicMaterial color="#1a1420" transparent opacity={0.35} depthWrite={false} />
+      </mesh>
+      <BlockyActor m={an.m} t={an.t} action={an.action} face={an.face} blink={blink} yaw={yaw} ink={ink} resY={resY} tint={tint} />
+    </group>
+  );
+};
+
+const ActorCard: React.FC<{ an: ActorNow; f: number; cam: Cam; tint: THREE.Color; small?: boolean; ink?: number; resY?: number }> = ({ an, f, cam, tint, small, ink, resY }) => {
+  if (an.m.style === 'blocky') return <Actor3D an={an} f={f} cam={cam} tint={tint} ink={ink ?? 2} resY={resY ?? 1920} />;
   const { canvas, tex } = useMemo(() => {
     const cv = document.createElement('canvas'); cv.width = small ? 300 : 600; cv.height = small ? 500 : 1000;
     const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return { canvas: cv, tex: t };
@@ -273,8 +294,8 @@ const Scene: React.FC<{ plan: Plan; f: number }> = ({ plan, f }) => {
       <group position={gPos} rotation={gRot} scale={gScale}>
         {propDef.parts.map((p, i) => <PartMesh key={i} part={glow ? { ...p, e: Math.max(p.e ?? 0, glow) } : p} xf={partXf(ps2.state, ps2.t, p, i, plan.seed, center)} ink={ink} resY={plan.height} />)}
       </group>
-      {crowdNow.map((an) => <ActorCard key={an.a.id} an={an} f={f} cam={c} tint={tint} small />)}
-      {actors.map((an) => <ActorCard key={an.a.id} an={an} f={f} cam={c} tint={tint} />)}
+      {crowdNow.map((an) => <ActorCard key={an.a.id} an={an} f={f} cam={c} tint={tint} small ink={ink} resY={plan.height} />)}
+      {actors.map((an) => <ActorCard key={an.a.id} an={an} f={f} cam={c} tint={tint} ink={ink} resY={plan.height} />)}
       {fxNow}{autoDust}{launchSmoke}
     </>
   );
