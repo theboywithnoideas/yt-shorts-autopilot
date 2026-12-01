@@ -18,7 +18,11 @@ if which == "kokoro":
     ref = np.concatenate([np.concatenate([r.audio.numpy() for r in p(t, voice="af_nova", speed=1.0)]) for t in LINES])
     sf.write(OUT / "ref_af_nova.wav", ref, 24000)
 else:
-    import torch, torchaudio
+    import torch, torchaudio, perth
+    if getattr(perth, "PerthImplicitWatermarker", None) is None:  # optional native watermarker missing on CPU runners
+        class _NoMark:
+            def apply_watermark(self, wav, sample_rate=None, **k): return wav
+        perth.PerthImplicitWatermarker = getattr(perth, "DummyWatermarker", None) or _NoMark
     torch.set_num_threads(os.cpu_count())
     if which == "turbo":
         from chatterbox.tts_turbo import ChatterboxTurboTTS as M

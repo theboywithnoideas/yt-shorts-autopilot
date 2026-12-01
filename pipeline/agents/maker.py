@@ -41,6 +41,32 @@ def build_captions(story, voice, max_words=3):
     return caps
 
 
+TIGHTER = {"wide": "medium", "aerial": "medium", "medium": "close", "low": "medium", "close": "medium", "insert": "medium", "ots": "close"}
+MAX_SHOT = float(os.environ.get("MAX_SHOT_S", "2.4"))
+
+
+def split_long(shots, lines):
+    """Fast-cut pacing: a shot longer than MAX_SHOT seconds is cut in two at a word gap near the middle,
+    the second half from a tighter angle on the other side."""
+    out = []
+    for sh in shots:
+        n = sh["to"] - sh["from"]
+        if n <= MAX_SHOT * FPS or sh.get("_no_split"):
+            out.append(sh); continue
+        mid = sh["from"] + n // 2
+        a, b = dict(sh), dict(sh)
+        a["to"], b["from"] = mid, mid
+        cam = dict(sh["camera"]); cam["type"] = TIGHTER.get(cam["type"], "medium")
+        cam["side"] = -(cam.get("side") or 0.35); cam["glide"] = False; cam["roll"] = 0
+        b["camera"] = cam
+        a["fx"] = [x for x in sh["fx"] if x["at"] < mid]; b["fx"] = [x for x in sh["fx"] if x["at"] >= mid]
+        if sh.get("prop"):
+            (a if sh["prop"]["at"] < mid else b)["prop"] = sh["prop"]
+            (b if sh["prop"]["at"] < mid else a).pop("prop", None)
+        out += [a, b]
+    return out
+
+
 def build_plan(story, voice):
     lines, total = voice["lines"], round(voice["duration"] * FPS)
     shots = []
@@ -64,6 +90,7 @@ def build_plan(story, voice):
         if i == 0 and not any(f["kind"] == "flash" for f in shot["fx"]):
             shot["fx"].append({"kind": "flash", "at": max(0, end - 6)})
         shots.append(shot)
+    shots = split_long(shots, lines)
     for c in story["cast"]:
         c.setdefault("hatColor", "#3b3346")
     return {"seed": random.randint(1, 10_000), "fps": FPS, "durationInFrames": total, "width": W, "height": H,
