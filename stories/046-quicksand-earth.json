@@ -1,0 +1,535 @@
+{
+ "topic": "What if the ground everywhere turned into quicksand for 24 hours",
+ "facts": [
+  {
+   "claim": "People can't sink completely in quicksand because a human body is much less dense than it; you sink to about your waist",
+   "source": "https://www.nature.com/articles/437635a"
+  },
+  {
+   "claim": "Pulling a stuck foot out quickly takes force comparable to lifting a car; slow wiggling lets water in and frees you",
+   "source": "https://en.wikipedia.org/wiki/Quicksand"
+  },
+  {
+   "claim": "During the 1964 Niigata earthquake, soil liquefaction made apartment buildings tip over almost intact",
+   "source": "https://en.wikipedia.org/wiki/Soil_liquefaction"
+  }
+ ],
+ "setting": "town",
+ "light": "day",
+ "prop": {
+  "kind": "tower",
+  "color": "#e8dcc0",
+  "color2": "#6b6b6b"
+ },
+ "cast": [
+  {
+   "id": "lou",
+   "shirt": "#ffcc33",
+   "pants": "#3a5a9a",
+   "hair": "#3a2a1e",
+   "hat": "cap",
+   "hatColor": "#e04848",
+   "height": 1.7,
+   "beard": true,
+   "voice": "am_echo",
+   "skin": "#f4efe6",
+   "glasses": false,
+   "dress": false
+  },
+  {
+   "id": "fran",
+   "shirt": "#38c172",
+   "pants": "#3b3346",
+   "hair": "#c4572e",
+   "hat": "none",
+   "height": 1.6,
+   "dress": true,
+   "glasses": true,
+   "voice": "af_river",
+   "skin": "#f4efe6",
+   "hatColor": "#3b3346",
+   "beard": false
+  }
+ ],
+ "beats": [
+  {
+   "text": "What if, for twenty four hours, every bit of ground on Earth turned into quicksand?",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "wobble",
+    "on_word": "quicksand"
+   },
+   "fx": [
+    {
+     "kind": "shake",
+     "on_word": "quicksand",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Help! I'm sinking! I'm going all the way down!",
+   "speaker": "lou",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "sinking",
+     "target": "cast:lou"
+    }
+   ],
+   "actors": [
+    {
+     "id": "lou",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "panic",
+     "face": "scared",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:lou",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": -4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Good news, Lou. Scientists tested it. You can't sink all the way in quicksand.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "tested",
+     "target": "cast:fran"
+    }
+   ],
+   "actors": [
+    {
+     "id": "fran",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "point",
+     "face": "smug",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:fran",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Your body is way lighter than wet sand, so you float. You'd stop at about your waist.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "lou",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "confused",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:lou",
+    "side": -0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Oh. Well, this is embarrassing.",
+   "speaker": "lou",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "embarrassing",
+     "target": "cast:lou"
+    }
+   ],
+   "actors": [
+    {
+     "id": "lou",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "sad",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:lou",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "The bad news? Getting out. Yank your foot fast, and it takes force like lifting a car.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "car",
+     "target": "cast:lou"
+    }
+   ],
+   "actors": [
+    {
+     "id": "lou",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "jump",
+     "face": "angry",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "insert",
+    "target": "group",
+    "side": 0.4,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "The trick is to wiggle slowly, let water seep around your legs, and lean back to float.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "stars",
+     "on_word": "wiggle",
+     "target": "cast:fran"
+    }
+   ],
+   "actors": [
+    {
+     "id": "fran",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "fall",
+     "face": "happy",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "group",
+    "side": 0.0,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "But heavy things don't float. Like buildings.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "sink",
+    "on_word": "buildings"
+   },
+   "fx": [
+    {
+     "kind": "dust",
+     "on_word": "buildings",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": -0.4,
+    "push": 0.5,
+    "roll": -4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "This really happens in earthquakes. In nineteen sixty four, wet ground in Japan turned soupy, and apartment blocks tipped right over.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "collapse",
+    "on_word": "tipped"
+   },
+   "fx": [
+    {
+     "kind": "shake",
+     "on_word": "tipped",
+     "target": ""
+    },
+    {
+     "kind": "bang",
+     "on_word": "over",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Cars sink to their windows. Trains stop dead. Every road becomes a beach.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 8,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "dust",
+     "on_word": "beach",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "aerial",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Luckily, after twenty four hours, the ground goes back to normal.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "lou",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "fran",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "happy",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "group",
+    "side": -0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Unluckily, it goes hard again with everyone still stuck in it.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "stuck",
+     "target": "cast:lou"
+    }
+   ],
+   "actors": [
+    {
+     "id": "lou",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "shocked",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:lou",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "So eight billion people are now waist deep in the sidewalk, waiting for someone with a shovel.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "golden",
+   "crowd": 10,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "lou",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "sad",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "fran",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "idle",
+     "face": "sad",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "group",
+    "side": 0.0,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Fran, can you scratch my nose?",
+   "speaker": "lou",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "nose",
+     "target": "cast:lou"
+    }
+   ],
+   "actors": [
+    {
+     "id": "lou",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "sad",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:lou",
+    "side": 0.2,
+    "push": 0.5,
+    "roll": 0.0,
+    "glide": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "What If the Whole Earth Turned to Quicksand?",
+  "description": "Good news: real experiments show you can't sink all the way in quicksand, you float at about waist height. Bad news: buildings don't float, and pulling your foot out fast takes the force of lifting a car.\n\nSources:\nhttps://www.nature.com/articles/437635a\nhttps://en.wikipedia.org/wiki/Quicksand\nhttps://en.wikipedia.org/wiki/Soil_liquefaction\n\n#whatif #quicksand #science #shorts",
+  "tags": [
+   "what if earth was quicksand",
+   "quicksand facts",
+   "can you sink in quicksand",
+   "soil liquefaction",
+   "how to escape quicksand",
+   "what if",
+   "science what if",
+   "earthquake facts",
+   "survival tips",
+   "cartoon story"
+  ]
+ },
+ "queue_topic": "What if the floor of the entire Earth turned into quicksand for 24 hours?"
+}

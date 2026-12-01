@@ -1,0 +1,554 @@
+{
+ "topic": "A blocky miner carrying a full inventory vs a caped flying strongman in a strength battle",
+ "facts": [
+  {
+   "claim": "Gold weighs about 19.3 tonnes per cubic metre",
+   "source": "https://en.wikipedia.org/wiki/Gold"
+  },
+  {
+   "claim": "In a classic block game inventory of 36 slots with 64 blocks each, that's 2,304 one-metre blocks, about 44,000 tonnes if they were gold",
+   "source": "https://en.wikipedia.org/wiki/Gold"
+  },
+  {
+   "claim": "The Taisun, one of the world's strongest cranes, lifted a record of about 20,000 tonnes",
+   "source": "https://en.wikipedia.org/wiki/Taisun"
+  }
+ ],
+ "setting": "countryside",
+ "light": "day",
+ "prop": {
+  "kind": "crates",
+  "color": "#e0b040",
+  "color2": "#a87a2a"
+ },
+ "cast": [
+  {
+   "id": "blocky",
+   "shirt": "#3fb6c8",
+   "pants": "#3a4aa8",
+   "hair": "#3a2a1e",
+   "hat": "none",
+   "height": 1.75,
+   "beard": true,
+   "voice": "am_liam",
+   "skin": "#f4efe6",
+   "hatColor": "#3b3346",
+   "glasses": false,
+   "dress": false
+  },
+  {
+   "id": "cape",
+   "shirt": "#3a5ad5",
+   "pants": "#3a5ad5",
+   "hair": "#1d1b22",
+   "hat": "none",
+   "height": 1.9,
+   "voice": "bm_george",
+   "skin": "#f4efe6",
+   "hatColor": "#3b3346",
+   "beard": false,
+   "glasses": false,
+   "dress": false
+  }
+ ],
+ "beats": [
+  {
+   "text": "A blocky miner with a full inventory versus a caped flying strongman. Pure strength. Who wins?",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "flash",
+     "on_word": "wins",
+     "target": ""
+    }
+   ],
+   "actors": [
+    {
+     "id": "blocky",
+     "x": -2.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "cape",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "smug",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "low",
+    "target": "group",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "I can lift a train with one hand. This will take a second.",
+   "speaker": "cape",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "cape",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "smug",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:cape",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "But let's do the math on that inventory. Thirty six slots. Sixty four blocks each.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "spin",
+    "on_word": "math"
+   },
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "math",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "insert",
+    "target": "prop",
+    "side": 0.4,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "That's two thousand three hundred blocks, and each block is a full cubic metre.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "grow",
+    "on_word": "cubic"
+   },
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "medium",
+    "target": "prop",
+    "side": -0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Make them gold, which weighs over nineteen tonnes per cube, and he's carrying forty four thousand tonnes!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "glow",
+    "on_word": "gold"
+   },
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "thousand",
+     "target": "prop"
+    },
+    {
+     "kind": "shake",
+     "on_word": "tonnes",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.5,
+    "roll": -4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "That's about as heavy as three hundred blue whales... in his pocket.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "stars",
+     "on_word": "pocket",
+     "target": "cast:blocky"
+    }
+   ],
+   "actors": [
+    {
+     "id": "blocky",
+     "x": -2.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:blocky",
+    "side": -0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "What? I like gold.",
+   "speaker": "blocky",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "blocky",
+     "x": -2.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:blocky",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "The strongman grabs the miner and lifts. Nothing happens.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "lifts",
+     "target": "cast:cape"
+    }
+   ],
+   "actors": [
+    {
+     "id": "cape",
+     "x": 0.0,
+     "z": 3.0,
+     "action": "jump",
+     "face": "determined",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "blocky",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "group",
+    "side": 0.0,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Why... is he... so heavy?!",
+   "speaker": "cape",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "heavy",
+     "target": "cast:cape"
+    }
+   ],
+   "actors": [
+    {
+     "id": "cape",
+     "x": 0.0,
+     "z": 3.0,
+     "action": "panic",
+     "face": "angry",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:cape",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "The strongest crane on Earth set a record lifting about twenty thousand tonnes. This is more than double.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "double",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "aerial",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Luckily for the strongman, he's way stronger than any crane. Inch by inch, the miner rises.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "launch",
+    "on_word": "rises"
+   },
+   "fx": [],
+   "actors": [
+    {
+     "id": "cape",
+     "x": 0.0,
+     "z": 2.0,
+     "action": "cheer",
+     "face": "determined",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "blocky",
+     "x": -0.5,
+     "z": 2.0,
+     "action": "idle",
+     "face": "shocked",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "low",
+    "target": "group",
+    "side": 0.3,
+    "push": 0.5,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Unluckily, the ground wasn't built for forty four thousand tonnes standing on two boots.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "sink",
+    "on_word": "ground"
+   },
+   "fx": [
+    {
+     "kind": "shake",
+     "on_word": "ground",
+     "target": ""
+    },
+    {
+     "kind": "dust",
+     "on_word": "boots",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 5.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "They both punch straight through the ground, and fall into a cave.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "bang",
+     "on_word": "punch",
+     "target": ""
+    },
+    {
+     "kind": "stars",
+     "on_word": "cave",
+     "target": "cast:cape"
+    }
+   ],
+   "actors": [
+    {
+     "id": "cape",
+     "x": 0.0,
+     "z": 3.0,
+     "action": "fall",
+     "face": "shocked",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "blocky",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "fall",
+     "face": "laughing",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "insert",
+    "target": "group",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Oh, nice. Diamonds.",
+   "speaker": "blocky",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "hearts",
+     "on_word": "Diamonds",
+     "target": "cast:blocky"
+    }
+   ],
+   "actors": [
+    {
+     "id": "blocky",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:blocky",
+    "side": 0.2,
+    "push": 0.5,
+    "roll": 0.0,
+    "glide": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "Full Inventory Miner vs Caped Strongman",
+  "description": "Thirty six slots of sixty four one-metre gold blocks is about 44,000 tonnes, more than double the record lift of the world's strongest crane. Carried in a pocket.\n\nSources:\nhttps://en.wikipedia.org/wiki/Gold\nhttps://en.wikipedia.org/wiki/Taisun\n\n#versus #gaming #math #shorts",
+  "tags": [
+   "full inventory weight",
+   "block game math",
+   "miner vs strongman",
+   "who would win",
+   "how heavy is a full inventory",
+   "gold block weight",
+   "versus battle",
+   "gaming math",
+   "strength battle",
+   "cartoon battle"
+  ]
+ },
+ "queue_topic": "A Minecraft Steve with full inventory weight vs. Superman in a pure strength battle."
+}

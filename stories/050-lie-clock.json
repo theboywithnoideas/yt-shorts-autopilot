@@ -1,0 +1,565 @@
+{
+ "topic": "The town where a wrist clock counts down to your biggest lie",
+ "facts": [
+  {
+   "claim": "Surveys found most people tell only one or two lies a day, while a small group of prolific liars tell most of the lies",
+   "source": "https://doi.org/10.1111/j.1468-2958.2009.01366.x"
+  },
+  {
+   "claim": "Lie detector (polygraph) tests measure stress, not lies, and aren't reliable enough for most courts",
+   "source": "https://en.wikipedia.org/wiki/Polygraph"
+  },
+  {
+   "claim": "Children usually start telling lies around age two to three, a sign of normal brain development",
+   "source": "https://en.wikipedia.org/wiki/Deception#Development"
+  }
+ ],
+ "setting": "town",
+ "light": "golden",
+ "prop": {
+  "kind": "clock_tower",
+  "color": "#d8c9a8",
+  "color2": "#3a7bd5"
+ },
+ "cast": [
+  {
+   "id": "leo",
+   "shirt": "#3a7bd5",
+   "pants": "#3b3346",
+   "hair": "#6b4a2e",
+   "hat": "none",
+   "height": 1.7,
+   "glasses": true,
+   "voice": "am_eric",
+   "skin": "#f4efe6",
+   "hatColor": "#3b3346",
+   "beard": false,
+   "dress": false
+  },
+  {
+   "id": "nana",
+   "shirt": "#ff6fa8",
+   "pants": "#6b3fa0",
+   "hair": "#e8e8e8",
+   "hat": "bun",
+   "hatColor": "#e8e8e8",
+   "height": 1.5,
+   "dress": true,
+   "voice": "bf_lily",
+   "skin": "#f4efe6",
+   "beard": false,
+   "glasses": false
+  }
+ ],
+ "beats": [
+  {
+   "text": "In this town, everyone is born with a clock on their wrist. It counts down to the exact second of their biggest lie.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "spin",
+    "on_word": "clock"
+   },
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "lie",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Leo's clock says he's got five minutes left. And he's terrified.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "terrified",
+     "target": "cast:leo"
+    }
+   ],
+   "actors": [
+    {
+     "id": "leo",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "scared",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:leo",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Five minutes! What am I about to lie about?!",
+   "speaker": "leo",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "minutes",
+     "target": "cast:leo"
+    }
+   ],
+   "actors": [
+    {
+     "id": "leo",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "panic",
+     "face": "shocked",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:leo",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": -4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Studies say most people tell only one or two lies a day. A few super liars tell most of the rest.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "liars",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "So everyone in town hides their clocks. Nobody wants to be caught counting down.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 8,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "leo",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "walk",
+     "face": "scared",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "group",
+    "side": 0.0,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Fun fact. Real lie detectors don't actually detect lies. They detect sweating and a racing heart.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "wobble",
+    "on_word": "detectors"
+   },
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "sweating",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "insert",
+    "target": "prop",
+    "side": 0.4,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Which means Leo would fail one right now just by being nervous.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "nervous",
+     "target": "cast:leo"
+    }
+   ],
+   "actors": [
+    {
+     "id": "leo",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "shiver",
+     "face": "scared",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:leo",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Two minutes left. He walks into his grandma's house.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "leo",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "walk",
+     "face": "scared",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "nana",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "idle",
+     "face": "happy",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "group",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Surprise! I knitted you a sweater!",
+   "speaker": "nana",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "hearts",
+     "on_word": "sweater",
+     "target": "cast:nana"
+    }
+   ],
+   "actors": [
+    {
+     "id": "nana",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "happy",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:nana",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "It's lumpy. It's orange. It has a picture of a cat with three eyes.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "three",
+     "target": "cast:leo"
+    }
+   ],
+   "actors": [
+    {
+     "id": "leo",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "shocked",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:leo",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Three. Two. One.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "glow",
+    "on_word": "One"
+   },
+   "fx": [
+    {
+     "kind": "shake",
+     "on_word": "One",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.5,
+    "roll": -3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "I love it, Nana. It's perfect.",
+   "speaker": "leo",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "flash",
+     "on_word": "perfect",
+     "target": ""
+    }
+   ],
+   "actors": [
+    {
+     "id": "leo",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:leo",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Luckily, his biggest lie ever was a nice one. Unluckily, now he has to wear it.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "leo",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "sad",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "nana",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "happy",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "group",
+    "side": 0.0,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Every Sunday. For the rest of his life.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "day",
+   "crowd": 6,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "Sunday",
+     "target": "cast:leo"
+    }
+   ],
+   "actors": [
+    {
+     "id": "leo",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "walk",
+     "face": "sad",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "I made you matching socks!",
+   "speaker": "nana",
+   "setting": null,
+   "light": "day",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "socks",
+     "target": "cast:nana"
+    }
+   ],
+   "actors": [
+    {
+     "id": "nana",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "laughing",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:nana",
+    "side": -0.2,
+    "push": 0.5,
+    "roll": 4.0,
+    "glide": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "The Town Where Your Wrist Counts Down to a Lie",
+  "description": "Everyone's wrist clock counts down to their biggest lie. Bonus science: real lie detectors don't detect lies at all, they detect sweat and a racing heart.\n\nSources:\nhttps://doi.org/10.1111/j.1468-2958.2009.01366.x\nhttps://en.wikipedia.org/wiki/Polygraph\n\n#inthistown #lies #story #shorts",
+  "tags": [
+   "in this town",
+   "biggest lie countdown",
+   "how often do people lie",
+   "lie detector facts",
+   "polygraph",
+   "weird town",
+   "short story",
+   "cartoon story",
+   "wholesome story",
+   "psychology facts"
+  ]
+ },
+ "queue_topic": "In this town, everyone is born with a digital clock on their wrist showing the exact second they will tell their biggest lie."
+}

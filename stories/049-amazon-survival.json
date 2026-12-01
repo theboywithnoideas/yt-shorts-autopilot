@@ -1,0 +1,518 @@
+{
+ "topic": "How to survive waking up alone in the Amazon rainforest with only a backpack",
+ "facts": [
+  {
+   "claim": "The Amazon rainforest covers about 5.5 million square kilometres",
+   "source": "https://en.wikipedia.org/wiki/Amazon_rainforest"
+  },
+  {
+   "claim": "In 2023, four children survived 40 days alone in the Colombian Amazon after a plane crash, partly by eating cassava flour and fruits they knew",
+   "source": "https://en.wikipedia.org/wiki/2023_Caquet%C3%A1_Cessna_206_crash"
+  },
+  {
+   "claim": "Following a stream downhill leads to bigger rivers, where people tend to live and travel",
+   "source": "https://en.wikipedia.org/wiki/Wilderness_survival"
+  },
+  {
+   "claim": "Drinking untreated water can cause illness; boiling makes it safe",
+   "source": "https://en.wikipedia.org/wiki/Boiling#Water_purification"
+  }
+ ],
+ "setting": "countryside",
+ "light": "day",
+ "prop": {
+  "kind": "giant_tree",
+  "color": "#2f7a3a",
+  "color2": "#5a3a1a"
+ },
+ "cast": [
+  {
+   "id": "nico",
+   "shirt": "#e04848",
+   "pants": "#5b4a3a",
+   "hair": "#1d1b22",
+   "hat": "cap",
+   "hatColor": "#ffcc33",
+   "height": 1.7,
+   "voice": "am_adam",
+   "skin": "#f4efe6",
+   "beard": false,
+   "glasses": false,
+   "dress": false
+  },
+  {
+   "id": "tuca",
+   "skin": "#2a2a33",
+   "shirt": "#1d1d24",
+   "pants": "#2a2a33",
+   "hair": "#ff9f40",
+   "hat": "crown",
+   "hatColor": "#ff9f40",
+   "height": 1.0,
+   "voice": "af_sky",
+   "beard": false,
+   "glasses": false,
+   "dress": false
+  }
+ ],
+ "beats": [
+  {
+   "text": "You wake up in the middle of the Amazon. Just you, a backpack, and five and a half million square kilometres of jungle.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "glow",
+    "on_word": "Amazon"
+   },
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "jungle",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Okay. Don't panic. Don't panic. Was that a jaguar?",
+   "speaker": "nico",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "jaguar",
+     "target": "cast:nico"
+    }
+   ],
+   "actors": [
+    {
+     "id": "nico",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "shiver",
+     "face": "scared",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:nico",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": -3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Rule one. Water first. You can last weeks without food, but only about three days without water.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "splash",
+     "on_word": "Water",
+     "target": ""
+    }
+   ],
+   "actors": [
+    {
+     "id": "nico",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "think",
+     "face": "determined",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:nico",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Luckily, it rains a lot here. Catch it in leaves or a plastic bag. Stream water? Boil it first.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "splash",
+     "on_word": "rains",
+     "target": ""
+    },
+    {
+     "kind": "smoke",
+     "on_word": "Boil",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Rule two. Find a stream and follow it downhill. Streams lead to rivers, and rivers lead to people.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "nico",
+     "x": -2.0,
+     "z": 3.0,
+     "action": "walk",
+     "face": "determined",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "aerial",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Downhill. Downhill. Got it.",
+   "speaker": "nico",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "nico",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "walk",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:nico",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Rule three. Don't eat random fruit. Plenty of jungle plants are poisonous.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "poisonous",
+     "target": "cast:tuca"
+    }
+   ],
+   "actors": [
+    {
+     "id": "tuca",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "point",
+     "face": "smug",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:tuca",
+    "side": -0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Watch what the monkeys and birds eat. Don't eat what they leave.",
+   "speaker": "tuca",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "stars",
+     "on_word": "monkeys",
+     "target": "cast:tuca"
+    }
+   ],
+   "actors": [
+    {
+     "id": "tuca",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:tuca",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Rule four. Keep your feet dry and sleep off the ground, away from ants, snakes and floods.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "wobble",
+    "on_word": "ground"
+   },
+   "fx": [],
+   "actors": [
+    {
+     "id": "nico",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "jump",
+     "face": "scared",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": -0.3,
+    "push": 0.5,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "This isn't just theory. In twenty twenty three, four kids survived forty days alone in the Colombian Amazon.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "forty",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "wide",
+    "target": "group",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "They ate flour from the crash, plus fruits they already knew, because they grew up near the jungle.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": {
+    "state": "intact",
+    "on_word": "flour"
+   },
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "medium",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Luckily, the jungle has everything you need. Unluckily, it also has ten thousand mosquitoes per person.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "mosquitoes",
+     "target": "cast:nico"
+    }
+   ],
+   "actors": [
+    {
+     "id": "nico",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "panic",
+     "face": "angry",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:nico",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Day three, Nico hears an engine. A river boat!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "day",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "boat",
+     "target": "cast:nico"
+    },
+    {
+     "kind": "lines",
+     "on_word": "hears",
+     "target": "cast:nico"
+    }
+   ],
+   "actors": [
+    {
+     "id": "nico",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "run",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "low",
+    "target": "group",
+    "side": 0.3,
+    "push": 0.5,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Hey! Over here! I followed the rules!",
+   "speaker": "nico",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "hearts",
+     "on_word": "rules",
+     "target": "cast:nico"
+    }
+   ],
+   "actors": [
+    {
+     "id": "nico",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "laughing",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:nico",
+    "side": 0.2,
+    "push": 0.5,
+    "roll": 4.0,
+    "glide": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "How to Survive Lost in the Amazon",
+  "description": "Water first, follow streams downhill to rivers and people, never eat random fruit, and sleep off the ground. It's not just theory: in 2023, four children survived forty days alone in the Colombian Amazon.\n\nSources:\nhttps://en.wikipedia.org/wiki/Amazon_rainforest\nhttps://en.wikipedia.org/wiki/2023_Caquet%C3%A1_Cessna_206_crash\nhttps://en.wikipedia.org/wiki/Wilderness_survival\n\n#survival #amazon #jungle #shorts",
+  "tags": [
+   "how to survive in the amazon",
+   "jungle survival",
+   "amazon rainforest",
+   "survival tips",
+   "lost in the jungle",
+   "follow the river",
+   "survival scenario",
+   "how to survive",
+   "rainforest facts",
+   "cartoon story"
+  ]
+ },
+ "queue_topic": "How to survive if you woke up stranded in the middle of the Amazon rainforest with only a backpack."
+}
