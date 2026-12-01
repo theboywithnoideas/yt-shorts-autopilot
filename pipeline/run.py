@@ -8,6 +8,7 @@ python -m pipeline.run --story runs/<id>/story.json --no-upload   # re-make from
 import argparse, datetime, os, shutil, sys
 from .common import ROOT, RUNS_DIR, HISTORY, save_json, load_json, log
 from .agents import idea, voice, maker, publisher
+from . import stories
 
 
 QUEUE = ROOT / "topics.txt"
@@ -39,6 +40,9 @@ def main():
     ap.add_argument("--story", help="reuse a saved story.json instead of calling the idea agent")
     a = ap.parse_args()
 
+    ready = None
+    if not a.story and not a.topic and stories.pending():
+        ready = stories.pending()[0]; a.story = str(ready); log("stories: next ready story ->", ready.name)
     if not a.story and not os.environ.get("ANTHROPIC_API_KEY"):
         sys.exit("MISSING SECRET: ANTHROPIC_API_KEY (see SETUP.md)")
     if not a.no_upload:
@@ -54,7 +58,8 @@ def main():
         queued = next_topic()
         if queued: a.topic = queued; log("queue: next topic ->", queued)
     if a.story:
-        story = load_json(a.story)
+        story = stories.normalize(load_json(a.story))
+
     else:
         for attempt in range(2):
             story = idea.run(a.topic)
@@ -74,7 +79,7 @@ def main():
 
     # 4. publisher agent
     try:
-        meta = publisher.write_metadata(story)
+        meta = story.get("meta") or publisher.write_metadata(story)
     except Exception as e:  # no API key during an offline test
         if not a.no_upload: raise
         log("publisher: metadata skipped:", e)
@@ -90,6 +95,9 @@ def main():
     hist.append({"date": run_id, "topic": story["topic"], "title": meta["title"], "video_id": vid})
     save_json(HISTORY, hist)
     if queued: pop_topic(queued)
+    if ready:
+        if story.get("queue_topic"): pop_topic(story["queue_topic"])
+        stories.POSTED.mkdir(exist_ok=True); ready.rename(stories.POSTED / ready.name)
     save_json(run_dir / "result.json", {"video_id": vid, "title": meta["title"], "topic": story["topic"]})
     for tmp in ("picture.mp4",):
         (run_dir / tmp).unlink(missing_ok=True)
@@ -106,6 +114,10 @@ if __name__ == "__main__":
     try:
         sys.exit(main())
     except Exception:
+        if not any(x.startswith("--") for x in sys.argv[1:]) and stories.pending():
+            p = stories.pending()[0]; stories.FAILED.mkdir(exist_ok=True)
+            log("stories: run failed, parking", p.name, "in stories/failed"); p.rename(stories.FAILED / p.name)
+            raise
         t = next_topic() if not any(x.startswith("--") for x in sys.argv[1:]) else None
         if t:
             log("queue: run failed, moving topic to the back:", t); requeue(t)

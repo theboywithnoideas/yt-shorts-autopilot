@@ -15,6 +15,15 @@ for h in hist:
     if now - t < datetime.timedelta(hours=24):
         recent += 1
 queue = [l for l in (ROOT / "topics.txt").read_text(encoding="utf-8").splitlines() if l.strip() and not l.lstrip().startswith("#")] if (ROOT / "topics.txt").exists() else []
+ready = list((ROOT / "stories").glob("*.json")) if (ROOT / "stories").exists() else []
+if not ready and not os.environ.get("ANTHROPIC_API_KEY"):
+    queue = []
+    print("no ready stories and no ANTHROPIC_API_KEY -> skip")
+    out = os.environ.get("GITHUB_OUTPUT")
+    if out:
+        with open(out, "a") as f: f.write("go=false\n")
+    raise SystemExit(0)
+queue = queue + ready
 cap = int(os.environ.get("MAX_PER_DAY", 6)) if queue else int(os.environ.get("OWN_PER_DAY", 1))
 go = recent < cap
 print(f"videos in last 24h: {recent}, queue: {len(queue)}, cap: {cap} -> {'GO' if go else 'skip'}")

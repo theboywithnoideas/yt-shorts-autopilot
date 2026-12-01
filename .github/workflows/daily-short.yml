@@ -43,7 +43,7 @@ jobs:
         id: q
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "go=true" >> "$GITHUB_OUTPUT"
-          elif [ -z "$ANTHROPIC_API_KEY" ] || [ -z "$YT_REFRESH_TOKEN" ]; then echo "Secrets not set yet (see SETUP.md) -> skip"; echo "go=false" >> "$GITHUB_OUTPUT"
+          elif [ -z "$YT_REFRESH_TOKEN" ]; then echo "Secrets not set yet (see SETUP.md) -> skip"; echo "go=false" >> "$GITHUB_OUTPUT"
           else python3 pipeline/quota.py; fi
 
       - uses: actions/setup-node@v4
@@ -103,7 +103,7 @@ jobs:
         run: |
           git config user.name "shorts-bot"
           git config user.email "shorts-bot@users.noreply.github.com"
-          git add history.json topics.txt
+          git add -A history.json topics.txt stories
           git commit -m "Log posted short" || true
           git pull --rebase -q origin main && git push
 
@@ -112,6 +112,6 @@ jobs:
         run: |
           git config user.name "shorts-bot"
           git config user.email "shorts-bot@users.noreply.github.com"
-          git add topics.txt
+          git add -A topics.txt stories
           git commit -m "Requeue topic that failed" || exit 0
           git pull --rebase -q origin main && git push
