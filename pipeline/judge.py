@@ -20,6 +20,36 @@ def _probe(video):
     return json.loads(out)
 
 
+CREATURE = r"\b(t\.? ?rex|rex|dino\w*|raptor|gorilla|ape|monkey|robot|mech|cyborg|dog|cat|horse|shark|whale|bird|eagle|bear|lion|tiger|elephant|wolf|snake|alien|dragon|kaiju|monster|octopus|crab|spider|mammoth)\b"
+REFS = pathlib.Path(__file__).resolve().parent.parent / "assets" / "style_refs"
+
+
+def _stats(a):
+    """(saturation, detail, flatness) of an RGB frame, caption band removed."""
+    import numpy as np
+    from PIL import Image, ImageFilter, ImageOps
+    h = a.shape[0]; a = np.concatenate([a[: int(h * 0.52)], a[int(h * 0.73):]])
+    im = Image.fromarray(a); L = ImageOps.autocontrast(im.convert("L"), cutoff=2)
+    e = (np.asarray(L.filter(ImageFilter.FIND_EDGES), float) > 60).mean()
+    g = np.asarray(L, float); hh, ww = (g.shape[0] // 8) * 8, (g.shape[1] // 8) * 8
+    flat = (g[:hh, :ww].reshape(hh // 8, 8, ww // 8, 8).std(axis=(1, 3)) < 6).mean()
+    sat = np.asarray(im.convert("HSV"), float)[..., 1].mean() / 255
+    return sat, e, flat
+
+
+def _frame_checks(video):
+    import numpy as np
+    from PIL import Image
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(video), "-vf", "fps=1,scale=270:480", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+    fr = np.frombuffer(raw, np.uint8).reshape(-1, 480, 270, 3)
+    st = [_stats(a) for a in fr]
+    blank = [i for i, (_, e, fl) in enumerate(st) if e < 0.05 and fl > 0.7]
+    refs = [_stats(np.asarray(Image.open(p).convert("RGB").resize((270, 480)))) for p in sorted(REFS.glob("*.png"))]
+    if not refs or not st: return blank, None
+    r = np.array(refs).mean(0); v = np.array(st).mean(0); sd = np.array([0.08, 0.03, 0.15])
+    return blank, float(np.sqrt((((v - r) / sd) ** 2).sum()))
+
+
 def run(video, story, timings, plan, run_dir):
     probs, score = [], {"hook": 10.0, "pacing": 10.0, "audio": 10.0, "picture": 10.0, "captions": 10.0}
     def hit(area, pts, why): score[area] = max(0.0, score[area] - pts); probs.append(f"{area}: {why}")
@@ -64,6 +94,20 @@ def run(video, story, timings, plan, run_dir):
     if bl: hit("picture", 3, f"{len(bl)} black stretch(es)")
     fr = re.findall(r"freeze_duration: ([\d.]+)", _ff(["-i", str(video), "-vf", "freezedetect=n=0.002:d=1.5", "-an"]))
     if fr: hit("picture", 2 * min(3, len(fr)), f"{len(fr)} frozen stretch(es) over 1.5s")
+
+    # Shot content: sample one frame a second; a "blank" second is mostly flat colour with almost no detail
+    # (camera inside or pressed against an object, empty field, sky only). Captions band is ignored.
+    blank, style_d = _frame_checks(video)
+    if blank:
+        share = len(blank) / max(1, dur)
+        if share > 0.04: hit("picture", min(8, 2 + 40 * share), f"{len(blank)} near-empty seconds (at {', '.join(str(b) for b in blank[:8])}s)")
+    if style_d is not None: log(f"judge: style distance to references {style_d:.1f} (info only: too weak to score on; Claude compares style by eye)")
+
+    # Characters must match their role: a dinosaur, gorilla, robot or animal can't be drawn as a person.
+    for c in story.get("cast", []):
+        who = f"{c.get('id','')} {c.get('name','')} {c.get('role','')}".lower()
+        if re.search(CREATURE, who) and c.get("species", "human") == "human":
+            hit("picture", 10, f"'{c.get('id')}' is a creature but is drawn as a human")
 
     # Captions on every spoken line.
     caps = plan.get("captions", [])
