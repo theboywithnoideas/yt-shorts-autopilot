@@ -14,6 +14,7 @@ jobs:
       - run: python tools/${{ inputs.script || 'fish_sample.py' }}
         env:
           FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
+          DIGITAL_MAKER_API_KEY: ${{ secrets.DIGITAL_MAKER_API_KEY }}
       - name: Push samples
         run: |
           ls samples/* || exit 0
