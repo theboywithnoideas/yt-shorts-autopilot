@@ -5,6 +5,9 @@ on:
       branch:
         description: "Preview branch to publish, e.g. preview-42"
         required: true
+      approved:
+        description: "Type: ichi approved"
+        required: true
 permissions:
   contents: write
 jobs:
@@ -17,8 +20,11 @@ jobs:
       - run: pip install -q google-api-python-client google-auth
       - name: Fetch the preview
         run: git fetch -q origin ${{ github.event.inputs.branch }} && mkdir -p pv && git --work-tree=pv checkout FETCH_HEAD -- . && ls pv
+      - name: Check approval
+        run: '[ "${{ github.event.inputs.approved }}" = "ichi approved" ] || { echo "Not approved, nothing uploaded"; exit 1; }'
       - name: Upload to YouTube
         env:
+          ICHI_APPROVED: "yes"
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
@@ -29,6 +35,7 @@ jobs:
           meta = json.loads(pathlib.Path("pv/metadata.json").read_text())
           if pathlib.Path("pv/thumbnail.jpg").exists(): meta["thumbnail"] = "pv/thumbnail.jpg"
           vid = publisher.upload("pv/final.mp4", meta)
+          assert vid, "upload blocked"
           h = json.loads(pathlib.Path("history.json").read_text() or "[]")
           h.append({"date": datetime.datetime.utcnow().strftime("%Y%m%d-%H%M%S"), "topic": meta["title"], "title": meta["title"], "video_id": vid})
           pathlib.Path("history.json").write_text(json.dumps(h, indent=1))

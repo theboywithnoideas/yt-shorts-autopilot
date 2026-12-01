@@ -28,6 +28,11 @@ def write_metadata(story):
 
 
 def upload(video_path, meta):
+    # Hard gate: nothing reaches YouTube unless ichi approved this exact video. Only publish-preview.yml sets this,
+    # and only when its 'approved' input was typed by hand. Scheduled and pipeline runs can never upload.
+    if os.environ.get("ICHI_APPROVED") != "yes":
+        log("publisher: upload blocked, no approval from ichi for this video")
+        return None
     from google.oauth2.credentials import Credentials
     from googleapiclient.discovery import build
     from googleapiclient.http import MediaFileUpload
