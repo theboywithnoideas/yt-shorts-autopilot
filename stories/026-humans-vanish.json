@@ -1,0 +1,535 @@
+{
+ "topic": "What would happen to Earth if every human vanished, hour by hour and year by year",
+ "facts": [
+  {
+   "claim": "Without pumps running, New York's subway tunnels would flood within about two days",
+   "source": "https://en.wikipedia.org/wiki/The_World_Without_Us"
+  },
+  {
+   "claim": "Power plants need people to keep running, so the lights would go out within hours to days",
+   "source": "https://en.wikipedia.org/wiki/The_World_Without_Us"
+  },
+  {
+   "claim": "In the Chernobyl Exclusion Zone, wolves, elk and boar thrived after people left",
+   "source": "https://en.wikipedia.org/wiki/Chernobyl_Exclusion_Zone"
+  },
+  {
+   "claim": "Many plastics take centuries to break down",
+   "source": "https://en.wikipedia.org/wiki/Plastic_pollution"
+  }
+ ],
+ "setting": "town",
+ "light": "day",
+ "prop": {
+  "kind": "bridge",
+  "color": "#c86a3a",
+  "color2": "#8a8f9a"
+ },
+ "cast": [
+  {
+   "id": "biscuit",
+   "skin": "#d9b07a",
+   "shirt": "#d9b07a",
+   "pants": "#b08a5a",
+   "hair": "#8a6a3a",
+   "hat": "none",
+   "height": 1.2,
+   "voice": "am_liam",
+   "hatColor": "#3b3346",
+   "beard": false,
+   "glasses": false,
+   "dress": false
+  },
+  {
+   "id": "ratty",
+   "skin": "#9a9aa5",
+   "shirt": "#7a7a85",
+   "pants": "#5a5a65",
+   "hair": "#5a5a65",
+   "hat": "cap",
+   "hatColor": "#e04848",
+   "height": 1.0,
+   "voice": "bf_lily",
+   "beard": false,
+   "glasses": false,
+   "dress": false
+  }
+ ],
+ "beats": [
+  {
+   "text": "What if every human on Earth vanished, right now? Here's what happens next, hour by hour.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "glow",
+    "on_word": "vanished"
+   },
+   "fx": [
+    {
+     "kind": "flash",
+     "on_word": "vanished",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Uh... hello? Who's gonna feed me?",
+   "speaker": "biscuit",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "feed",
+     "target": "cast:biscuit"
+    }
+   ],
+   "actors": [
+    {
+     "id": "biscuit",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "confused",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:biscuit",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Hour one. Cars roll to a stop. Ovens stay on. Nobody answers anything.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "stop",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Within a day or two, power plants with no one running them shut down. The lights go out.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "night",
+   "crowd": 0,
+   "prop_state": {
+    "state": "intact",
+    "on_word": "lights"
+   },
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "aerial",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Day two. With no pumps running, subway tunnels under big cities start to flood.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "night",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "splash",
+     "on_word": "flood",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "insert",
+    "target": "prop",
+    "side": 0.4,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Best. Week. Ever. Free food everywhere!",
+   "speaker": "ratty",
+   "setting": null,
+   "light": "day",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "hearts",
+     "on_word": "food",
+     "target": "cast:ratty"
+    }
+   ],
+   "actors": [
+    {
+     "id": "ratty",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "laughing",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:ratty",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Year one. Weeds crack through the roads. Wild animals stroll down main street.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 6,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "dust",
+     "on_word": "crack",
+     "target": ""
+    }
+   ],
+   "actors": [
+    {
+     "id": "biscuit",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "walk",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "ratty",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "walk",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "group",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "We know this happens. After people left Chernobyl, wolves, elk and boar took over.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "wolves",
+     "target": "cast:biscuit"
+    }
+   ],
+   "actors": [
+    {
+     "id": "biscuit",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "scared",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:biscuit",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Wolves? Nobody said anything about wolves.",
+   "speaker": "biscuit",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "wolves",
+     "target": "cast:biscuit"
+    }
+   ],
+   "actors": [
+    {
+     "id": "biscuit",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "shiver",
+     "face": "scared",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:biscuit",
+    "side": -0.2,
+    "push": 0.4,
+    "roll": -3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Decades later, rain rots the wood and rusts the steel. Houses sag. Roofs cave in.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": {
+    "state": "wobble",
+    "on_word": "rusts"
+   },
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": -0.3,
+    "push": 0.5,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "After a few centuries, even big steel bridges give up and fall into the river.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": {
+    "state": "collapse",
+    "on_word": "fall"
+   },
+   "fx": [
+    {
+     "kind": "shake",
+     "on_word": "fall",
+     "target": ""
+    },
+    {
+     "kind": "splash",
+     "on_word": "river",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 5.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Luckily, nature heals fast. Forests grow back, rivers clean up.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "day",
+   "crowd": 0,
+   "prop_state": {
+    "state": "intact",
+    "on_word": "heals"
+   },
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "aerial",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Unluckily, some of our stuff lasts way longer. Plastic can hang around for centuries.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "day",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "Plastic",
+     "target": "cast:ratty"
+    }
+   ],
+   "actors": [
+    {
+     "id": "ratty",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "think",
+     "face": "confused",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:ratty",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "So in a thousand years, the main sign we were ever here... is a pile of old water bottles.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "day",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "biscuit",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "sad",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "ratty",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "idle",
+     "face": "sad",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "group",
+    "side": 0.0,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Classic humans.",
+   "speaker": "ratty",
+   "setting": null,
+   "light": "day",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "ratty",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:ratty",
+    "side": 0.2,
+    "push": 0.5,
+    "roll": 0.0,
+    "glide": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "What Happens If Every Human Disappears?",
+  "description": "Lights out within days, subways flooded in two, wolves on main street within years, bridges in the river within centuries. What's left after a thousand years is the embarrassing part.\n\nSources:\nhttps://en.wikipedia.org/wiki/The_World_Without_Us\nhttps://en.wikipedia.org/wiki/Chernobyl_Exclusion_Zone\n\n#whatif #earth #science #shorts",
+  "tags": [
+   "what if humans disappeared",
+   "world without us",
+   "life after people",
+   "earth without humans",
+   "chernobyl wildlife",
+   "what if",
+   "science what if",
+   "future of earth",
+   "nature takes over",
+   "timeline"
+  ]
+ },
+ "queue_topic": "What would happen if every human on Earth suddenly disappeared—hour by hour, year by year?"
+}

@@ -1,0 +1,556 @@
+{
+ "topic": "The town where sleeping is illegal because dreams come true in the town square",
+ "facts": [
+  {
+   "claim": "People spend about a third of their life asleep and dream for around two hours a night",
+   "source": "https://en.wikipedia.org/wiki/Dream"
+  },
+  {
+   "claim": "Most dreams are forgotten within minutes of waking up",
+   "source": "https://en.wikipedia.org/wiki/Dream#Recalling_dreams"
+  },
+  {
+   "claim": "In 1964 a 17-year-old student stayed awake for 264 hours, about 11 days, and became confused and forgetful",
+   "source": "https://en.wikipedia.org/wiki/Randy_Gardner_sleep_deprivation_experiment"
+  },
+  {
+   "claim": "Being awake for about 24 hours impairs you about as much as being legally drunk",
+   "source": "https://en.wikipedia.org/wiki/Sleep_deprivation"
+  }
+ ],
+ "setting": "town",
+ "light": "night",
+ "prop": {
+  "kind": "statue",
+  "color": "#c9b48a",
+  "color2": "#7a6a4a"
+ },
+ "cast": [
+  {
+   "id": "sheriff",
+   "shirt": "#8a5a3a",
+   "pants": "#3b3346",
+   "hair": "#3a2a1e",
+   "hat": "cowboy",
+   "hatColor": "#6b4a2e",
+   "height": 1.8,
+   "beard": true,
+   "voice": "am_adam",
+   "skin": "#f4efe6",
+   "glasses": false,
+   "dress": false
+  },
+  {
+   "id": "ollie",
+   "shirt": "#a86bd5",
+   "pants": "#3a5a9a",
+   "hair": "#f2c14e",
+   "hat": "beanie",
+   "hatColor": "#38c172",
+   "height": 1.4,
+   "voice": "bf_lily",
+   "skin": "#f4efe6",
+   "beard": false,
+   "glasses": false,
+   "dress": false
+  }
+ ],
+ "beats": [
+  {
+   "text": "In this town, sleeping is against the law. Because whatever you dream shows up in the town square next morning!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "glow",
+    "on_word": "dream"
+   },
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "law",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Eyes open, folks! Nobody nods off on my watch!",
+   "speaker": "sheriff",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "sheriff",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "angry",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:sheriff",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Last time someone slept, a giant rubber duck flattened the bakery.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "day",
+   "crowd": 0,
+   "prop_state": {
+    "state": "collapse",
+    "on_word": "flattened"
+   },
+   "fx": [
+    {
+     "kind": "bang",
+     "on_word": "flattened",
+     "target": ""
+    },
+    {
+     "kind": "shake",
+     "on_word": "flattened",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "And that's a small dream. We dream about two hours every night.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "hours",
+     "target": "cast:ollie"
+    }
+   ],
+   "actors": [
+    {
+     "id": "ollie",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "shocked",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:ollie",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Two hours of flying, falling, and showing up to school with no pants.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "pants",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "aerial",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "So everybody stays awake. Forever. How long can a human actually do that?",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "zzz",
+     "on_word": "awake",
+     "target": "cast:ollie"
+    }
+   ],
+   "actors": [
+    {
+     "id": "sheriff",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "neutral",
+     "facing": 1,
+     "face2": "confused",
+     "face2_on_word": "Forever"
+    },
+    {
+     "id": "ollie",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "sad",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "group",
+    "side": 0.0,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "In nineteen sixty four, a student stayed awake for eleven days straight, for a science fair.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "spin",
+    "on_word": "eleven"
+   },
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "insert",
+    "target": "prop",
+    "side": 0.4,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "By the end, he was forgetting things, seeing things, and couldn't count backwards.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "stars",
+     "on_word": "forgetting",
+     "target": "cast:sheriff"
+    }
+   ],
+   "actors": [
+    {
+     "id": "sheriff",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "think",
+     "face": "confused",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:sheriff",
+    "side": -0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Plus, after just one night without sleep, your brain works like you're drunk.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "stars",
+     "on_word": "drunk",
+     "target": "cast:sheriff"
+    }
+   ],
+   "actors": [
+    {
+     "id": "sheriff",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "walk",
+     "face": "confused",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "low",
+    "target": "cast:sheriff",
+    "side": 0.3,
+    "push": 0.5,
+    "roll": -4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Ten, nine, eleven, banana...",
+   "speaker": "sheriff",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "banana",
+     "target": "cast:sheriff"
+    }
+   ],
+   "actors": [
+    {
+     "id": "sheriff",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "confused",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:sheriff",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Luckily, most dreams are forgotten minutes after you wake up. So Ollie has a plan.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "ollie",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "think",
+     "face": "smug",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:ollie",
+    "side": -0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Tonight, I'm going to dream about something good on purpose.",
+   "speaker": "ollie",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "hearts",
+     "on_word": "purpose",
+     "target": "cast:ollie"
+    }
+   ],
+   "actors": [
+    {
+     "id": "ollie",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "happy",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:ollie",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Next morning, the whole town wakes up to a mountain of free pizza.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "golden",
+   "crowd": 10,
+   "prop_state": {
+    "state": "grow",
+    "on_word": "pizza"
+   },
+   "fx": [
+    {
+     "kind": "hearts",
+     "on_word": "pizza",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Unluckily, Ollie also dreamed about the sheriff in his underwear.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "underwear",
+     "target": "cast:sheriff"
+    }
+   ],
+   "actors": [
+    {
+     "id": "sheriff",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "shocked",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:sheriff",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Okay. New law. Everybody sleeps. Immediately.",
+   "speaker": "sheriff",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "Immediately",
+     "target": "cast:sheriff"
+    }
+   ],
+   "actors": [
+    {
+     "id": "sheriff",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "angry",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:sheriff",
+    "side": -0.2,
+    "push": 0.5,
+    "roll": 0.0,
+    "glide": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "The Town Where Sleeping Is Illegal",
+  "description": "Whatever you dream appears in the town square, so nobody sleeps. Real science says that's a terrible plan: one sleepless night impairs you like being drunk, and the record of eleven days awake got very weird.\n\nSources:\nhttps://en.wikipedia.org/wiki/Dream\nhttps://en.wikipedia.org/wiki/Sleep_deprivation\n\n#inthistown #sleep #dreams #shorts",
+  "tags": [
+   "in this town",
+   "dreams come true",
+   "sleep deprivation",
+   "how long can you stay awake",
+   "dream facts",
+   "sleep science",
+   "short story",
+   "cartoon story",
+   "weird town",
+   "brain facts"
+  ]
+ },
+ "queue_topic": "In this town, sleeping is illegal because whatever you dream about manifests in the town square the next morning."
+}

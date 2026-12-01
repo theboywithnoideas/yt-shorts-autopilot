@@ -1,0 +1,524 @@
+{
+ "topic": "How a jet engine turns air into enough thrust to fly a 400-tonne plane",
+ "facts": [
+  {
+   "claim": "Jet engines work in four steps: suck, squeeze, bang, blow (intake, compression, combustion, exhaust)",
+   "source": "https://en.wikipedia.org/wiki/Jet_engine"
+  },
+  {
+   "claim": "In modern turbofans most of the thrust comes from the giant front fan pushing air around the core",
+   "source": "https://en.wikipedia.org/wiki/Turbofan"
+  },
+  {
+   "claim": "Combustion gases are hotter than the turbine blades' melting point, so blades are cooled with air through tiny holes",
+   "source": "https://en.wikipedia.org/wiki/Turbine_blade"
+  },
+  {
+   "claim": "The largest jumbo jets can weigh over 400 tonnes at takeoff",
+   "source": "https://en.wikipedia.org/wiki/Boeing_747-8"
+  }
+ ],
+ "setting": "desert",
+ "light": "day",
+ "prop": {
+  "kind": "machine",
+  "color": "#c0c8d0",
+  "color2": "#3a7bd5"
+ },
+ "cast": [
+  {
+   "id": "ace",
+   "shirt": "#1f2c44",
+   "pants": "#1f2c44",
+   "hair": "#3a2a1e",
+   "hat": "military",
+   "hatColor": "#1f2c44",
+   "height": 1.75,
+   "glasses": true,
+   "voice": "bm_george",
+   "skin": "#f4efe6",
+   "beard": false,
+   "dress": false
+  },
+  {
+   "id": "kit",
+   "shirt": "#ff9f40",
+   "pants": "#3b3346",
+   "hair": "#1d1b22",
+   "hat": "helmet",
+   "hatColor": "#ff9f40",
+   "height": 1.55,
+   "dress": true,
+   "voice": "af_sky",
+   "skin": "#f4efe6",
+   "beard": false,
+   "glasses": false
+  }
+ ],
+ "beats": [
+  {
+   "text": "A jumbo jet can weigh over four hundred tonnes. And it flies on air. Literally just air!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "spin",
+    "on_word": "air"
+   },
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "air",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Every jet engine works in four steps. Suck, squeeze, bang, blow!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "glow",
+    "on_word": "bang"
+   },
+   "fx": [
+    {
+     "kind": "bang",
+     "on_word": "bang",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "medium",
+    "target": "prop",
+    "side": -0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Did you just say bang?",
+   "speaker": "kit",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "bang",
+     "target": "cast:kit"
+    }
+   ],
+   "actors": [
+    {
+     "id": "kit",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "idle",
+     "face": "shocked",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:kit",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Suck. A giant fan at the front gulps in a ton of freezing air every second.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "spin",
+    "on_word": "gulps"
+   },
+   "fx": [
+    {
+     "kind": "lines",
+     "on_word": "Suck",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "insert",
+    "target": "prop",
+    "side": 0.4,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Squeeze. Rows of little spinning blades crush that air tighter and tighter.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "wobble",
+    "on_word": "crush"
+   },
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": -0.4,
+    "push": 0.5,
+    "roll": -3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Bang. Fuel sprays in and burns. The air gets hotter than the metal it's touching can survive!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "glow",
+    "on_word": "burns"
+   },
+   "fx": [
+    {
+     "kind": "flash",
+     "on_word": "burns",
+     "target": ""
+    },
+    {
+     "kind": "shake",
+     "on_word": "hotter",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "insert",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "So engineers drill tiny holes in the blades to blow cool air over them. Like blowing on soup.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "stars",
+     "on_word": "soup",
+     "target": "cast:ace"
+    }
+   ],
+   "actors": [
+    {
+     "id": "ace",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:ace",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Blow. Hot gas blasts out the back and spins a turbine, which keeps the front fan spinning.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "spin",
+    "on_word": "blasts"
+   },
+   "fx": [
+    {
+     "kind": "smoke",
+     "on_word": "blasts",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "So it powers itself? That's genius.",
+   "speaker": "kit",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "hearts",
+     "on_word": "genius",
+     "target": "cast:kit"
+    }
+   ],
+   "actors": [
+    {
+     "id": "kit",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "happy",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:kit",
+    "side": -0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Here's the twist. Most of the push doesn't come from the fire. It comes from that big front fan.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "twist",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "medium",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "It shoves huge amounts of air around the outside. Throw air backwards, and you go forwards.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "lines",
+     "on_word": "backwards",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "aerial",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Luckily, a few engines are enough to throw four hundred tonnes into the sky.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "launch",
+    "on_word": "sky"
+   },
+   "fx": [],
+   "actors": [
+    {
+     "id": "ace",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "kit",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "jump",
+     "face": "happy",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "low",
+    "target": "group",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Unluckily, the fan will suck in anything. Including birds.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "birds",
+     "target": "cast:ace"
+    }
+   ],
+   "actors": [
+    {
+     "id": "ace",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "scared",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:ace",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Which is why they literally test engines by firing chickens at them.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "wobble",
+    "on_word": "chickens"
+   },
+   "fx": [
+    {
+     "kind": "bang",
+     "on_word": "chickens",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "insert",
+    "target": "prop",
+    "side": 0.4,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Best job ever.",
+   "speaker": "ace",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "ace",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:ace",
+    "side": 0.2,
+    "push": 0.5,
+    "roll": 0.0,
+    "glide": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "How a Jet Engine Lifts 400 Tonnes",
+  "description": "Suck, squeeze, bang, blow. The flame is hotter than the blades can survive, so they're cooled through tiny holes, and most of the push actually comes from the giant fan at the front.\n\nSources:\nhttps://en.wikipedia.org/wiki/Jet_engine\nhttps://en.wikipedia.org/wiki/Turbofan\nhttps://en.wikipedia.org/wiki/Turbine_blade\n\n#jetengine #howitworks #engineering #shorts",
+  "tags": [
+   "how jet engines work",
+   "jet engine",
+   "turbofan",
+   "suck squeeze bang blow",
+   "turbine blades",
+   "bird strike test",
+   "how planes fly",
+   "how it works",
+   "engineering explained",
+   "aviation facts"
+  ]
+ },
+ "queue_topic": "How a jet engine sucks in freezing air and turns it into enough thrust to lift 400 tons."
+}

@@ -1,0 +1,551 @@
+{
+ "topic": "What if the oxygen in Earth's air doubled overnight",
+ "facts": [
+  {
+   "claim": "Air today is about 21% oxygen",
+   "source": "https://en.wikipedia.org/wiki/Atmosphere_of_Earth"
+  },
+  {
+   "claim": "About 300 million years ago, in the Carboniferous, oxygen may have reached around 30-35% and giant dragonfly relatives had wingspans around 70 cm",
+   "source": "https://en.wikipedia.org/wiki/Meganeura"
+  },
+  {
+   "claim": "Insects breathe through tubes (tracheae), and more oxygen lets them grow bigger over many generations",
+   "source": "https://en.wikipedia.org/wiki/Gigantism#Insects"
+  },
+  {
+   "claim": "Higher oxygen makes materials catch fire and burn far more easily",
+   "source": "https://en.wikipedia.org/wiki/Oxygen#Hazards"
+  }
+ ],
+ "setting": "countryside",
+ "light": "day",
+ "prop": {
+  "kind": "giant_tree",
+  "color": "#4f9a4a",
+  "color2": "#7a5232"
+ },
+ "cast": [
+  {
+   "id": "hank",
+   "shirt": "#d9534f",
+   "pants": "#3a5a9a",
+   "hair": "#c9a36a",
+   "hat": "cap",
+   "hatColor": "#3a7bd5",
+   "height": 1.75,
+   "beard": true,
+   "voice": "am_liam",
+   "skin": "#f4efe6",
+   "glasses": false,
+   "dress": false
+  },
+  {
+   "id": "dr",
+   "shirt": "#f4f4f4",
+   "pants": "#2d3350",
+   "hair": "#1d1b22",
+   "hat": "none",
+   "height": 1.6,
+   "dress": true,
+   "glasses": true,
+   "voice": "bf_emma",
+   "skin": "#f4efe6",
+   "hatColor": "#3b3346",
+   "beard": false
+  }
+ ],
+ "beats": [
+  {
+   "text": "What if the oxygen in the air doubled overnight? More air to breathe. What could go wrong?",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "glow",
+    "on_word": "doubled"
+   },
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "wrong",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "I feel amazing! Like I could run a marathon!",
+   "speaker": "hank",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "stars",
+     "on_word": "marathon",
+     "target": "cast:hank"
+    }
+   ],
+   "actors": [
+    {
+     "id": "hank",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:hank",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Right now, air is about twenty one percent oxygen. Doubled, that's forty two.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "medium",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Your body would mostly be fine. Maybe a bit more energy. The problem is everything else.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "problem",
+     "target": "cast:dr"
+    }
+   ],
+   "actors": [
+    {
+     "id": "dr",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "idle",
+     "face": "determined",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:dr",
+    "side": -0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Fire loves oxygen. At forty two percent, things burn way faster and catch way easier.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "glow",
+    "on_word": "burn"
+   },
+   "fx": [
+    {
+     "kind": "smoke",
+     "on_word": "burn",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": -0.4,
+    "push": 0.5,
+    "roll": -3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Even damp grass and leaves could catch fire. One spark, one lightning strike, and forests go up.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": {
+    "state": "explode",
+    "on_word": "spark"
+   },
+   "fx": [
+    {
+     "kind": "flash",
+     "on_word": "lightning",
+     "target": ""
+    },
+    {
+     "kind": "bang",
+     "on_word": "spark",
+     "target": ""
+    },
+    {
+     "kind": "smoke",
+     "on_word": "forests",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Hank, put down the lighter.",
+   "speaker": "dr",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "lighter",
+     "target": "cast:hank"
+    }
+   ],
+   "actors": [
+    {
+     "id": "dr",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "point",
+     "face": "angry",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:dr",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Now the bugs. Earth has done this before, three hundred million years ago.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "day",
+   "crowd": 0,
+   "prop_state": {
+    "state": "intact",
+    "on_word": "bugs"
+   },
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "aerial",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Back then, oxygen was way higher, and dragonfly cousins had wings as wide as a hawk's.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "wings",
+     "target": "cast:hank"
+    }
+   ],
+   "actors": [
+    {
+     "id": "hank",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "shocked",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "dr",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "point",
+     "face": "determined",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "group",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Bugs breathe through tiny tubes, not lungs. More oxygen means those tubes can feed a bigger body.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "grow",
+    "on_word": "bigger"
+   },
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "insert",
+    "target": "prop",
+    "side": 0.4,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "So... giant spiders?",
+   "speaker": "hank",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "spiders",
+     "target": "cast:hank"
+    }
+   ],
+   "actors": [
+    {
+     "id": "hank",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "shiver",
+     "face": "scared",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:hank",
+    "side": -0.2,
+    "push": 0.4,
+    "roll": -4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Luckily, bugs can't grow giant overnight. It takes thousands of generations.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "dr",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:dr",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Unluckily, bugs make a new generation every few weeks.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "weeks",
+     "target": "cast:hank"
+    }
+   ],
+   "actors": [
+    {
+     "id": "hank",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "shocked",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:hank",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "So a few centuries from now, your great great grandkids will need a much bigger fly swatter.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "lines",
+     "on_word": "swatter",
+     "target": "cast:hank"
+    }
+   ],
+   "actors": [
+    {
+     "id": "hank",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "run",
+     "face": "scared",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "dr",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "idle",
+     "face": "laughing",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "group",
+    "side": 0.0,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "I'm moving to the moon.",
+   "speaker": "hank",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "hank",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "sad",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:hank",
+    "side": 0.3,
+    "push": 0.5,
+    "roll": 0.0,
+    "glide": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "What If Earth's Oxygen Doubled Overnight?",
+  "description": "You'd feel fine. Forests wouldn't: at 42% oxygen even damp leaves catch fire. And Earth has run this experiment before, back when dragonfly cousins had wings as wide as a hawk's.\n\nSources:\nhttps://en.wikipedia.org/wiki/Meganeura\nhttps://en.wikipedia.org/wiki/Atmosphere_of_Earth\n\n#whatif #oxygen #science #shorts",
+  "tags": [
+   "what if oxygen doubled",
+   "giant insects",
+   "meganeura",
+   "carboniferous",
+   "more oxygen",
+   "fire and oxygen",
+   "what if",
+   "science what if",
+   "giant bugs",
+   "earth science"
+  ]
+ },
+ "queue_topic": "What if the oxygen on Earth doubled overnight (giant bugs and unstoppable fires)?"
+}

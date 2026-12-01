@@ -1,0 +1,551 @@
+{
+ "topic": "One invisible alien trophy hunter vs an entire jungle fortress of smugglers",
+ "facts": [
+  {
+   "claim": "Thermal cameras see heat (infrared), not visible light",
+   "source": "https://en.wikipedia.org/wiki/Thermography"
+  },
+  {
+   "claim": "Ordinary glass blocks long-wave infrared, so thermal cameras can't see through windows",
+   "source": "https://en.wikipedia.org/wiki/Thermography"
+  },
+  {
+   "claim": "Cuttlefish can change colour and pattern in under a second to blend in",
+   "source": "https://en.wikipedia.org/wiki/Cuttlefish"
+  }
+ ],
+ "setting": "countryside",
+ "light": "night",
+ "prop": {
+  "kind": "giant_tree",
+  "color": "#3a7a3a",
+  "color2": "#5a3a1a"
+ },
+ "cast": [
+  {
+   "id": "zarg",
+   "skin": "#8a9a6a",
+   "shirt": "#4a5a3a",
+   "pants": "#3a4a2a",
+   "hair": "#2a2a1a",
+   "hat": "helmet",
+   "hatColor": "#c0c8d0",
+   "height": 2.2,
+   "voice": "am_onyx",
+   "beard": false,
+   "glasses": false,
+   "dress": false
+  },
+  {
+   "id": "boss",
+   "shirt": "#f4f4f4",
+   "pants": "#d9b07a",
+   "hair": "#1d1b22",
+   "hat": "cowboy",
+   "hatColor": "#f4f4f4",
+   "height": 1.7,
+   "beard": true,
+   "glasses": true,
+   "voice": "am_eric",
+   "skin": "#f4efe6",
+   "dress": false
+  },
+  {
+   "id": "lupe",
+   "shirt": "#d9534f",
+   "pants": "#3b3346",
+   "hair": "#1d1b22",
+   "hat": "bun",
+   "hatColor": "#1d1b22",
+   "height": 1.6,
+   "dress": true,
+   "voice": "af_bella",
+   "skin": "#f4efe6",
+   "beard": false,
+   "glasses": false
+  }
+ ],
+ "beats": [
+  {
+   "text": "One invisible alien trophy hunter versus an entire jungle fortress full of smugglers. Who wins?",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 10,
+   "prop_state": {
+    "state": "glow",
+    "on_word": "invisible"
+   },
+   "fx": [
+    {
+     "kind": "flash",
+     "on_word": "wins",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "We have fifty guards. What's one guy gonna do?",
+   "speaker": "boss",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "boss",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:boss",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "This guy has two superpowers. First, he blends into the trees like he's not even there.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "there",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "medium",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Sounds like sci fi? Cuttlefish do it for real, changing colour in under a second.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "spin",
+    "on_word": "colour"
+   },
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "insert",
+    "target": "prop",
+    "side": -0.4,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Second, he sees heat. Every guard glows like a light bulb in the dark.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "lines",
+     "on_word": "heat",
+     "target": "cast:zarg"
+    }
+   ],
+   "actors": [
+    {
+     "id": "zarg",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "low",
+    "target": "cast:zarg",
+    "side": 0.3,
+    "push": 0.5,
+    "roll": -3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "So many snacks. I mean, targets.",
+   "speaker": "zarg",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "zarg",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "laughing",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:zarg",
+    "side": -0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "One by one, the guards go missing. The jungle gets very, very quiet.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 4,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "quiet",
+     "target": "cast:boss"
+    }
+   ],
+   "actors": [
+    {
+     "id": "boss",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "scared",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "group",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Boss, half the guys are gone and the other half are hiding in the bathroom.",
+   "speaker": "lupe",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "gone",
+     "target": "cast:lupe"
+    }
+   ],
+   "actors": [
+    {
+     "id": "lupe",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "scared",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:lupe",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Luckily for them, Lupe knows one weird science fact. Heat vision can't see through glass.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "stars",
+     "on_word": "glass",
+     "target": "cast:lupe"
+    }
+   ],
+   "actors": [
+    {
+     "id": "lupe",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "think",
+     "face": "smug",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:lupe",
+    "side": -0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "It's true! Window glass blocks the heat light thermal cameras use. To them, it looks like a mirror.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "intact",
+    "on_word": "true"
+   },
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "insert",
+    "target": "prop",
+    "side": 0.4,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Everybody, hide behind the windows!",
+   "speaker": "lupe",
+   "setting": null,
+   "light": null,
+   "crowd": 6,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "lupe",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "run",
+     "face": "determined",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "boss",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "run",
+     "face": "scared",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "low",
+    "target": "cast:lupe",
+    "side": 0.3,
+    "push": 0.5,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "The hunter stares at the fortress. All he sees is... his own reflection.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "reflection",
+     "target": "cast:zarg"
+    }
+   ],
+   "actors": [
+    {
+     "id": "zarg",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "confused",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:zarg",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Unluckily for the hunter, he's very, very vain.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "hearts",
+     "on_word": "vain",
+     "target": "cast:zarg"
+    }
+   ],
+   "actors": [
+    {
+     "id": "zarg",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "happy",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:zarg",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Wow. Great helmet. Great teeth. I look amazing.",
+   "speaker": "zarg",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "zarg",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "laughing",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:zarg",
+    "side": 0.2,
+    "push": 0.5,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Three days later, he's still standing there. And the smugglers escaped out the back door.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "day",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "zzz",
+     "on_word": "days",
+     "target": "cast:zarg"
+    }
+   ],
+   "actors": [
+    {
+     "id": "zarg",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "happy",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": 0.0,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "Invisible Alien Hunter vs a Jungle Fortress",
+  "description": "Invisible like a cuttlefish and able to see body heat. But heat vision has one real weakness: ordinary window glass blocks it, so all the hunter sees is himself.\n\nSources:\nhttps://en.wikipedia.org/wiki/Thermography\nhttps://en.wikipedia.org/wiki/Cuttlefish\n\n#versus #alien #science #shorts",
+  "tags": [
+   "alien hunter",
+   "who would win",
+   "thermal vision",
+   "thermal camera glass",
+   "invisible camouflage",
+   "cuttlefish camouflage",
+   "versus battle",
+   "sci fi vs",
+   "jungle fortress",
+   "cartoon story"
+  ]
+ },
+ "queue_topic": "A single Predator (Yautja) hunting down an entire cartel fortress in the jungle."
+}
