@@ -47,6 +47,9 @@ jobs:
       CHATTERBOX_PY: /tmp/cb/bin/python
       MAX_PER_DAY: ${{ vars.MAX_PER_DAY || '6' }}
       OWN_PER_DAY: ${{ vars.OWN_PER_DAY || '1' }}
+      # Review mode (default): nothing posts by itself. Every video goes to a preview branch,
+      # and publish-preview.yml posts it after ichi approves. Set repo variable AUTO_POST=1 to go hands-free again.
+      AUTO_POST: ${{ vars.AUTO_POST || '0' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -54,6 +57,7 @@ jobs:
         id: q
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.chained }}" != "true" ]; then echo "go=true" >> "$GITHUB_OUTPUT"
+          elif [ "$AUTO_POST" != "1" ]; then echo "Review mode: no automatic videos (AUTO_POST!=1) -> skip"; echo "go=false" >> "$GITHUB_OUTPUT"
           elif [ -z "$YT_REFRESH_TOKEN" ]; then echo "Secrets not set yet (see SETUP.md) -> skip"; echo "go=false" >> "$GITHUB_OUTPUT"
           else python3 pipeline/quota.py; fi
 
@@ -101,6 +105,7 @@ jobs:
           STORY: ${{ github.event.inputs.story }}
           UPLOAD: ${{ github.event.inputs.upload }}
         run: |
+          [ "$AUTO_POST" = "1" ] || UPLOAD=false
           python -m pipeline.run ${TOPIC:+--topic "$TOPIC"} ${STORY:+--story "$STORY"} $([ "$UPLOAD" = "false" ] && echo --no-upload)
 
       - name: Keep the video for 14 days
@@ -114,7 +119,7 @@ jobs:
           retention-days: 14
 
       - name: Push a preview (runs without upload)
-        if: success() && steps.q.outputs.go == 'true' && github.event.inputs.upload == 'false'
+        if: success() && steps.q.outputs.go == 'true' && (github.event.inputs.upload == 'false' || env.AUTO_POST != '1')
         run: |
           mkdir -p /tmp/pv && cp runs/*/final.mp4 runs/*/metadata.json runs/*/plan.json /tmp/pv/ 2>/dev/null; cp runs/*/thumbnail.jpg /tmp/pv/ 2>/dev/null || true
           cd /tmp/pv && git init -q -b preview && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "preview ${{ github.run_number }}"
@@ -139,7 +144,7 @@ jobs:
           git pull --rebase -q origin main && git push
 
       - name: Start the next video right away (back to back while ready stories remain)
-        if: success() && steps.q.outputs.go == 'true' && github.event.inputs.story == '' && github.event.inputs.upload != 'false'
+        if: success() && steps.q.outputs.go == 'true' && github.event.inputs.story == '' && github.event.inputs.upload != 'false' && env.AUTO_POST == '1'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
