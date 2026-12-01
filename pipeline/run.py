@@ -74,6 +74,8 @@ def main():
     log("topic:", story["topic"])
 
     # 2. voice agent
+    for k, v in (story.get("voice") or {}).items():  # per-story voice settings (e.g. expressive Chatterbox for every line)
+        os.environ[k] = str(v)
     timings = voice.run(story["beats"], run_dir, story.get("cast", []), town=is_town(story))
     save_json(run_dir / "timings.json", timings)
 

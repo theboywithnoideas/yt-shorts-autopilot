@@ -107,15 +107,39 @@ def _fish(text):
     return _decode(data)
 
 
-def _chatterbox(lines):
-    """Chatterbox Turbo (MIT, CPU) in its own venv (CHATTERBOX_PY), because it pins an older torch."""
+def _chatterbox(lines, refs=None):
+    """Chatterbox (MIT, CPU) in its own venv (CHATTERBOX_PY), because it pins an older torch.
+    CHATTERBOX_MODEL=full gives more expressive, dramatic delivery (slower); refs clone a voice per line."""
     import json, subprocess, tempfile
     with tempfile.TemporaryDirectory() as d:
         job = pathlib.Path(d) / "job.json"
-        job.write_text(json.dumps({"lines": lines, "out": d, "ref": os.environ.get("CHATTERBOX_REF", "")}))
+        job.write_text(json.dumps({"lines": lines, "out": d, "refs": refs or [os.environ.get("CHATTERBOX_REF", "")] * len(lines),
+                                   "model": os.environ.get("CHATTERBOX_MODEL", "turbo"),
+                                   "exaggeration": os.environ.get("CHATTERBOX_EXAGGERATION", "0.6"),
+                                   "cfg": os.environ.get("CHATTERBOX_CFG", "0.4")}))
         subprocess.run([os.environ.get("CHATTERBOX_PY", "python"), "-m", "pipeline.chatterbox_tts", str(job)], check=True)
-        return [_decode(pathlib.Path(d, f"{i}.wav").read_bytes()) for i in range(len(lines))]
+        return [_tempo(_decode(pathlib.Path(d, f"{i}.wav").read_bytes()), float(os.environ.get("NARR_TEMPO", "1.08")))
+                for i in range(len(lines))]
 
+
+def _tempo(a, k):
+    """Speed up speech without changing pitch (ffmpeg atempo)."""
+    if abs(k - 1) < 0.01: return a
+    import subprocess
+    out = subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-filter:a", f"atempo={k}",
+                          "-f", "f32le", "-ar", str(SR), "-ac", "1", "-"], input=a.astype(np.float32).tobytes(), check=True, capture_output=True).stdout
+    return np.frombuffer(out, dtype=np.float32).copy()
+
+
+def _char_refs(voices, out_dir):
+    """A ~8 s Kokoro clip per character voice, used as the Chatterbox voice prompt so each character keeps their own voice."""
+    text = "Alright, listen up. I have done this a hundred times, and trust me, today is going to be very different."
+    refs = {}
+    for v in set(voices):
+        if v == NARRATOR: continue
+        (audio, _), = _kokoro([text], [v], [1.0])
+        p = pathlib.Path(out_dir) / f"ref_{v}.wav"; sf.write(p, audio, SR); refs[v] = str(p)
+    return refs
 
 def _voxcpm(lines, voices, speeds):
     from voxcpm import VoxCPM  # pip install voxcpm (GPU strongly recommended)
@@ -192,9 +216,14 @@ def run(beats, out_dir, cast=(), town=False):
     alt = "fish" if town and os.environ.get("FISH_API_KEY") else ("" if engine == "puter" else os.environ.get("NARRATOR_ENGINE", ""))
     if engine != "test" and alt in ("fish", "chatterbox") and narr:
         try:
-            got = [_fish(lines[i]) for i in narr] if alt == "fish" else _chatterbox([lines[i] for i in narr])
-            for i, a in zip(narr, got):
-                clips[i] = (a, [])
+            if alt == "chatterbox" and os.environ.get("CHATTERBOX_ALL") == "1":  # every line, characters cloned from Kokoro refs
+                refs = _char_refs(voices, out_dir)
+                got = _chatterbox(lines, [refs.get(v, os.environ.get("CHATTERBOX_REF", "")) for v in voices])
+                for i, a in enumerate(got): clips[i] = (a, [])
+            else:
+                got = [_fish(lines[i]) for i in narr] if alt == "fish" else _chatterbox([lines[i] for i in narr])
+                for i, a in zip(narr, got):
+                    clips[i] = (a, [])
             log(f"voice: narrator lines by {alt}")
         except Exception as e:
             log(f"voice: {alt} failed, keeping {engine} narrator:", e)

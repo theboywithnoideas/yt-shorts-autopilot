@@ -1,7 +1,7 @@
 // Real 3D blocky avatars (original block-figure design: box limbs, rounded block head, flat decal face).
 import React, { useMemo } from 'react';
 import * as THREE from 'three';
-import { geo, toonMat, outlineMat, outfitMat, Outfit } from './toon';
+import { geo, toonMat, outlineMat, outfitMat, Outfit, scutumMat } from './toon';
 import { drawDecalFace } from './draw';
 import type { Action, CastMember, Face } from '../types';
 
@@ -44,7 +44,9 @@ export const BlockyActor: React.FC<{ m: CastMember; t: number; action: Action; f
 
     const H = m.height ?? 1.7, U = H / 5.3;
     const legH = 2 * U, torsoH = 2 * U, torsoW = 2 * U, limbW = U * 0.96, D = U;
-    const { legX, armX, armZ, bob, lean, jitter } = pose(action, t);
+    const pz = pose(action, t); let { armX, armZ } = pz; const { legX, bob, lean, jitter } = pz;
+    if (m.gear === 'rifle' && !['cheer', 'panic', 'fall', 'jump'].includes(action)) { armX = [-1.25, -1.45]; armZ = [0.18, -0.12]; }
+    if (m.gear === 'scutum' && !['cheer', 'panic', 'fall', 'jump'].includes(action)) { armX = [-0.55, armX[1] - 0.2]; armZ = [-0.25, armZ[1]]; }
     const hipY = legH, shY = legH + torsoH, head = U * 1.15;
     const legCol = m.dress ? m.shirt : m.pants;
     const hairOn = (m.hat === 'none' || m.hat === 'bun') && (m.hairStyle as string) !== 'bald';
@@ -63,8 +65,28 @@ export const BlockyActor: React.FC<{ m: CastMember; t: number; action: Action; f
           {[-1, 1].map((s, i) => (
             <group key={'a' + i} position={[s * (torsoW / 2 + limbW / 2), shY - U * 0.35, 0]} rotation={[armX[i], 0, armZ[i]]}>
               <Blk p={[0, -U + U * 0.35, 0]} s={[limbW, 2 * U, D]} c={m.shirt} mat={outfitMat('arm', oo)} ink={ink} resY={resY} />
+              {i === 0 && m.gear === 'scutum' ? <group position={[-limbW * 0.15, -U * 1.2, D * 0.75]} rotation={[0.55, 0, 0.25]}>
+                <mesh scale={[U * 2.3, U * 3.6, U * 0.18]} geometry={geo('box').g} material={scutumMat(m.shirt2 ?? '#a8231f')} />
+                <mesh scale={[U * 2.3, U * 3.6, U * 0.18]} geometry={geo('box').o} material={outlineMat(ink, resY)} />
+              </group> : null}
+              {i === 1 && (m.gear === 'gladius' || m.gear === 'scutum') ? <group position={[0, -U * 1.6, D * 0.25]} rotation={[-1.35, 0, 0]}>
+                <Blk p={[0, -U * 0.9, 0]} s={[U * 0.22, U * 1.3, U * 0.06]} c="#dfe3ea" ink={ink} resY={resY} />
+                <Blk p={[0, -U * 0.18, 0]} s={[U * 0.6, U * 0.12, U * 0.16]} c="#d9b44a" ink={ink} resY={resY} />
+              </group> : null}
+              {i === 1 && m.gear === 'pilum' ? <Blk p={[0, -U * 1.5, D * 0.4]} s={[U * 0.08, U * 5.2, U * 0.08]} c="#8a6a3a" ink={ink} resY={resY} /> : null}
+
             </group>
           ))}
+          {m.gear === 'rifle' && !['cheer', 'panic', 'fall', 'jump'].includes(action) ? <group position={[-U * 0.15, shY - U * 0.75, D * 0.55]} rotation={[Math.PI / 2 - 0.08, 0, 0]}>
+            <Blk p={[0, U * 1.1, 0]} s={[U * 0.3, U * 3.0, U * 0.42]} c="#2a2c2e" ink={ink} resY={resY} />
+            <Blk p={[0, U * 2.9, 0]} s={[U * 0.12, U * 0.9, U * 0.12]} c="#1a1b1c" ink={ink} resY={resY} />
+            <Blk p={[0, U * 1.2, -U * 0.42]} s={[U * 0.24, U * 0.55, U * 0.45]} c="#3a3c3e" ink={ink} resY={resY} />
+            <Blk p={[0, U * 0.95, U * 0.36]} s={[U * 0.26, U * 0.8, U * 0.28]} c="#55524a" ink={ink} resY={resY} />
+          </group> : null}
+          {m.vest ? <>
+            <Blk p={[0, hipY + torsoH * 0.56, 0]} s={[torsoW * 1.06, torsoH * 0.74, D * 1.22]} c="#8a7a55" ink={ink} resY={resY} />
+            {[-0.32, 0, 0.32].map((xx, k) => <Blk key={k} p={[xx * torsoW, hipY + torsoH * 0.42, D * 0.66]} s={[torsoW * 0.26, torsoH * 0.26, D * 0.2]} c="#77694a" ink={ink} resY={resY} />)}
+          </> : null}
           {m.acc === 'bag' ? <>
             <mesh position={[0, hipY + torsoH / 2, D * 0.52]} rotation={[0, 0, -0.75]} scale={[torsoW * 1.35, U * 0.12, 0.02]} geometry={geo('box').g} material={toonMat('#5a3a22')} />
             <Blk p={[torsoW * 0.32, hipY + torsoH * 0.18, D * 0.6]} s={[U * 0.55, U * 0.45, U * 0.2]} c={m.accColor ?? '#8a5a32'} ink={ink} resY={resY} />
@@ -89,7 +111,21 @@ export const BlockyActor: React.FC<{ m: CastMember; t: number; action: Action; f
               <Blk p={[0, head * 0.42, head * 0.7]} s={[head * 1.0, head * 0.07, head * 0.45]} c={m.hatColor ?? '#3b3346'} ink={ink} resY={resY} />
             </> : null}
             {m.hat === 'hood' ? <Blk p={[0, head * 0.1, -head * 0.12]} s={[head * 1.45, head * 1.2, head * 1.05]} c={m.hatColor ?? m.shirt} ink={ink} resY={resY} /> : null}
-            {!hairOn && m.hat !== 'cap' && m.hat !== 'hood' ? <Blk p={[0, head * 0.65, 0]} s={[head * 1.2, head * 0.5, head * 1.1]} c={m.hatColor ?? '#3b3346'} ink={ink} resY={resY} /> : null}
+            {m.hat === 'galea' || m.hat === 'galea_centurion' ? <>
+              <Blk p={[0, head * 0.22, -head * 0.02]} s={[head * 1.32, head * 0.8, head * 1.2]} c="#c3c8d0" ink={ink} resY={resY} sh="hemi" />
+              <Blk p={[0, head * 0.2, -head * 0.62]} s={[head * 1.25, head * 0.12, head * 0.35]} c="#a9aeb8" ink={ink} resY={resY} />
+              {[-1, 1].map((sd) => <Blk key={sd} p={[sd * head * 0.62, -head * 0.12, head * 0.15]} s={[head * 0.1, head * 0.55, head * 0.45]} c="#c3c8d0" ink={ink} resY={resY} />)}
+              <Blk p={[0, head * 0.28, head * 0.6]} s={[head * 1.1, head * 0.08, head * 0.12]} c="#d9b44a" ink={ink} resY={resY} />
+              {m.hat === 'galea_centurion'
+                ? <Blk p={[0, head * 0.78, 0]} s={[head * 1.6, head * 0.42, head * 0.22]} c="#c0201c" ink={ink} resY={resY} />
+                : <Blk p={[0, head * 0.78, -head * 0.05]} s={[head * 0.22, head * 0.42, head * 1.1]} c="#c0201c" ink={ink} resY={resY} />}
+            </> : null}
+            {m.hat === 'combat' ? <>
+              <Blk p={[0, head * 0.2, -head * 0.04]} s={[head * 1.38, head * 0.86, head * 1.26]} c={m.hatColor ?? '#7a7350'} ink={ink} resY={resY} sh="hemi" />
+              <Blk p={[0, head * 0.36, head * 0.5]} s={[head * 0.7, head * 0.2, head * 0.2]} c="#2a2a2a" ink={ink} resY={resY} />
+              <Blk p={[0, head * 0.22, 0]} s={[head * 1.4, head * 0.1, head * 1.28]} c="#5e583c" ink={ink} resY={resY} sh="cyl" />
+            </> : null}
+            {!hairOn && !['cap', 'hood', 'galea', 'galea_centurion', 'combat'].includes(m.hat) ? <Blk p={[0, head * 0.65, 0]} s={[head * 1.2, head * 0.5, head * 1.1]} c={m.hatColor ?? '#3b3346'} ink={ink} resY={resY} /> : null}
           </group>
         </group>
       </group>

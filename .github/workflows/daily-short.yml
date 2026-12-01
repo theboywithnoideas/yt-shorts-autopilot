@@ -113,6 +113,13 @@ jobs:
             runs/*/*.json
           retention-days: 14
 
+      - name: Push a preview (runs without upload)
+        if: success() && steps.q.outputs.go == 'true' && github.event.inputs.upload == 'false'
+        run: |
+          mkdir -p /tmp/pv && cp runs/*/final.mp4 runs/*/metadata.json runs/*/plan.json /tmp/pv/ 2>/dev/null; cp runs/*/thumbnail.jpg /tmp/pv/ 2>/dev/null || true
+          cd /tmp/pv && git init -q -b preview && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "preview ${{ github.run_number }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" preview:preview-${{ github.run_number }}
+
       - name: Remember used topics
         if: success() && steps.q.outputs.go == 'true' && github.event.inputs.story == ''
         run: |

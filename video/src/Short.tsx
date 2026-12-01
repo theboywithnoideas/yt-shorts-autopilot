@@ -8,6 +8,7 @@ import { buildProp } from './three/props';
 import { buildWorld, LOOK } from './three/world';
 import { PartMesh, Part, PartXf } from './three/Parts';
 import { BlockyActor } from './three/Blocky';
+import { Army, armyCenter } from './three/Army';
 import { drawCharacter, CW, CH, SOLE } from './three/draw';
 import { fxTexture } from './three/fxsprites';
 import { groundTex } from './three/toon';
@@ -82,6 +83,9 @@ function targetOf(plan: Plan, shot: Shot, f: number, prop: { h: number; w: numbe
   const tg = shot.camera.target ?? 'group';
   if (tg.startsWith('cast:')) { const a = actorsNow(plan, shot, f).find((x) => x.a.id === tg.slice(5)); if (a) return { p: a.pos.clone().setY(1.35 * ((a.m.height ?? 1.7) / 1.7)), w: 1 }; }
   if (tg === 'prop' && plan.prop.kind !== 'none') return { p: V(prop.x, prop.h, prop.z), w: prop.w };
+  if (tg.startsWith('army:') && plan.armies?.length) { const a = plan.armies.find((x) => x.side === tg.slice(5)) ?? plan.armies[0]; const c = armyCenter(a, f); return { p: c.p, w: c.w }; }
+  if (tg === 'battle' && plan.armies?.length) { const cs = plan.armies.map((a) => armyCenter(a, f)); const xs = cs.flatMap((c) => [c.front, c.p.x * 2 - c.front]);
+    const lo = Math.min(...xs), hi = Math.max(...xs); return { p: V((lo + hi) / 2, 1, 0), w: hi - lo }; }
   const as = actorsNow(plan, shot, f);
   if (as.length) { const c = V(); as.forEach((a) => c.add(a.pos)); c.multiplyScalar(1 / as.length); let spread = 1; as.forEach((a) => (spread = Math.max(spread, a.pos.distanceTo(c) * 2))); return { p: c.setY(1.2), w: spread }; }
   return { p: V(prop.x, prop.h, prop.z), w: prop.w };
@@ -105,6 +109,7 @@ function camFor(plan: Plan, idx: number, f: number, prop: { h: number; w: number
     case 'low': d = 5; h = -T.y + 0.3; fov = 46; lookUp = 1.4; break;
     case 'insert': d = isActor ? 1.8 : Math.max(5, w * 0.9 + 2.5, T.y * 1.7); h = 0.3; fov = 30; lookUp = isActor ? 0 : -T.y * 0.55; break;
     case 'ots': d = 3.6; h = 0.45; fov = 36; break;
+    case 'top': d = 6; h = Math.max(45, w * 0.75); fov = 50; break;
   }
   d *= push;
   const dir = V(Math.sin(az), 0, Math.cos(az));
@@ -112,6 +117,7 @@ function camFor(plan: Plan, idx: number, f: number, prop: { h: number; w: number
   if (cam.type === 'ots') pos.add(V(Math.cos(az) * 0.8, 0, -Math.sin(az) * 0.8));
   pos.y = Math.max(0.25, pos.y);
   const look = T.clone().add(V(0, lookUp, 0));
+  if (cam.type === 'top') return { pos, look, fov, roll: Math.PI / 2 + ((cam.roll ?? 0) * Math.PI) / 180 };  // battle line runs up the tall frame
   return { pos, look, fov, roll: ((cam.roll ?? 0) * Math.PI) / 180 * (0.6 + 0.4 * k) };
 }
 function camAt(plan: Plan, idx: number, f: number, prop: { h: number; w: number; x: number; z: number }): Cam {
@@ -220,7 +226,8 @@ const Scene: React.FC<{ plan: Plan; f: number }> = ({ plan, f }) => {
   const fwd = c.look.clone().sub(c.pos).normalize();
   const up = V(0, 1, 0).applyAxisAngle(fwd, c.roll);
   pc.up.copy(up); pc.lookAt(c.look); pc.updateProjectionMatrix();
-  scene.fog = new THREE.Fog(L.skyHor, L.fogNear, L.fogFar);
+  { const far = shot.camera.type === 'aerial' || shot.camera.type === 'top' ? 3.5 : plan.armies?.length ? 1.8 : 1;
+    scene.fog = new THREE.Fog(L.skyHor, L.fogNear * far, L.fogFar * far); }
   scene.background = new THREE.Color(L.skyHor);
 
   const az = Math.atan2(c.pos.x - c.look.x, c.pos.z - c.look.z);
@@ -231,12 +238,12 @@ const Scene: React.FC<{ plan: Plan; f: number }> = ({ plan, f }) => {
 
   const ps2 = propState(plan, idx, f);
   const center = V(0, propDef.h, 0);
-  let gRot: [number, number, number] = [0, 0, 0], gPos: [number, number, number] = [prop.x, naval && water ? -0.7 : 0, prop.z], gScale = ps, glow = 0;
+  let gRot: [number, number, number] = [0, plan.prop.rot ?? 0, 0], gPos: [number, number, number] = [prop.x, naval && water ? -0.7 : 0, prop.z], gScale = ps, glow = 0;
   const t = ps2.t;
   switch (ps2.state) {
-    case 'wobble': gRot = [0, 0, Math.sin(t * 9) * 0.05 * Math.min(1, t * 2)]; break;
-    case 'launch': gPos = [gPos[0], gPos[1] + 3 * t * t, gPos[2]]; gRot = [0, 0, Math.sin(t * 30) * 0.01]; break;
-    case 'sink': gPos = [gPos[0], gPos[1] - Math.min(t * 0.9, propDef.h * 2.5), gPos[2]]; gRot = [0, 0, Math.min(t * 0.12, 0.5)]; break;
+    case 'wobble': gRot = [0, plan.prop.rot ?? 0, Math.sin(t * 9) * 0.05 * Math.min(1, t * 2)]; break;
+    case 'launch': gPos = [gPos[0], gPos[1] + 3 * t * t, gPos[2]]; gRot = [0, plan.prop.rot ?? 0, Math.sin(t * 30) * 0.01]; break;
+    case 'sink': gPos = [gPos[0], gPos[1] - Math.min(t * 0.9, propDef.h * 2.5), gPos[2]]; gRot = [0, plan.prop.rot ?? 0, Math.min(t * 0.12, 0.5)]; break;
     case 'spin': gRot = [0, t * 2.5, 0]; break;
     case 'grow': gScale = ps * (1 + smoother(t / 1.5) * 0.6); break;
     case 'glow': glow = Math.min(1, t) * 0.7; break;
@@ -301,6 +308,7 @@ const Scene: React.FC<{ plan: Plan; f: number }> = ({ plan, f }) => {
         {propDef.parts.map((p, i) => <PartMesh key={i} part={glow ? { ...p, e: Math.max(p.e ?? 0, glow) } : p} xf={partXf(ps2.state, ps2.t, p, i, plan.seed, center)} ink={ink} resY={plan.height} />)}
       </group>
       {crowdNow.map((an) => <ActorCard key={an.a.id} an={an} f={f} cam={c} tint={tint} small ink={ink} resY={plan.height} />)}
+      {plan.armies?.map((a, i) => <Army key={'army' + i} spec={a} f={f} fps={plan.fps} seed={plan.seed + i} />)}
       {actors.map((an) => <ActorCard key={an.a.id} an={an} f={f} cam={c} tint={tint} ink={ink} resY={plan.height} />)}
       {fxNow}{autoDust}{launchSmoke}
     </>

@@ -1,0 +1,37 @@
+name: publish-preview
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: "Preview branch to publish, e.g. preview-42"
+        required: true
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q google-api-python-client google-auth
+      - name: Fetch the preview
+        run: git fetch -q origin ${{ github.event.inputs.branch }} && mkdir -p pv && git --work-tree=pv checkout FETCH_HEAD -- . && ls pv
+      - name: Upload to YouTube
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          python - <<'PY'
+          import json, datetime, pathlib
+          from pipeline.agents import publisher
+          meta = json.loads(pathlib.Path("pv/metadata.json").read_text())
+          if pathlib.Path("pv/thumbnail.jpg").exists(): meta["thumbnail"] = "pv/thumbnail.jpg"
+          vid = publisher.upload("pv/final.mp4", meta)
+          h = json.loads(pathlib.Path("history.json").read_text() or "[]")
+          h.append({"date": datetime.datetime.utcnow().strftime("%Y%m%d-%H%M%S"), "topic": meta["title"], "title": meta["title"], "video_id": vid})
+          pathlib.Path("history.json").write_text(json.dumps(h, indent=1))
+          PY
+          git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
+          git add history.json && git commit -qm "Log published preview" && git pull --rebase -q origin main && git push

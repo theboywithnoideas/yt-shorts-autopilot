@@ -44,17 +44,17 @@ def build_captions(story, voice, max_words=3):
     return caps
 
 
-TIGHTER = {"wide": "medium", "aerial": "medium", "medium": "close", "low": "medium", "close": "medium", "insert": "medium", "ots": "close"}
+TIGHTER = {"top": "aerial", "wide": "medium", "aerial": "medium", "medium": "close", "low": "medium", "close": "medium", "insert": "medium", "ots": "close"}
 MAX_SHOT = float(os.environ.get("MAX_SHOT_S", "2.4"))
 
 
-def split_long(shots, lines):
+def split_long(shots, lines, max_shot=MAX_SHOT):
     """Reference pacing: the camera is almost never still and rarely hard-cuts. A shot longer than MAX_SHOT seconds
     gets a second, tighter framing that the camera glides into (ease in-out) halfway through."""
     out = []
     for sh in shots:
         n = sh["to"] - sh["from"]
-        if n <= MAX_SHOT * FPS or sh.get("_no_split"):
+        if n <= max_shot * FPS or sh.get("_no_split"):
             out.append(sh); continue
         mid = sh["from"] + n // 2
         a, b = dict(sh), dict(sh)
@@ -112,6 +112,19 @@ def cast_from_roster(story, shots, rng, hero=True):
     return [dict(r, id="x%d" % i) for i, r in enumerate(crowd)]
 
 
+def _army(a, beat_shots):
+    """Story armies use beat indexes (4.5 = halfway through beat 4); convert them to frames."""
+    def fr(b):
+        i = min(int(b), len(beat_shots) - 1); sh = beat_shots[i]
+        return round(sh["from"] + (b - int(b)) * (sh["to"] - sh["from"])) if b < len(beat_shots) else beat_shots[-1]["to"]
+    out = dict(a)
+    for k in ("path", "losses"):
+        if k in a: out[k] = [[fr(b), v] for b, v in a[k]]
+    for k in ("fire", "testudo"):
+        if k in a: out[k] = [[fr(x), fr(y)] for x, y in a[k]]
+    return out
+
+
 def build_plan(story, voice):
     lines, total = voice["lines"], round(voice["duration"] * FPS)
     shots = []
@@ -139,11 +152,13 @@ def build_plan(story, voice):
         if i == 0 and not any(f["kind"] == "flash" for f in shot["fx"]):
             shot["fx"].append({"kind": "flash", "at": max(0, end - 6)})
         shots.append(shot)
-    shots = split_long(shots, lines)
+    beat_shots = list(shots)
+    shots = split_long(shots, lines, float(story.get("max_shot") or MAX_SHOT))
     town = story.get("look") == "blocky" or story["beats"][0]["text"].lower().startswith("in this town")
+    custom = story.get("look") == "blocky-custom"  # block characters exactly as written (uniforms etc.), no roster
     vrng = random.Random(story.get("queue_topic") or story["beats"][0]["text"])
     # other videos: usually the cartoon style, sometimes block characters (BLOCKY_SHARE, default 30%)
-    blocky = town or vrng.random() < float(os.environ.get("BLOCKY_SHARE", "0.3"))
+    blocky = town or custom or vrng.random() < float(os.environ.get("BLOCKY_SHARE", "0.3"))
     for c in story["cast"]:
         c.setdefault("hatColor", "#3b3346")
         if blocky:
@@ -153,11 +168,12 @@ def build_plan(story, voice):
             if sh["camera"]["type"] in ("wide", "aerial"): sh["crowd"] = max(sh.get("crowd", 0), 12)
             elif sh["camera"]["type"] in ("medium", "low"): sh["crowd"] = max(sh.get("crowd", 0), 7)
     extras = []
-    if blocky and story["cast"]:
+    if blocky and story["cast"] and not custom:
         extras = cast_from_roster(story, shots, vrng, hero=town)
     return {"seed": random.randint(1, 10_000), "fps": FPS, "durationInFrames": total, "width": W, "height": H,
             "setting": story["setting"], "light": story["light"], "cast": story["cast"],
             "prop": story["prop"], "shots": shots, "extras": extras, "town": town,
+            "armies": [_army(a, beat_shots) for a in story.get("armies", [])],
             "captions": build_captions(story, voice) if os.environ.get("CAPTIONS", "1") != "0" else []}
 
 

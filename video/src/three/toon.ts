@@ -117,7 +117,7 @@ export function stripeMat(c1: string, c2: string, n = 7): THREE.Material {
 }
 
 const outfitCache = new Map<string, THREE.Material>();
-export type Outfit = 'plain' | 'stripes' | 'trim' | 'jacket' | 'twotone' | 'plaid' | 'floral' | 'robe' | 'hoodie' | 'overalls';
+export type Outfit = 'plain' | 'stripes' | 'trim' | 'jacket' | 'twotone' | 'plaid' | 'floral' | 'robe' | 'hoodie' | 'overalls' | 'roman' | 'marpat';
 export interface OutfitOpts { kind: Outfit; c1: string; c2: string; skin: string; sleeves?: 'long' | 'short'; shoes?: string; pants?: string }
 // Clothing textures for block avatars. Canvas top = top of the limb/torso.
 export function outfitMat(part: 'torso' | 'arm' | 'leg', o: OutfitOpts): THREE.Material {
@@ -129,6 +129,35 @@ export function outfitMat(part: 'torso' | 'arm' | 'leg', o: OutfitOpts): THREE.M
   const rnd = () => ((sd = (sd * 1664525 + 1013904223) >>> 0) / 4294967296);
   const base = part === 'leg' ? (o.pants ?? o.c1) : o.c1;
   x.fillStyle = base; x.fillRect(0, 0, N, N);
+  const camo = () => { const cols = ['#5b6b3a', '#7a7550', '#3f4a2a', '#8f8460', '#2f3522'];
+    for (let i = 0; i < 700; i++) { x.fillStyle = cols[Math.floor(rnd() * cols.length)]; const w = 4 + Math.floor(rnd() * 3) * 4; x.fillRect(Math.floor(rnd() * 32) * 4, Math.floor(rnd() * 32) * 4, w, 4 + Math.floor(rnd() * 2) * 4); } };
+  if (o.kind === 'marpat') {
+    camo();
+    if (part === 'arm') { x.fillStyle = '#2a2620'; x.fillRect(0, N * 0.82, N, N * 0.18); }          // gloves
+    if (part === 'leg') { x.fillStyle = '#8a7350'; x.fillRect(0, N * 0.84, N, N * 0.16); x.fillStyle = '#5e4c33'; x.fillRect(0, N * 0.84, N, 3); } // boots
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.magFilter = THREE.NearestFilter;
+    m = new THREE.MeshToonMaterial({ map: t, gradientMap: grad }); outfitCache.set(k, m); return m;
+  }
+  if (o.kind === 'roman') {
+    const steel = '#b9bec7', steelD = '#7d838e', red = o.c1, leather = '#6b4a2b';
+    if (part === 'torso') {  // lorica segmentata over a red tunic
+      x.fillStyle = red; x.fillRect(0, 0, N, N);
+      for (let i = 0; i < 6; i++) { x.fillStyle = i % 2 ? steel : '#c9ced6'; x.fillRect(0, i * N * 0.11, N, N * 0.11); x.fillStyle = steelD; x.fillRect(0, (i + 1) * N * 0.11 - 3, N, 3); }
+      x.fillStyle = leather; x.fillRect(0, N * 0.66, N, N * 0.08); x.fillStyle = '#d9b44a'; x.fillRect(N * 0.46, N * 0.67, N * 0.08, N * 0.06);
+      x.fillStyle = leather; for (let i = 0; i < 8; i++) x.fillRect(i * N / 8 + 3, N * 0.74, N / 8 - 6, N * 0.26);  // pteruges strips
+    } else if (part === 'arm') {
+      x.fillStyle = steel; x.fillRect(0, 0, N, N * 0.34);
+      for (let i = 0; i < 3; i++) { x.fillStyle = steelD; x.fillRect(0, (i + 1) * N * 0.11 - 3, N, 3); }
+      x.fillStyle = red; x.fillRect(0, N * 0.34, N, N * 0.14); x.fillStyle = o.skin; x.fillRect(0, N * 0.48, N, N * 0.52);
+      x.fillStyle = leather; x.fillRect(0, N * 0.68, N, N * 0.08);  // leather wrist guard
+    } else {
+      x.fillStyle = red; x.fillRect(0, 0, N, N * 0.22); x.fillStyle = o.skin; x.fillRect(0, N * 0.22, N, N * 0.78);
+      x.fillStyle = leather; for (let i = 0; i < 5; i++) x.fillRect(0, N * (0.66 + i * 0.065), N, 4);  // caligae straps
+      x.fillRect(0, N * 0.92, N, N * 0.08);
+    }
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace;
+    m = new THREE.MeshToonMaterial({ map: t, gradientMap: grad }); outfitCache.set(k, m); return m;
+  }
   const flower = (cx: number, cy: number, r: number) => { x.fillStyle = o.c2;
     for (let i = 0; i < 5; i++) { const a = (i / 5) * Math.PI * 2; x.beginPath(); x.ellipse(cx + Math.cos(a) * r * 0.6, cy + Math.sin(a) * r * 0.6, r * 0.55, r * 0.32, a, 0, Math.PI * 2); x.fill(); }
     x.fillStyle = dark(o.c1, 0.75); x.beginPath(); x.arc(cx, cy, r * 0.2, 0, Math.PI * 2); x.fill(); };
@@ -165,4 +194,17 @@ export function outfitMat(part: 'torso' | 'arm' | 'leg', o: OutfitOpts): THREE.M
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace;
   m = new THREE.MeshToonMaterial({ map: t, gradientMap: grad }); outfitCache.set(k, m);
   return m;
+}
+
+const scutumCache = new Map<string, THREE.Material>();
+// Roman scutum face: red with gold rim, central boss and wings/lightning motif.
+export function scutumMat(red = '#a8231f', gold = '#e0b23c'): THREE.Material {
+  let m = scutumCache.get(red); if (m) return m;
+  const N = 128, cv = document.createElement('canvas'); cv.width = N; cv.height = N * 2; const x = cv.getContext('2d')!;
+  x.fillStyle = red; x.fillRect(0, 0, N, N * 2); x.strokeStyle = gold; x.lineWidth = 8; x.strokeRect(6, 6, N - 12, N * 2 - 12);
+  x.fillStyle = gold; x.beginPath(); x.arc(N / 2, N, 18, 0, Math.PI * 2); x.fill();
+  x.lineWidth = 6; for (const s of [-1, 1]) { x.beginPath(); x.moveTo(N / 2 + s * 20, N); x.quadraticCurveTo(N / 2 + s * 50, N - 50, N / 2 + s * 30, N - 90); x.stroke();
+    x.beginPath(); x.moveTo(N / 2 + s * 20, N); x.quadraticCurveTo(N / 2 + s * 50, N + 50, N / 2 + s * 30, N + 90); x.stroke(); }
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace;
+  m = new THREE.MeshToonMaterial({ map: t, gradientMap: grad }); scutumCache.set(red, m); return m;
 }
