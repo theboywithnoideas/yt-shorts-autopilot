@@ -1,0 +1,261 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// 2D cartoon engine for style samples: Cyber gorilla vs T. rex, 10 s, three looks.
+const C = document.getElementById('c'), g = C.getContext('2d'), W = 1080, H = 1920, GY = 1520;
+const FONT = '"Inter", "Inter Display", "DejaVu Sans", sans-serif';
+let S = 'toon';           // 'toon' | 'line' | 'paint'
+let INK = '#1b1420', OW = 7;
+
+// ---------- helpers ----------
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const ease = (k) => { k = clamp(k); return k * k * (3 - 2 * k); };
+const easeOut = (k) => 1 - Math.pow(1 - clamp(k), 3);
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+function rng(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+function shade(hex, f) { const n = parseInt(hex.slice(1), 16); let r = n >> 16, gg = (n >> 8) & 255, b = n & 255;
+  const m = (v) => Math.round(f < 1 ? v * f : v + (255 - v) * (f - 1)); return `rgb(${m(r)},${m(gg)},${m(b)})`; }
+
+// Fill + outline a Path2D according to the current look. light = [dx,dy] direction of the cel highlight.
+function paintPath(p, col, opts = {}) {
+  const ow = opts.ow ?? OW;
+  if (S === 'line') { g.fillStyle = opts.lineFill ?? '#fbfaf6'; g.fill(p); if (opts.accent) { g.fillStyle = opts.accent; g.fill(p); }
+    g.lineWidth = Math.max(4, ow * 0.75); g.strokeStyle = INK; g.lineJoin = 'round'; g.stroke(p); return; }
+  if (S === 'paint') {
+    const bb = opts.bb ?? [0, -200, 200]; const gr = g.createRadialGradient(bb[0] - bb[2] * 0.4, bb[1] - bb[2] * 0.5, bb[2] * 0.1, bb[0], bb[1], bb[2] * 1.4);
+    gr.addColorStop(0, shade(col, 1.25)); gr.addColorStop(0.55, col); gr.addColorStop(1, shade(col, 0.62));
+    g.fillStyle = gr; g.fill(p); g.lineWidth = 2.5; g.strokeStyle = 'rgba(30,20,30,0.28)'; g.stroke(p); return; }
+  // toon: flat fill, hard cel shadow crescent (bottom-right), bold ink outline
+  g.fillStyle = col; g.fill(p);
+  if (!opts.noShade) { g.save(); g.clip(p); g.fillStyle = shade(col, 0.72); g.fillRect(-4000, -4000, 8000, 8000);
+    const m = new DOMMatrix().translate(-(opts.sh ?? 16), -(opts.sh ?? 16) * 1.2); const p2 = new Path2D(); p2.addPath(p, m); g.fillStyle = col; g.fill(p2); g.restore(); }
+  g.lineWidth = ow; g.strokeStyle = INK; g.lineJoin = 'round'; g.lineCap = 'round'; g.stroke(p);
+}
+function ell(cx, cy, rx, ry, rot = 0) { const p = new Path2D(); p.ellipse(cx, cy, rx, ry, rot, 0, Math.PI * 2); return p; }
+// Tapered tube along points (for tails, necks, limbs).
+function tube(pts, w0, w1) {
+  const L = [], R = [];
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)];
+    let dx = b[0] - a[0], dy = b[1] - a[1]; const d = Math.hypot(dx, dy) || 1; dx /= d; dy /= d;
+    const w = lerp(w0, w1, i / (pts.length - 1)) / 2;
+    L.push([pts[i][0] - dy * w, pts[i][1] + dx * w]); R.push([pts[i][0] + dy * w, pts[i][1] - dx * w]);
+  }
+  const p = new Path2D(); p.moveTo(...L[0]); for (const q of L.slice(1)) p.lineTo(...q);
+  const e = pts[pts.length - 1], cap = w1 / 2; p.arc(e[0], e[1], Math.max(cap, 0.5), Math.atan2(R.at(-1)[1] - e[1], R.at(-1)[0] - e[0]) + Math.PI, Math.atan2(R.at(-1)[1] - e[1], R.at(-1)[0] - e[0]), true);
+  for (const q of R.slice().reverse()) p.lineTo(...q);
+  p.arc(pts[0][0], pts[0][1], w0 / 2, Math.atan2(R[0][1] - pts[0][1], R[0][0] - pts[0][0]), Math.atan2(L[0][1] - pts[0][1], L[0][0] - pts[0][0]));
+  p.closePath(); return p;
+}
+const quad = (a, c, b, n = 14) => Array.from({ length: n + 1 }, (_, i) => { const k = i / n, u = 1 - k; return [u * u * a[0] + 2 * u * k * c[0] + k * k * b[0], u * u * a[1] + 2 * u * k * c[1] + k * k * b[1]]; });
+const rot = (x, y, a, ox = 0, oy = 0) => { const c = Math.cos(a), s = Math.sin(a); x -= ox; y -= oy; return [ox + x * c - y * s, oy + x * s + y * c]; };
+
+// ---------- T. rex (faces right, origin = ground under hips) ----------
+const REX = { body: '#5aa84a', belly: '#d6e58a', dark: '#3b7a31', mouth: '#a8323a' };
+function drawRex(o) {
+  const { walk = 0, jaw = 0.05, headTilt = 0, lunge = 0, roarShake = 0 } = o;
+  const c = S === 'line' ? { body: '#fbfaf6', belly: '#fbfaf6', dark: INK, mouth: '#e04848' } : REX;
+  const ph = walk * Math.PI * 2, bob = Math.abs(Math.sin(ph)) * 10;
+  g.save(); g.translate(0, -bob);
+  // far leg
+  leg(-10, -235, Math.sin(ph + Math.PI) * 0.45, shade(c.body, S === 'line' ? 1 : 0.8), bob);
+  // tail
+  const sw = Math.sin(o.t * 3.1) * 25;
+  paintPath(tube(quad([-90, -290], [-280, -330 + sw * 0.4], [-470, -250 + sw]), 120, 8), c.body, { bb: [-260, -290, 220] });
+  // body
+  const bodyP = ell(10, -285, 165, 112, -0.18 - lunge * 0.15);
+  paintPath(bodyP, c.body, { bb: [10, -285, 170] });
+  if (S !== 'line') { g.save(); g.clip(bodyP); g.fillStyle = c.belly; g.beginPath(); g.ellipse(40, -205, 140, 60, -0.18, 0, Math.PI * 2); g.fill(); g.restore();
+    g.save(); g.clip(bodyP); g.strokeStyle = c.dark; g.lineWidth = 14; g.lineCap = 'round';
+    for (let i = 0; i < 5; i++) { g.beginPath(); g.moveTo(-80 + i * 45, -385 + i * 4); g.lineTo(-70 + i * 45, -335 + i * 4); g.stroke(); } g.restore();
+    g.lineWidth = S === 'toon' ? OW : 2.5; g.strokeStyle = S === 'toon' ? INK : 'rgba(30,20,30,0.28)'; g.stroke(bodyP); }
+  // neck + head (pivot at neck base, lunges forward)
+  g.save(); g.translate(120 + lunge * 70, -330 + lunge * 30); g.rotate(-0.1 + headTilt + lunge * 0.25 + Math.sin(o.t * 40) * roarShake * 0.05);
+  paintPath(tube([[0, 0], [45, -50], [85, -95]], 120, 96), c.body, { bb: [40, -50, 90] });
+  g.translate(80, -100);
+  // lower jaw (behind skull)
+  g.save(); g.rotate(jaw * 0.75);
+  const jp = new Path2D(); jp.moveTo(-10, 10); jp.lineTo(170, 12); jp.quadraticCurveTo(160, 46, 80, 50); jp.quadraticCurveTo(10, 48, -10, 30); jp.closePath();
+  if (jaw > 0.15) { g.fillStyle = c.mouth; g.beginPath(); g.moveTo(-5, 0); g.lineTo(165, -2); g.lineTo(165, 14); g.lineTo(-5, 20); g.fill(); }
+  teeth(20, 12, 150, 1);
+  paintPath(jp, c.body, { bb: [80, 30, 100], sh: 8 });
+  g.restore();
+  // skull
+  const sp = new Path2D(); sp.moveTo(-20, -40); sp.quadraticCurveTo(70, -95, 175, -50); sp.quadraticCurveTo(200, -30, 188, 0); sp.lineTo(170, 12); sp.lineTo(-10, 14); sp.quadraticCurveTo(-40, -10, -20, -40); sp.closePath();
+  teeth(20, 10, 160, -1);
+  paintPath(sp, c.body, { bb: [80, -30, 120] });
+  // eye + brow + nostril
+  g.fillStyle = '#fff'; g.beginPath(); g.ellipse(70, -42, 17, 15, 0, 0, Math.PI * 2); g.fill(); g.lineWidth = 4; g.strokeStyle = INK; g.stroke();
+  g.fillStyle = INK; g.beginPath(); g.arc(75, -40, 8, 0, Math.PI * 2); g.fill();
+  g.lineWidth = 9; g.lineCap = 'round'; g.beginPath(); g.moveTo(45, -66); g.lineTo(95, -56); g.stroke();
+  g.beginPath(); g.arc(172, -32, 4, 0, Math.PI * 2); g.fill();
+  g.restore();
+  // tiny arm
+  paintPath(tube([[120, -255], [160, -228], [182, -238]], 26, 16), c.body, { bb: [150, -240, 40], sh: 5 });
+  // near leg
+  leg(25, -230, Math.sin(ph) * 0.45, c.body, bob);
+  g.restore();
+  function leg(hx, hy, a, col) {
+    const knee = rot(hx + 45, hy + 120, a, hx, hy), ankle = rot(hx - 10, hy + 205, a * 0.6, hx, hy);
+    const foot = [ankle[0] + 70, Math.min(-2, ankle[1] + 30)];
+    paintPath(tube([[hx, hy], knee], 110, 70), col, { bb: [hx, hy + 60, 90] });
+    paintPath(tube([knee, ankle, [ankle[0] + 10, ankle[1] + 25]], 62, 44), col, { bb: [knee[0], knee[1] + 50, 70], sh: 8 });
+    paintPath(tube([[ankle[0] - 10, foot[1] - 8], [foot[0], foot[1] - 4]], 30, 18), col, { sh: 4 });
+    g.fillStyle = '#f4efe2'; for (let i = 0; i < 3; i++) { g.beginPath(); g.moveTo(foot[0] - 6 + i * 6, foot[1] - 14 + i * 7); g.lineTo(foot[0] + 18, foot[1] - 8 + i * 6); g.lineTo(foot[0] - 2 + i * 6, foot[1] - 2 + i * 6); g.fill(); g.lineWidth = 3; g.strokeStyle = INK; g.stroke(); }
+  }
+  function teeth(x0, y, x1, dir) { g.fillStyle = '#fffbea'; g.strokeStyle = INK; g.lineWidth = 3;
+    for (let x = x0; x < x1; x += 20) { g.beginPath(); g.moveTo(x, y); g.lineTo(x + 7, y + dir * 16); g.lineTo(x + 14, y); g.closePath(); g.fill(); g.stroke(); } }
+}
+
+// ---------- Cyber gorilla (faces right in local space; mirrored when facing left) ----------
+const GOR = { fur: '#433a4a', face: '#8a7a86', metal: '#a9b5c4', metalD: '#647182', glow: '#36e2ff' };
+function drawGorilla(o) {
+  const { walk = 0, punch = 0, crouch = 0, glow = 0.6, eyeRed = 0 } = o;
+  const c = S === 'line' ? { fur: '#fbfaf6', face: '#fbfaf6', metal: '#fbfaf6', metalD: '#fbfaf6', glow: '#28b8e8' } : GOR;
+  const ph = walk * Math.PI * 2, bob = Math.abs(Math.sin(ph)) * 8 + crouch * 30;
+  const glowC = eyeRed > 0.5 ? '#ff3b30' : c.glow;
+  g.save(); g.translate(0, bob);
+  // back arm
+  arm(-55, -265, [-20 + Math.sin(ph + Math.PI) * 40, -10], shade(c.fur, S === 'line' ? 1 : 0.75), 0);
+  // legs
+  for (const [x, a] of [[-35, Math.sin(ph) * 0.3], [35, -Math.sin(ph) * 0.3]]) {
+    const k = rot(x, -20, a, x, -125); paintPath(tube([[x, -125], k], 70, 58), c.fur, { bb: [x, -70, 60], sh: 8 });
+    paintPath(ell(k[0] + 14, -12, 40, 16), c.metalD, { sh: 4, accent: null });
+  }
+  // torso
+  const tp = new Path2D(); tp.moveTo(-95, -130); tp.quadraticCurveTo(-140, -260, -60, -340); tp.quadraticCurveTo(40, -390, 120, -320); tp.quadraticCurveTo(150, -240, 95, -130); tp.quadraticCurveTo(0, -95, -95, -130); tp.closePath();
+  paintPath(tp, c.fur, { bb: [0, -240, 150] });
+  // chest plate + core
+  const cp = new Path2D(); cp.roundRect(-30, -300, 120, 130, 26); paintPath(cp, c.metal, { bb: [30, -240, 80], sh: 8 });
+  g.fillStyle = INK; for (const [x, y] of [[-14, -284], [74, -284], [-14, -186], [74, -186]]) { g.beginPath(); g.arc(x, y, 5, 0, Math.PI * 2); g.fill(); }
+  core(30, -236, 24);
+  // head
+  g.save(); g.translate(95, -345 + crouch * 20);
+  paintPath(ell(0, 0, 66, 58), c.fur, { bb: [0, 0, 70] });
+  paintPath(ell(28, 22, 44, 30), c.face, { bb: [28, 22, 40], sh: 6 });
+  const vp = new Path2D(); vp.roundRect(-30, -24, 92, 26, 12); paintPath(vp, c.metalD, { sh: 4 });
+  g.save(); g.shadowColor = glowC; g.shadowBlur = S === 'line' ? 0 : 30 * glow + 10; g.fillStyle = glowC; g.beginPath(); g.roundRect(-18, -17, 72, 12, 6); g.fill(); g.restore();
+  g.strokeStyle = INK; g.lineWidth = 5; g.beginPath(); g.moveTo(20, 34); g.quadraticCurveTo(40, 42 + punch * 6, 58, 32); g.stroke();
+  g.lineWidth = 6; g.beginPath(); g.moveTo(-40, -50); g.lineTo(-52, -92); g.stroke(); g.fillStyle = glowC; g.beginPath(); g.arc(-52, -96, 8, 0, Math.PI * 2); g.fill(); g.stroke();
+  g.restore();
+  // front arm (punches)
+  const fist = [lerp(118 + Math.sin(ph) * 40, 330, easeOut(punch)), lerp(-14, -250, easeOut(punch))];
+  arm(70, -280, fist, c.fur, punch);
+  g.restore();
+  function arm(sx, sy, fist, col, p) {
+    const el = [lerp((sx + fist[0]) / 2 + 40, (sx + fist[0]) / 2, p), lerp((sy + fist[1]) / 2, sy - 30, p)];
+    paintPath(tube([[sx, sy], el], 92, 70), col, { bb: [sx, sy + 60, 80] });
+    paintPath(tube([el, fist], 70, 64), c.metal, { bb: [el[0], el[1], 60], sh: 8 });
+    paintPath(ell(fist[0], fist[1], 44, 40), c.metalD, { bb: [fist[0], fist[1], 44], sh: 8 });
+    g.strokeStyle = INK; g.lineWidth = 4; for (let i = -1; i <= 1; i++) { g.beginPath(); g.moveTo(fist[0] + 14, fist[1] + i * 14 - 6); g.lineTo(fist[0] + 34, fist[1] + i * 14 - 6); g.stroke(); }
+  }
+  function core(x, y, r) { g.save(); g.shadowColor = glowC; g.shadowBlur = S === 'line' ? 0 : 40 * glow; g.fillStyle = glowC; g.beginPath(); g.arc(x, y, r * (0.85 + glow * 0.2), 0, Math.PI * 2); g.fill(); g.restore();
+    g.lineWidth = 5; g.strokeStyle = INK; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.stroke(); }
+}
+
+// ---------- background: city square ----------
+function drawBG(cam) {
+  const r = rng(11);
+  if (S === 'line') { g.fillStyle = '#fbfaf6'; g.fillRect(0, 0, W, H); }
+  else if (S === 'paint') { const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#f1a36b'); gr.addColorStop(0.45, '#f7d49a'); gr.addColorStop(0.75, '#c9d3c6'); gr.addColorStop(1, '#8aa0a8'); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
+  else { const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#3d8cf0'); gr.addColorStop(0.7, '#8ec5ff'); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
+  g.save(); applyCam(cam, 0.45);
+  if (S !== 'line') { // far skyline
+    g.fillStyle = S === 'paint' ? 'rgba(120,110,140,0.35)' : '#9fb8e6';
+    for (let x = -900; x < 2000; x += 90) { const h = 220 + r() * 380; g.fillRect(x, GY - 40 - h, 80, h); }
+  }
+  g.restore();
+  g.save(); applyCam(cam, 0.75);
+  const cols = S === 'paint' ? ['#c98f7a', '#d9b48a', '#9fa7b8', '#b88f9e'] : ['#ef8f6b', '#f6c453', '#7fc7b0', '#e07a9a', '#8fa6e8'];
+  for (let i = 0; i < 9; i++) {
+    const x = -760 + i * 300, w = 230 + r() * 50, h = 420 + r() * 420, col = cols[i % cols.length];
+    const p = new Path2D(); p.rect(x, GY - 10 - h, w, h);
+    paintPath(p, col, { bb: [x + w / 2, GY - h / 2, h * 0.6], sh: 26, ow: 6 });
+    g.fillStyle = S === 'line' ? '#fbfaf6' : S === 'paint' ? 'rgba(255,240,200,0.55)' : '#ffe9a8';
+    for (let wy = GY - h + 30; wy < GY - 90; wy += 85) for (let wx = x + 28; wx < x + w - 50; wx += 70) {
+      g.fillRect(wx, wy, 38, 50); if (S !== 'paint') { g.lineWidth = 4; g.strokeStyle = INK; g.strokeRect(wx, wy, 38, 50); } }
+  }
+  g.restore();
+  g.save(); applyCam(cam, 1);
+  // plaza ground
+  const gp = new Path2D(); gp.rect(-2000, GY - 10, 5000, 1200);
+  if (S === 'line') { g.fillStyle = '#fbfaf6'; g.fill(gp); g.strokeStyle = INK; g.lineWidth = 5; g.beginPath(); g.moveTo(-2000, GY - 10); g.lineTo(3000, GY - 10); g.stroke(); }
+  else { g.fillStyle = S === 'paint' ? '#b6a493' : '#d8c7a8'; g.fill(gp); g.strokeStyle = S === 'paint' ? 'rgba(80,60,50,0.18)' : 'rgba(27,20,32,0.35)'; g.lineWidth = 4;
+    for (let y = GY + 40; y < GY + 800; y += 70 + (y - GY) * 0.3) { g.beginPath(); g.moveTo(-2000, y); g.lineTo(3000, y); g.stroke(); }
+    for (let x = -2000; x < 3000; x += 160) { g.beginPath(); g.moveTo(x, GY - 10); g.lineTo(540 + (x - 540) * 2.4, GY + 800); g.stroke(); }
+    g.strokeStyle = INK; g.lineWidth = S === 'toon' ? 7 : 0; if (S === 'toon') { g.beginPath(); g.moveTo(-2000, GY - 10); g.lineTo(3000, GY - 10); g.stroke(); } }
+  g.restore();
+}
+function applyCam(cam, par) { g.translate(W / 2, H / 2); g.scale(cam.z, cam.z); g.translate(-lerp(540, cam.x, par), -lerp(1100, cam.y, par)); g.translate(cam.sx || 0, cam.sy || 0); }
+
+// ---------- FX + text ----------
+function burst(x, y, r, word, col) {
+  g.save(); g.translate(x, y); const p = new Path2D(); for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2, rr = i % 2 ? r * 0.62 : r; i ? p.lineTo(Math.cos(a) * rr, Math.sin(a) * rr) : p.moveTo(Math.cos(a) * rr, Math.sin(a) * rr); } p.closePath();
+  g.fillStyle = S === 'line' ? '#fbfaf6' : col; g.fill(p); g.lineWidth = 8; g.strokeStyle = INK; g.stroke(p);
+  label(word, 0, 18, r * 0.5, S === 'line' ? INK : '#fff', -0.12); g.restore();
+}
+function label(txt, x, y, size, col, ang = 0) { g.save(); g.translate(x, y); g.rotate(ang); g.font = `900 ${size}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.lineJoin = 'round'; g.lineWidth = size * 0.2; g.strokeStyle = INK; g.strokeText(txt, 0, 0); g.fillStyle = col; g.fillText(txt, 0, 0); g.restore(); }
+function dust(x, y, age, n = 6) { if (age < 0 || age > 0.9) return; const r = rng(Math.round(x));
+  for (let i = 0; i < n; i++) { const a = Math.PI + (i / (n - 1)) * Math.PI, d = 30 + age * 220 * (0.6 + r() * 0.6), rr = 26 + age * 40;
+    const p = ell(x + Math.cos(a) * d, y + Math.sin(a) * d * 0.35, rr, rr * 0.8); g.globalAlpha = 1 - age / 0.9; paintPath(p, '#e8dcc6', { sh: 6, ow: 5 }); g.globalAlpha = 1; } }
+function speedLines(t, dir) { if (S === 'paint') return; g.save(); g.strokeStyle = S === 'line' ? INK : 'rgba(255,255,255,0.85)'; g.lineWidth = 6; const r = rng(Math.floor(t * 20) + 3);
+  for (let i = 0; i < 14; i++) { const y = 300 + r() * 1300, x = r() * W, l = 120 + r() * 220; g.beginPath(); g.moveTo(x, y); g.lineTo(x - dir * l, y); g.stroke(); } g.restore(); }
+
+// ---------- the 10 s scene ----------
+function render(t, style) {
+  S = style; OW = style === 'line' ? 6 : 7; INK = '#1b1420';
+  // story
+  const rexX = lerp(-300, 290, ease(seg(t, 0, 2.0))) - easeOut(seg(t, 5.25, 5.7)) * 70 + ease(seg(t, 6.2, 6.6)) * 90;
+  const gorHit = seg(t, 6.45, 7.15);
+  const gorX = t < 6.45 ? lerp(1350, 780, ease(seg(t, 0.2, 2.1))) - ease(seg(t, 4.1, 5.15)) * 250 : lerp(530, 900, easeOut(gorHit));
+  const gorY = t < 6.45 ? 0 : -Math.sin(Math.PI * gorHit) * 260;
+  const gorRot = t < 6.45 ? 0 : (t < 7.15 ? gorHit * 1.3 : lerp(1.3, 0, ease(seg(t, 7.9, 8.5))));
+  const rexWalk = t < 2 ? t * 0.9 : 0, gorWalk = t < 2.1 ? t * 1.1 : (t > 4.1 && t < 5.15 ? t * 2.2 : 0);
+  const jaw = t > 2.3 && t < 4.0 ? 0.2 + 0.8 * Math.abs(Math.sin(seg(t, 2.3, 4.0) * Math.PI)) : (t > 6.1 && t < 6.7 ? 0.9 : 0.06);
+  const roarShake = t > 2.5 && t < 3.8 ? 1 : 0;
+  const punch = t > 4.9 && t < 5.9 ? Math.sin(seg(t, 4.9, 5.9) * Math.PI) : 0;
+  const lunge = t > 6.0 && t < 6.9 ? Math.sin(seg(t, 6.0, 6.9) * Math.PI) : 0;
+  // camera (cuts + slow push in each shot)
+  let cam;
+  if (t < 2.3) cam = { x: 430, y: 1000, z: lerp(0.98, 1.04, t / 2.3) };
+  else if (t < 4.0) cam = { x: rexX + 280, y: 1060, z: lerp(1.5, 1.65, seg(t, 2.3, 4)) };
+  else if (t < 5.8) cam = { x: lerp(gorX + 60, (gorX + rexX) / 2 + 120, seg(t, 4.0, 5.2)), y: 1080, z: lerp(1.25, 1.35, seg(t, 4, 5.8)) };
+  else if (t < 7.9) cam = { x: 560, y: 1010, z: lerp(1.0, 1.06, seg(t, 5.8, 7.9)) };
+  else cam = { x: gorX - 60, y: 1110, z: lerp(1.4, 1.55, seg(t, 7.9, 10)) };
+  const shakeAmt = (t > 2.6 && t < 3.7 ? 9 : 0) + (t > 5.25 && t < 5.5 ? 18 : 0) + (t > 7.1 && t < 7.35 ? 14 : 0);
+  cam.sx = Math.sin(t * 61) * shakeAmt; cam.sy = Math.cos(t * 47) * shakeAmt;
+
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H);
+  drawBG(cam);
+  g.save(); applyCam(cam, 1);
+  // shadows
+  g.fillStyle = 'rgba(20,15,30,0.22)'; g.beginPath(); g.ellipse(rexX, GY - 6, 230, 26, 0, 0, Math.PI * 2); g.fill();
+  g.beginPath(); g.ellipse(gorX, GY - 6, 150 * (1 - Math.min(0.5, -gorY / 600)), 20, 0, 0, Math.PI * 2); g.fill();
+  // T. rex
+  g.save(); g.translate(rexX, GY); g.scale(1.05, 1.05); drawRex({ t, walk: rexWalk, jaw, lunge, roarShake }); g.restore();
+  // gorilla (faces left)
+  g.save(); g.translate(gorX, GY + gorY); g.rotate(gorRot); g.scale(-1, 1); drawGorilla({ t, walk: gorWalk, punch, crouch: t > 7.9 ? 0.5 * (1 - seg(t, 8.4, 9)) : 0, glow: 0.6 + 0.4 * Math.sin(t * 6), eyeRed: t > 8.6 ? 1 : 0 }); g.restore();
+  // fx in world
+  if (t > 5.2 && t < 5.75) burst(rexX + 330, 1180, 120 * easeOut(seg(t, 5.2, 5.4)), 'POW!', '#ffd23f');
+  if (t > 6.45 && t < 6.95) burst(gorX - 40, 1250 + gorY, 110 * easeOut(seg(t, 6.45, 6.6)), 'CHOMP!', '#ff6b4a');
+  dust(gorX, GY, t - 7.15); dust(rexX - 80, GY, t - 1.6, 4); dust(gorX + 60, GY, t - 1.8, 4);
+  if (t > 2.6 && t < 3.9) { g.save(); g.strokeStyle = S === 'line' ? INK : 'rgba(255,255,255,0.9)'; g.lineWidth = 8; const k = (t * 3) % 1;
+    for (let i = 0; i < 3; i++) { const rr = 80 + ((k + i / 3) % 1) * 260; g.globalAlpha = 1 - ((k + i / 3) % 1); g.beginPath(); g.arc(rexX + 450, 1040, rr, -0.7, 0.7); g.stroke(); } g.restore(); }
+  g.restore();
+  if (t > 4.2 && t < 5.1) speedLines(t, -1);
+  if (t > 2.6 && t < 3.9) label('ROAR!', 760, 560, 170, S === 'line' ? '#fbfaf6' : '#ff5a3c', -0.08);
+  // titles / captions (screen space)
+  const tIn = easeOut(seg(t, 0.15, 0.55)), tOut = 1 - seg(t, 2.1, 2.3);
+  if (t < 2.3) { g.globalAlpha = tOut; label('CYBER GORILLA', 540, 300 - (1 - tIn) * 120, 118, '#ffffff'); label('vs', 540, 420, 90, '#ffd23f'); label('T. REX', 540, 540 + (1 - tIn) * 120, 150, '#ffffff'); g.globalAlpha = 1; }
+  if (t > 8.7) { const k = easeOut(seg(t, 8.7, 9.0)); label('WHO WINS?', 540, 420, 160 * (0.6 + 0.4 * k), '#ffd23f', -0.04); }
+  // painted look: paper grain + soft vignette
+  if (S === 'paint') { g.save(); g.globalAlpha = 0.11; g.drawImage(grain, 0, 0); g.restore();
+    const v = g.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.75); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(40,20,10,0.35)'); g.fillStyle = v; g.fillRect(0, 0, W, H); }
+}
+const grain = document.createElement('canvas'); grain.width = W; grain.height = H;
+{ const x = grain.getContext('2d'), d = x.createImageData(W, H), r = rng(5); for (let i = 0; i < d.data.length; i += 4) { const v = 128 + (r() - 0.5) * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } x.putImageData(d, 0, 0); }
+window.render = render; window.ready = true;
+</script></body></html>
