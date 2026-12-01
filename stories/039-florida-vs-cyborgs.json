@@ -1,0 +1,560 @@
+{
+ "topic": "100 Florida Men with fireworks and alligators vs a futuristic cyborg police squad",
+ "facts": [
+  {
+   "claim": "Florida has over a million wild alligators",
+   "source": "https://myfwc.com/wildlifehabitats/wildlife/alligator/facts/"
+  },
+  {
+   "claim": "Alligators have a hugely powerful bite but weak jaw-opening muscles, so a mouth can be held shut by hand or tape",
+   "source": "https://en.wikipedia.org/wiki/American_alligator"
+  },
+  {
+   "claim": "Salty, humid coastal air speeds up corrosion of metals and electronics",
+   "source": "https://en.wikipedia.org/wiki/Corrosion"
+  }
+ ],
+ "setting": "coast",
+ "light": "golden",
+ "prop": {
+  "kind": "car",
+  "color": "#c0c8d0",
+  "color2": "#3a7bd5"
+ },
+ "cast": [
+  {
+   "id": "bubba",
+   "shirt": "#ff6fa8",
+   "pants": "#3a7bd5",
+   "hair": "#c9a36a",
+   "hat": "cap",
+   "hatColor": "#38c172",
+   "height": 1.75,
+   "beard": true,
+   "glasses": true,
+   "voice": "am_liam",
+   "skin": "#f4efe6",
+   "dress": false
+  },
+  {
+   "id": "unit",
+   "skin": "#c0c8d0",
+   "shirt": "#3a4a6a",
+   "pants": "#2a3a5a",
+   "hair": "#c0c8d0",
+   "hat": "helmet",
+   "hatColor": "#3a7bd5",
+   "height": 1.9,
+   "voice": "am_michael",
+   "beard": false,
+   "glasses": false,
+   "dress": false
+  },
+  {
+   "id": "darla",
+   "shirt": "#ffcc33",
+   "pants": "#e04848",
+   "hair": "#f2c14e",
+   "hat": "cowboy",
+   "hatColor": "#f4f4f4",
+   "height": 1.6,
+   "dress": true,
+   "voice": "af_bella",
+   "skin": "#f4efe6",
+   "beard": false,
+   "glasses": false
+  }
+ ],
+ "beats": [
+  {
+   "text": "One hundred Florida Men with fireworks and alligators, versus a squad of futuristic cyborg cops. Who wins?",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 10,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "flash",
+     "on_word": "wins",
+     "target": ""
+    }
+   ],
+   "actors": [
+    {
+     "id": "bubba",
+     "x": -2.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "laughing",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "unit",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "angry",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "low",
+    "target": "group",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Hold my lemonade, y'all.",
+   "speaker": "bubba",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "bubba",
+     "x": -2.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:bubba",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "The cyborgs have armour, thermal eyes, and perfect aim. On paper, it's a joke.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "unit",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:unit",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Citizens. Disperse. Immediately.",
+   "speaker": "unit",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "Disperse",
+     "target": "cast:unit"
+    }
+   ],
+   "actors": [
+    {
+     "id": "unit",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "angry",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:unit",
+    "side": -0.2,
+    "push": 0.4,
+    "roll": -3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "But Florida has a secret weapon. Over a million wild alligators.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 8,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "million",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "And Florida Men know a real gator trick. Their bite is crazy strong, but the muscles that open the jaw are weak.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "stars",
+     "on_word": "trick",
+     "target": "cast:bubba"
+    }
+   ],
+   "actors": [
+    {
+     "id": "bubba",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "think",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:bubba",
+    "side": -0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Hold the snout shut, and you've got a very angry, very heavy club.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "lines",
+     "on_word": "club",
+     "target": "cast:bubba"
+    }
+   ],
+   "actors": [
+    {
+     "id": "bubba",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "run",
+     "face": "determined",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "low",
+    "target": "cast:bubba",
+    "side": 0.3,
+    "push": 0.5,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Then the fireworks. Thermal eyes see heat, and a sky full of rockets is blinding.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "night",
+   "crowd": 0,
+   "prop_state": {
+    "state": "explode",
+    "on_word": "fireworks"
+   },
+   "fx": [
+    {
+     "kind": "flash",
+     "on_word": "fireworks",
+     "target": ""
+    },
+    {
+     "kind": "bang",
+     "on_word": "rockets",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Error! Too many hot things!",
+   "speaker": "unit",
+   "setting": null,
+   "light": "night",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "stars",
+     "on_word": "hot",
+     "target": "cast:unit"
+    }
+   ],
+   "actors": [
+    {
+     "id": "unit",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "panic",
+     "face": "shocked",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:unit",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Luckily for the cyborgs, they're tough. Unluckily, they're in Florida.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "day",
+   "crowd": 0,
+   "prop_state": {
+    "state": "intact",
+    "on_word": "tough"
+   },
+   "fx": [],
+   "actors": [
+    {
+     "id": "unit",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "sad",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "group",
+    "side": 0.0,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Hot, salty, swampy air speeds up rust and eats electronics. Every joint starts to creak.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "day",
+   "crowd": 0,
+   "prop_state": {
+    "state": "wobble",
+    "on_word": "rust"
+   },
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "creak",
+     "target": "cast:unit"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "insert",
+    "target": "prop",
+    "side": 0.4,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "By lunchtime, the whole squad has seized up like a rusty bike chain.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "day",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "zzz",
+     "on_word": "seized",
+     "target": "cast:unit"
+    }
+   ],
+   "actors": [
+    {
+     "id": "unit",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "fall",
+     "face": "sad",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "group",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Aw, poor things. Somebody get 'em a towel.",
+   "speaker": "darla",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "hearts",
+     "on_word": "towel",
+     "target": "cast:darla"
+    }
+   ],
+   "actors": [
+    {
+     "id": "darla",
+     "x": 0.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:darla",
+    "side": -0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "So Florida wins, then invites the cyborgs to a barbecue. Which they also rust at.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "golden",
+   "crowd": 10,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "smoke",
+     "on_word": "barbecue",
+     "target": ""
+    }
+   ],
+   "actors": [
+    {
+     "id": "bubba",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "darla",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "laughing",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "low",
+    "target": "group",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "100 Florida Men vs Cyborg Police",
+  "description": "Perfect aim and thermal vision against fireworks and alligators. The real weapon is the weather: hot, salty, humid air eats metal and electronics for breakfast.\n\nSources:\nhttps://myfwc.com/wildlifehabitats/wildlife/alligator/facts/\nhttps://en.wikipedia.org/wiki/American_alligator\nhttps://en.wikipedia.org/wiki/Corrosion\n\n#versus #florida #cyborgs #shorts",
+  "tags": [
+   "florida man vs cyborgs",
+   "who would win",
+   "florida man",
+   "alligator facts",
+   "cyborg police",
+   "versus battle",
+   "fireworks",
+   "florida humidity",
+   "funny battle",
+   "cartoon battle"
+  ]
+ },
+ "queue_topic": "100 Florida Men armed with fireworks and alligators vs. a futuristic cyborg police squad."
+}

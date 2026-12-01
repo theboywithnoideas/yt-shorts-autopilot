@@ -1,0 +1,514 @@
+{
+ "topic": "What if dinosaurs never went extinct and lived in modern cities",
+ "facts": [
+  {
+   "claim": "About 66 million years ago an asteroid around 10 km wide hit Earth and wiped out most dinosaurs",
+   "source": "https://en.wikipedia.org/wiki/Cretaceous%E2%80%93Paleogene_extinction_event"
+  },
+  {
+   "claim": "Birds evolved from small feathered dinosaurs and are considered living dinosaurs",
+   "source": "https://en.wikipedia.org/wiki/Origin_of_birds"
+  },
+  {
+   "claim": "Proteins from a T. rex fossil showed its closest living relatives are birds like chickens and ostriches",
+   "source": "https://en.wikipedia.org/wiki/Tyrannosaurus#Soft_tissue"
+  }
+ ],
+ "setting": "town",
+ "light": "day",
+ "prop": {
+  "kind": "statue",
+  "color": "#7aa86a",
+  "color2": "#4a6a3a"
+ },
+ "cast": [
+  {
+   "id": "carl",
+   "shirt": "#3a7bd5",
+   "pants": "#3b3346",
+   "hair": "#3a2a1e",
+   "hat": "bowler",
+   "hatColor": "#3b3346",
+   "height": 1.75,
+   "glasses": true,
+   "voice": "am_eric",
+   "skin": "#f4efe6",
+   "beard": false,
+   "dress": false
+  },
+  {
+   "id": "pidge",
+   "skin": "#9a9aa5",
+   "shirt": "#7a8a9a",
+   "pants": "#5a5a65",
+   "hair": "#5a5a65",
+   "hat": "cap",
+   "hatColor": "#6b3fa0",
+   "height": 1.1,
+   "voice": "bm_daniel",
+   "beard": false,
+   "glasses": false,
+   "dress": false
+  }
+ ],
+ "beats": [
+  {
+   "text": "What if the asteroid missed, and dinosaurs lived right alongside us in modern cities?",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "wobble",
+    "on_word": "missed"
+   },
+   "fx": [
+    {
+     "kind": "flash",
+     "on_word": "asteroid",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Morning commute. Except your bus is a sauropod, and the traffic jam is a herd crossing the highway.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 10,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "herd",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Late again. A triceratops is double parked.",
+   "speaker": "carl",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "parked",
+     "target": "cast:carl"
+    }
+   ],
+   "actors": [
+    {
+     "id": "carl",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "angry",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:carl",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Pet stores sell baby raptors. They're very cute and absolutely not allowed near the hamster.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "hearts",
+     "on_word": "cute",
+     "target": "cast:carl"
+    }
+   ],
+   "actors": [
+    {
+     "id": "carl",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "happy",
+     "facing": 1,
+     "face2": "shocked",
+     "face2_on_word": "hamster"
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:carl",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "And the big meat eaters? Kept far outside the city walls. Mostly.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "wobble",
+    "on_word": "Mostly"
+   },
+   "fx": [
+    {
+     "kind": "shake",
+     "on_word": "Mostly",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": -0.4,
+    "push": 0.5,
+    "roll": -4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "But here's the twist. You don't need to imagine this. Dinosaurs never fully went extinct.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "intact",
+    "on_word": "twist"
+   },
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "extinct",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "medium",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Some small feathered dinosaurs survived the asteroid. And they evolved into birds.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "stars",
+     "on_word": "birds",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "aerial",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Scientists studied proteins from a T rex bone. Its closest living relatives? Chickens and ostriches.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "Chickens",
+     "target": "cast:carl"
+    }
+   ],
+   "actors": [
+    {
+     "id": "carl",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "shocked",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "insert",
+    "target": "group",
+    "side": 0.4,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "So the dinosaurs are already in your city. Eating your fries.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "pidge",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "walk",
+     "face": "smug",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:pidge",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Coo. Fear me, mammal.",
+   "speaker": "pidge",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "Fear",
+     "target": "cast:pidge"
+    }
+   ],
+   "actors": [
+    {
+     "id": "pidge",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "angry",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:pidge",
+    "side": -0.2,
+    "push": 0.4,
+    "roll": 3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Luckily, they shrank a lot in sixty six million years.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "carl",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "pidge",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "group",
+    "side": 0.0,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Unluckily, they did not lose the attitude.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "bang",
+     "on_word": "attitude",
+     "target": ""
+    },
+    {
+     "kind": "stars",
+     "on_word": "attitude",
+     "target": "cast:carl"
+    }
+   ],
+   "actors": [
+    {
+     "id": "pidge",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "jump",
+     "face": "angry",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "low",
+    "target": "cast:pidge",
+    "side": 0.3,
+    "push": 0.5,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Hey! That was my sandwich!",
+   "speaker": "carl",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "sandwich",
+     "target": "cast:carl"
+    }
+   ],
+   "actors": [
+    {
+     "id": "carl",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "fall",
+     "face": "shocked",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:carl",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Respect your elders. I'm basically a T rex.",
+   "speaker": "pidge",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "pidge",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:pidge",
+    "side": 0.2,
+    "push": 0.5,
+    "roll": 0.0,
+    "glide": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "What If Dinosaurs Never Went Extinct?",
+  "description": "Sauropod buses and baby raptors in pet shops. But the twist is real: some small feathered dinosaurs survived the asteroid and became birds, and a T. rex's closest living relatives include chickens.\n\nSources:\nhttps://en.wikipedia.org/wiki/Origin_of_birds\nhttps://en.wikipedia.org/wiki/Cretaceous%E2%80%93Paleogene_extinction_event\n\n#whatif #dinosaurs #science #shorts",
+  "tags": [
+   "what if dinosaurs never went extinct",
+   "dinosaurs in cities",
+   "birds are dinosaurs",
+   "t rex chicken",
+   "dinosaur facts",
+   "asteroid extinction",
+   "what if",
+   "science what if",
+   "pigeons dinosaurs",
+   "cartoon story"
+  ]
+ },
+ "queue_topic": "What if dinosaurs never went extinct and evolved alongside modern human cities?"
+}

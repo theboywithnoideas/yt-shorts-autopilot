@@ -1,0 +1,534 @@
+{
+ "topic": "The town where mirrors show the you who made one different choice",
+ "facts": [
+  {
+   "claim": "Over the long run, people regret the things they didn't do more than the things they did",
+   "source": "https://en.wikipedia.org/wiki/Regret"
+  },
+  {
+   "claim": "Most children start recognising themselves in a mirror at around 18 months old",
+   "source": "https://en.wikipedia.org/wiki/Mirror_test"
+  },
+  {
+   "claim": "A mirror doesn't swap left and right; it reverses front and back",
+   "source": "https://en.wikipedia.org/wiki/Mirror_image"
+  }
+ ],
+ "setting": "town",
+ "light": "golden",
+ "prop": {
+  "kind": "tower",
+  "color": "#c0d4e0",
+  "color2": "#6b3fa0"
+ },
+ "cast": [
+  {
+   "id": "rosa",
+   "shirt": "#7a8a9a",
+   "pants": "#3b3346",
+   "hair": "#1d1b22",
+   "hat": "none",
+   "height": 1.6,
+   "dress": true,
+   "voice": "af_river",
+   "skin": "#f4efe6",
+   "hatColor": "#3b3346",
+   "beard": false,
+   "glasses": false
+  },
+  {
+   "id": "star",
+   "shirt": "#ff6fa8",
+   "pants": "#e0b040",
+   "hair": "#1d1b22",
+   "hat": "crown",
+   "hatColor": "#e0b040",
+   "height": 1.6,
+   "dress": true,
+   "glasses": true,
+   "voice": "bf_emma",
+   "skin": "#f4efe6",
+   "beard": false
+  }
+ ],
+ "beats": [
+  {
+   "text": "In this town, mirrors don't show you. They show the you who made one different choice!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "glow",
+    "on_word": "different"
+   },
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "choice",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Rosa brushes her teeth every morning, staring at a pop star.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "hearts",
+     "on_word": "star",
+     "target": "cast:star"
+    }
+   ],
+   "actors": [
+    {
+     "id": "rosa",
+     "x": -1.5,
+     "z": 3.0,
+     "action": "idle",
+     "face": "neutral",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "star",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "happy",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "group",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Same face. But this one said yes to the band audition, twelve years ago.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "stars",
+     "on_word": "yes",
+     "target": "cast:star"
+    }
+   ],
+   "actors": [
+    {
+     "id": "star",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:star",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Morning, loser. Nice pyjamas.",
+   "speaker": "star",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "star",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "point",
+     "face": "laughing",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:star",
+    "side": -0.2,
+    "push": 0.4,
+    "roll": 3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Sounds cruel? Psychologists found that, in the long run, we regret what we didn't do more than what we did.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "regret",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": -0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "So everyone in town avoids mirrors. Haircuts are a nightmare.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 8,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "Haircuts",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "medium",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Fun fact. Real mirrors don't swap left and right. They flip front and back. Rosa's flips her whole life.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "spin",
+    "on_word": "flip"
+   },
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "insert",
+    "target": "prop",
+    "side": 0.4,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Do you ever wonder what we'd be?",
+   "speaker": "rosa",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "wonder",
+     "target": "cast:rosa"
+    }
+   ],
+   "actors": [
+    {
+     "id": "rosa",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "think",
+     "face": "sad",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:rosa",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "One night, Rosa catches her reflection crying.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "night",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "crying",
+     "target": "cast:star"
+    }
+   ],
+   "actors": [
+    {
+     "id": "star",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "idle",
+     "face": "sad",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:star",
+    "side": -0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Fame is exhausting. Tours, no sleep, and I haven't seen my mum in a year.",
+   "speaker": "star",
+   "setting": null,
+   "light": "night",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "zzz",
+     "on_word": "sleep",
+     "target": "cast:star"
+    }
+   ],
+   "actors": [
+    {
+     "id": "star",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "idle",
+     "face": "sad",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:star",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Luckily, it turns out the grass isn't always greener in the mirror.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "night",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "rosa",
+     "x": -1.5,
+     "z": 3.0,
+     "action": "idle",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "star",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "idle",
+     "face": "happy",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "group",
+    "side": 0.0,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Unluckily, both Rosas now want to swap.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "day",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "swap",
+     "target": "cast:rosa"
+    }
+   ],
+   "actors": [
+    {
+     "id": "rosa",
+     "x": -1.5,
+     "z": 3.0,
+     "action": "point",
+     "face": "determined",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "star",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "point",
+     "face": "determined",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "group",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Deal. You take the tour. I take your mum's lasagne.",
+   "speaker": "rosa",
+   "setting": null,
+   "light": "day",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "hearts",
+     "on_word": "lasagne",
+     "target": "cast:rosa"
+    }
+   ],
+   "actors": [
+    {
+     "id": "rosa",
+     "x": -1.5,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "laughing",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:rosa",
+    "side": -0.3,
+    "push": 0.5,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "So now, every Sunday, the pop star comes home for lasagne. And Rosa gets the encore.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "golden",
+   "crowd": 10,
+   "prop_state": {
+    "state": "glow",
+    "on_word": "encore"
+   },
+   "fx": [],
+   "actors": [
+    {
+     "id": "rosa",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.5,
+    "roll": 0.0,
+    "glide": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "The Town Where Mirrors Show Your Other Life",
+  "description": "Every mirror shows the you who made one different choice. Psychologists say that in the long run we regret what we didn't do far more than what we did, but the other you might be jealous too.\n\nSources:\nhttps://en.wikipedia.org/wiki/Regret\nhttps://en.wikipedia.org/wiki/Mirror_image\n\n#inthistown #mirror #story #shorts",
+  "tags": [
+   "in this town",
+   "magic mirror",
+   "different choice",
+   "regret psychology",
+   "alternate life",
+   "mirror facts",
+   "short story",
+   "cartoon story",
+   "weird town",
+   "what could have been"
+  ]
+ },
+ "queue_topic": "In this town, mirrors don't show your reflection—they show what you would look like if you had made one different choice in life."
+}

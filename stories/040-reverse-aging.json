@@ -1,0 +1,506 @@
+{
+ "topic": "The town where everyone ages backwards",
+ "facts": [
+  {
+   "claim": "The 'immortal jellyfish' Turritopsis dohrnii can turn back into an earlier life stage when stressed or injured",
+   "source": "https://en.wikipedia.org/wiki/Turritopsis_dohrnii"
+  },
+  {
+   "claim": "Babies are born with around 270-300 bones, which fuse into 206 in adults",
+   "source": "https://en.wikipedia.org/wiki/Human_skeleton"
+  },
+  {
+   "claim": "Newborns sleep about 14 to 17 hours a day",
+   "source": "https://en.wikipedia.org/wiki/Infant_sleep"
+  }
+ ],
+ "setting": "town",
+ "light": "day",
+ "prop": {
+  "kind": "clock_tower",
+  "color": "#e8dcc0",
+  "color2": "#3a7bd5"
+ },
+ "cast": [
+  {
+   "id": "walt",
+   "shirt": "#ffcc33",
+   "pants": "#3a5a9a",
+   "hair": "#c9a36a",
+   "hat": "none",
+   "height": 1.0,
+   "voice": "am_adam",
+   "skin": "#f4efe6",
+   "hatColor": "#3b3346",
+   "beard": false,
+   "glasses": false,
+   "dress": false
+  },
+  {
+   "id": "june",
+   "shirt": "#a86bd5",
+   "pants": "#3b3346",
+   "hair": "#e8e8e8",
+   "hat": "bun",
+   "hatColor": "#e8e8e8",
+   "height": 1.6,
+   "dress": true,
+   "glasses": true,
+   "voice": "bf_isabella",
+   "skin": "#f4efe6",
+   "beard": false
+  }
+ ],
+ "beats": [
+  {
+   "text": "In this town, everyone ages backwards. You're born old, and you end up a baby!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "spin",
+    "on_word": "backwards"
+   },
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "baby",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "The nursing home is the loudest building in town. Forty crying babies, all over ninety.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "loudest",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "I want my bottle, and my pension!",
+   "speaker": "walt",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "bottle",
+     "target": "cast:walt"
+    }
+   ],
+   "actors": [
+    {
+     "id": "walt",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "jump",
+     "face": "angry",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:walt",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Sounds impossible? One real animal can actually do it.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "impossible",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "medium",
+    "target": "prop",
+    "side": -0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "A tiny jellyfish, when it's hurt or stressed, can turn itself back into a baby and start life over.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "glow",
+    "on_word": "jellyfish"
+   },
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "insert",
+    "target": "prop",
+    "side": 0.4,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Scientists call it the immortal jellyfish.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "stars",
+     "on_word": "immortal",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "aerial",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Walt used to be the town's grumpiest grandpa. Now he's the grumpiest toddler.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "walt",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "angry",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:walt",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Back in my day, I was eighty!",
+   "speaker": "walt",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "eighty",
+     "target": "cast:walt"
+    }
+   ],
+   "actors": [
+    {
+     "id": "walt",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "angry",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:walt",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "And his daughter June is now older than him. She has to change his diapers.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "diapers",
+     "target": "cast:june"
+    }
+   ],
+   "actors": [
+    {
+     "id": "june",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "idle",
+     "face": "sad",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "walt",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "group",
+    "side": 0.0,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Fun fact. Babies have about three hundred bones. Adults have two hundred and six. So Walt is gaining bones.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "bones",
+     "target": "cast:walt"
+    }
+   ],
+   "actors": [
+    {
+     "id": "walt",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:walt",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Luckily, getting younger means no more back pain.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "hearts",
+     "on_word": "pain",
+     "target": "cast:walt"
+    }
+   ],
+   "actors": [
+    {
+     "id": "walt",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "run",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "group",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Unluckily, newborns sleep up to seventeen hours a day. So retirement is mostly naps.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "night",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "zzz",
+     "on_word": "naps",
+     "target": "cast:walt"
+    }
+   ],
+   "actors": [
+    {
+     "id": "walt",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "fall",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:walt",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Dad, it's ten AM. Why are you asleep?",
+   "speaker": "june",
+   "setting": null,
+   "light": "night",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "asleep",
+     "target": "cast:june"
+    }
+   ],
+   "actors": [
+    {
+     "id": "june",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "point",
+     "face": "confused",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:june",
+    "side": -0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Honestly? Best retirement plan ever.",
+   "speaker": "walt",
+   "setting": null,
+   "light": "night",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "walt",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:walt",
+    "side": 0.2,
+    "push": 0.5,
+    "roll": 4.0,
+    "glide": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "The Town Where Everyone Ages Backwards",
+  "description": "Born at ninety, retired as a baby. It sounds impossible, but one real jellyfish can turn itself back into a young form and start over. Bonus fact: babies have more bones than adults.\n\nSources:\nhttps://en.wikipedia.org/wiki/Turritopsis_dohrnii\nhttps://en.wikipedia.org/wiki/Human_skeleton\n\n#inthistown #aging #story #shorts",
+  "tags": [
+   "in this town",
+   "aging backwards",
+   "immortal jellyfish",
+   "reverse aging",
+   "babies have more bones",
+   "weird town",
+   "short story",
+   "cartoon story",
+   "aging science",
+   "funny story"
+  ]
+ },
+ "queue_topic": "In this town, aging happens in reverse, and the nursing homes are full of crying infants."
+}

@@ -1,0 +1,536 @@
+{
+ "topic": "How tattoos last forever even though your skin keeps replacing itself",
+ "facts": [
+  {
+   "claim": "Tattoo ink is injected into the dermis, below the outer layer of skin (epidermis) that constantly sheds",
+   "source": "https://en.wikipedia.org/wiki/Tattoo"
+  },
+  {
+   "claim": "Immune cells called macrophages swallow the ink; when they die, new macrophages swallow the same ink again",
+   "source": "https://doi.org/10.1084/jem.20171608"
+  },
+  {
+   "claim": "Laser removal works by shattering ink into smaller pieces the body can clear",
+   "source": "https://en.wikipedia.org/wiki/Tattoo_removal"
+  }
+ ],
+ "setting": "lab",
+ "light": "day",
+ "prop": {
+  "kind": "machine",
+  "color": "#3a3a44",
+  "color2": "#e04848"
+ },
+ "cast": [
+  {
+   "id": "inky",
+   "shirt": "#2a2a33",
+   "pants": "#2a2a33",
+   "hair": "#3a7bd5",
+   "hat": "beanie",
+   "hatColor": "#e04848",
+   "height": 1.75,
+   "beard": true,
+   "voice": "am_echo",
+   "skin": "#f4efe6",
+   "glasses": false,
+   "dress": false
+  },
+  {
+   "id": "mac",
+   "shirt": "#f4f4f4",
+   "pants": "#d0d0d8",
+   "hair": "#e8e8e8",
+   "hat": "chef",
+   "hatColor": "#f4f4f4",
+   "height": 1.9,
+   "voice": "am_adam",
+   "skin": "#f4efe6",
+   "beard": false,
+   "glasses": false,
+   "dress": false
+  }
+ ],
+ "beats": [
+  {
+   "text": "Your outer skin replaces itself about every month. So why doesn't your tattoo just flake off?",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "wobble",
+    "on_word": "flake"
+   },
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "tattoo",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "This anchor is forever, baby!",
+   "speaker": "inky",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "hearts",
+     "on_word": "forever",
+     "target": "cast:inky"
+    }
+   ],
+   "actors": [
+    {
+     "id": "inky",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:inky",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Trick number one. The needle goes deeper than the shedding layer, into the dermis underneath.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "spin",
+    "on_word": "deeper"
+   },
+   "fx": [
+    {
+     "kind": "lines",
+     "on_word": "needle",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "insert",
+    "target": "prop",
+    "side": 0.4,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "But there's a twist. Your body sees the ink as an invader, and sends in the clean up crew.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "invader",
+     "target": "cast:mac"
+    }
+   ],
+   "actors": [
+    {
+     "id": "mac",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "march",
+     "face": "determined",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:mac",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Intruder. Prepare to be eaten.",
+   "speaker": "mac",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "mac",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "point",
+     "face": "angry",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:mac",
+    "side": -0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Big immune cells called macrophages gobble up the ink. But the pieces are too big to break down.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "big",
+     "target": "cast:mac"
+    }
+   ],
+   "actors": [
+    {
+     "id": "mac",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "confused",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "inky",
+     "x": -1.5,
+     "z": 3.0,
+     "action": "idle",
+     "face": "scared",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "group",
+    "side": 0.0,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "So they just... hold it. Forever. Like a kid who can't swallow his broccoli.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "hold",
+     "target": "cast:mac"
+    }
+   ],
+   "actors": [
+    {
+     "id": "mac",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "sad",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:mac",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Your tattoo is literally millions of stuffed immune cells, sitting still.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "glow",
+    "on_word": "stuffed"
+   },
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": -0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "And here's the wildest part. When those cells die, the ink is released...",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "explode",
+    "on_word": "released"
+   },
+   "fx": [
+    {
+     "kind": "bang",
+     "on_word": "released",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": -0.4,
+    "push": 0.5,
+    "roll": -4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Then a fresh macrophage swallows the exact same ink, in the exact same spot.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "intact",
+    "on_word": "fresh"
+   },
+   "fx": [],
+   "actors": [
+    {
+     "id": "mac",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "happy",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:mac",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Scientists proved this in mice in twenty eighteen. It's a relay race, and the ink never drops.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "stars",
+     "on_word": "relay",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "aerial",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Luckily, that's why tattoos last. Unluckily, it's also why removal is so hard.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "inky",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "happy",
+     "facing": 1,
+     "face2": "shocked",
+     "face2_on_word": "removal"
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:inky",
+    "side": -0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Lasers shatter the ink into tiny bits small enough to carry away. It takes many sessions.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "glow",
+    "on_word": "shatter"
+   },
+   "fx": [
+    {
+     "kind": "flash",
+     "on_word": "Lasers",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "insert",
+    "target": "prop",
+    "side": 0.4,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "So maybe don't get your ex's name.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "name",
+     "target": "cast:inky"
+    }
+   ],
+   "actors": [
+    {
+     "id": "inky",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "shocked",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:inky",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "It says Brenda. I don't know a Brenda.",
+   "speaker": "inky",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "Brenda",
+     "target": "cast:inky"
+    }
+   ],
+   "actors": [
+    {
+     "id": "inky",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "confused",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:inky",
+    "side": -0.2,
+    "push": 0.5,
+    "roll": 4.0,
+    "glide": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "Why Tattoos Don't Wash Off Your Skin",
+  "description": "Your outer skin replaces itself constantly, so tattoo ink goes deeper. Then immune cells swallow it, and when they die, new ones swallow the same ink in the same spot. A relay race that never ends.\n\nSources:\nhttps://en.wikipedia.org/wiki/Tattoo\nhttps://doi.org/10.1084/jem.20171608\nhttps://en.wikipedia.org/wiki/Tattoo_removal\n\n#tattoo #science #biology #shorts",
+  "tags": [
+   "how tattoos work",
+   "why tattoos are permanent",
+   "tattoo ink",
+   "macrophages",
+   "tattoo removal",
+   "skin science",
+   "biology explained",
+   "how it works",
+   "immune system",
+   "science shorts"
+  ]
+ },
+ "queue_topic": "How tattoo ink stays trapped in your skin forever while your skin cells constantly die and replace themselves."
+}
