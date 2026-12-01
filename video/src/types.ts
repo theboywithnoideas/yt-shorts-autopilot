@@ -39,6 +39,7 @@ export interface Plan {
   extras?: CastMember[];
   armies?: import('./three/Army').ArmySpec[]; town?: boolean;
   captions?: Caption[];
+  backdrops?: Record<string, { file: string; fog: string; sky?: string }>;  // painted AI horizons by '<setting>_<light>' (public/ path) + matching fog colour
   talk?: [string, number, number][]; amp?: number[];  // lip-sync: [speaker id, from frame, to frame], voice loudness per frame
   seed: number; fps: number; durationInFrames: number; width: number; height: number;
   setting: Setting; light: Light;

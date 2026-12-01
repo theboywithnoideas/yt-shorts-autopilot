@@ -209,8 +209,29 @@ def talk_track(story, voice, run_dir, fps):
     return segs, [round(float(min(1, x)), 2) for x in rms]
 
 
+def attach_backdrops(plan):
+    """Painted AI horizons from assets/backdrops for every setting/light the video uses (BACKDROPS=0 turns off)."""
+    if os.environ.get("BACKDROPS", "0") != "1": return {}  # experimental until the painted set is reviewed
+    import shutil
+    from PIL import Image
+    src = pathlib.Path(VIDEO_DIR).parent / "assets" / "backdrops"; dst = pathlib.Path(VIDEO_DIR) / "public" / "backdrops"
+    keys = {f"{sh.get('setting') or plan['setting']}_{sh.get('light') or plan['light']}" for sh in plan["shots"]}
+    out = {}
+    for k in sorted(keys):
+        f = src / f"{k}.jpg"
+        if not f.exists(): continue
+        dst.mkdir(parents=True, exist_ok=True); shutil.copy(f, dst / f.name)
+        im = Image.open(f).convert("RGB"); w, h = im.size
+        r, g, b = im.crop((0, int(h * 0.92), w, h)).resize((1, 1), Image.BOX).getpixel((0, 0))
+        tr, tg, tb = im.crop((0, 0, w, max(1, int(h * 0.04)))).resize((1, 1), Image.BOX).getpixel((0, 0))
+        out[k] = {"file": f"backdrops/{f.name}", "fog": f"#{r:02x}{g:02x}{b:02x}", "sky": f"#{tr:02x}{tg:02x}{tb:02x}"}
+    if out: log("maker: painted backdrops", list(out))
+    return out
+
+
 def run(story, voice, run_dir):
     plan = build_plan(story, voice)
+    plan["backdrops"] = attach_backdrops(plan)
     try:
         plan["talk"], plan["amp"] = talk_track(story, voice, run_dir, plan["fps"])
     except Exception as e:

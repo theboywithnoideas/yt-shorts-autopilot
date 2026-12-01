@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import * as THREE from 'three';
-import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, useCurrentFrame, useVideoConfig, staticFile, delayRender, continueRender } from 'remotion';
 import { ThreeCanvas } from '@remotion/three';
 import { useThree } from '@react-three/fiber';
 import type { Plan, Shot, ActorInShot, CastMember, PropState, Action } from './types';
@@ -153,6 +153,28 @@ function talkAt(plan: Plan, f: number) {
   return { id: seg[0], open: Math.min(1, Math.max(0, (a - 0.12) * 1.6)) };
 }
 
+// Painted AI backdrop: a far cylinder around the camera showing the distant horizon + sky (mirrored twice around).
+const bdCache = new Map<string, THREE.Texture>();
+const Backdrop: React.FC<{ file: string; at: THREE.Vector3 }> = ({ file, at }) => {
+  const [tex, setTex] = React.useState<THREE.Texture | null>(bdCache.get(file) ?? null);
+  const [handle] = React.useState(() => (bdCache.has(file) ? null : delayRender('backdrop ' + file)));
+  React.useEffect(() => {
+    if (tex) return;
+    new THREE.TextureLoader().load(staticFile(file), (t) => {
+      t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.MirroredRepeatWrapping; t.repeat.set(4, 1); t.anisotropy = 8;
+      bdCache.set(file, t); setTex(t); if (handle !== null) continueRender(handle);
+    }, undefined, () => { if (handle !== null) continueRender(handle); });
+  }, []);
+  if (!tex) return null;
+  const R = 420, img = tex.image as HTMLImageElement, H = (Math.PI * R / 2) / ((img.width || 2048) / (img.height || 750));
+  return (
+    <mesh position={[at.x, H * 0.1, at.z]}>
+      <cylinderGeometry args={[R, R, H, 64, 1, true]} />
+      <meshBasicMaterial map={tex} side={THREE.BackSide} fog={false} toneMapped={false} />
+    </mesh>
+  );
+};
+
 const Actor3D: React.FC<{ an: ActorNow; f: number; cam: Cam; tint: THREE.Color; ink: number; resY: number }> = ({ an, f, cam, tint, ink, resY }) => {
   const camYaw = Math.atan2(cam.pos.x - an.pos.x, cam.pos.z - an.pos.z);
   const moving = !!SPEED[an.action];
@@ -231,7 +253,8 @@ const Scene: React.FC<{ plan: Plan; f: number }> = ({ plan, f }) => {
   const naval = pk === 'ship' || pk === 'boat';
   const tall = ['tower', 'clock_tower', 'lighthouse', 'statue', 'windmill', 'rocket', 'giant_tree'].includes(pk);
   const prop = { x: plan.prop.x ?? 0, z: plan.prop.z ?? (naval && water ? -8 : tall ? -3 : 0), h: propDef.h * ps, w: propDef.w * ps };
-  const sky = useMemo(() => skyMat(L.skyTop, L.skyHor), [L.skyTop, L.skyHor]);
+  const bd = plan.backdrops?.[`${setting}_${light}`];
+  const sky = useMemo(() => skyMat(bd?.sky ?? L.skyTop, bd?.sky ?? L.skyHor), [L.skyTop, L.skyHor, bd?.sky]);  // painting's own sky colour above it
   const c = camAt(plan, idx, f, prop);
   const pc = camera as THREE.PerspectiveCamera;
   pc.position.copy(c.pos); pc.fov = c.fov; pc.near = 0.1; pc.far = 900;
@@ -239,7 +262,7 @@ const Scene: React.FC<{ plan: Plan; f: number }> = ({ plan, f }) => {
   const up = V(0, 1, 0).applyAxisAngle(fwd, c.roll);
   pc.up.copy(up); pc.lookAt(c.look); pc.updateProjectionMatrix();
   { const far = shot.camera.type === 'aerial' || shot.camera.type === 'top' ? 3.5 : plan.armies?.length ? 1.8 : 1;
-    scene.fog = new THREE.Fog(L.skyHor, L.fogNear * far, L.fogFar * far); }
+    scene.fog = bd ? new THREE.Fog(bd.fog, 40 * far, 270 * far) : new THREE.Fog(L.skyHor, L.fogNear * far, L.fogFar * far); }
   scene.background = new THREE.Color(L.skyHor);
 
   const az = Math.atan2(c.pos.x - c.look.x, c.pos.z - c.look.z);
@@ -304,6 +327,7 @@ const Scene: React.FC<{ plan: Plan; f: number }> = ({ plan, f }) => {
   return (
     <>
       <mesh material={sky}><sphereGeometry args={[600, 32, 16]} /></mesh>
+      {bd ? <Backdrop file={bd.file} at={c.pos} /> : null}
       {world.stars || light === 'night' ? <Stars seed={plan.seed} /> : null}
       <hemisphereLight args={[L.amb, L.hemiG, L.ambI]} />
       <directionalLight position={sunPos} target-position={[c.look.x, 0, c.look.z]} color={L.sun} intensity={L.sunI} castShadow
