@@ -12,6 +12,10 @@ def tts(text, ref, speed, temp):
             with urllib.request.urlopen(req, timeout=180) as r: return r.read()
         except urllib.error.HTTPError as e:
             print("HTTP", e.code, e.read()[:200]); time.sleep(6 * (k + 1))
+import subprocess
+if TAKES == 0:  # words only: reuse the takes already on the fish-samples branch
+    subprocess.run(["git", "fetch", "-q", "origin", "fish-samples"], check=True)
+    subprocess.run(["git", "--work-tree=samples", "checkout", "FETCH_HEAD", "--", "."], check=True)
 for k in range(TAKES):
     for i, (who, emo, text) in enumerate(spec["lines"]):
         tagged = text if k == 0 else (f"({emo}) {text}" if k == 1 else f"[{emo}] {text}")

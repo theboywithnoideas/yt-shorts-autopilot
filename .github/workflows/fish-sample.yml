@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q faster-whisper
+      - run: pip install -q faster-whisper && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
         if: inputs.script == 'voice_takes.py'
       - run: pip install -q yt-dlp opencv-python-headless numpy && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
         if: inputs.script == 'ref_study.py'
