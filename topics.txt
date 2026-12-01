@@ -1,5 +1,4 @@
 # Topic queue: one per line, top first. The idea agent uses these before inventing its own. Lines starting with # are ignored.
-In this town, everyone is born with a digital clock on their wrist showing the exact second they will tell their biggest lie.
 How a nuclear submarine makes breathable oxygen and fresh water while trapped underwater for months.
 What if a zombie invasion started inside a massive cruise ship in the middle of the Pacific Ocean?
 ClownPierce and an army of Minecraft PvP sweats vs. a 1940s WWII armored tank division.
@@ -49,3 +48,4 @@ What if the floor of the entire Earth turned into quicksand for 24 hours?
 A Minecraft Steve with full inventory weight vs. Superman in a pure strength battle.
 How your brain deletes useless memories while you sleep to make room for tomorrow.
 How to survive if you woke up stranded in the middle of the Amazon rainforest with only a backpack.
+In this town, everyone is born with a digital clock on their wrist showing the exact second they will tell their biggest lie.
