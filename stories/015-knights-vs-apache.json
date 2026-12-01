@@ -1,0 +1,601 @@
+{
+ "topic": "100 medieval knights vs one modern attack helicopter",
+ "facts": [
+  {
+   "claim": "The AH-64 Apache carries a 30 mm chain gun with up to 1,200 rounds, plus missiles",
+   "source": "https://en.wikipedia.org/wiki/Boeing_AH-64_Apache"
+  },
+  {
+   "claim": "The M230 chain gun fires about 625 rounds per minute",
+   "source": "https://en.wikipedia.org/wiki/M230_chain_gun"
+  },
+  {
+   "claim": "A medieval longbow had a range of roughly 200 to 300 metres",
+   "source": "https://en.wikipedia.org/wiki/English_longbow"
+  },
+  {
+   "claim": "Parts of the Apache are armoured to resist hits from 23 mm rounds",
+   "source": "https://en.wikipedia.org/wiki/Boeing_AH-64_Apache"
+  }
+ ],
+ "setting": "castle",
+ "light": "day",
+ "prop": {
+  "kind": "balloon",
+  "color": "#5a6b3a",
+  "color2": "#2a2d35"
+ },
+ "cast": [
+  {
+   "id": "sir",
+   "shirt": "#c0c8d0",
+   "pants": "#8a8f9a",
+   "hair": "#c9a36a",
+   "hat": "helmet",
+   "hatColor": "#c0c8d0",
+   "height": 1.8,
+   "beard": true,
+   "voice": "bm_george",
+   "skin": "#f4efe6",
+   "glasses": false,
+   "dress": false
+  },
+  {
+   "id": "pilot",
+   "shirt": "#6b7a45",
+   "pants": "#4a5530",
+   "hair": "#3a2a1e",
+   "hat": "helmet",
+   "hatColor": "#3a3f2a",
+   "height": 1.7,
+   "glasses": true,
+   "voice": "am_michael",
+   "skin": "#f4efe6",
+   "beard": false,
+   "dress": false
+  },
+  {
+   "id": "squire",
+   "shirt": "#d9534f",
+   "pants": "#5b4a3a",
+   "hair": "#6b4a2e",
+   "hat": "bowler",
+   "hatColor": "#5b4a3a",
+   "height": 1.4,
+   "voice": "am_echo",
+   "skin": "#f4efe6",
+   "beard": false,
+   "glasses": false,
+   "dress": false
+  }
+ ],
+ "beats": [
+  {
+   "text": "One hundred medieval knights versus one modern attack helicopter. Who wins?",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 12,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "flash",
+     "on_word": "wins",
+     "target": ""
+    }
+   ],
+   "actors": [
+    {
+     "id": "sir",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "determined",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "squire",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "scared",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "low",
+    "target": "group",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "A flying beast! Charge!",
+   "speaker": "sir",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "Charge",
+     "target": "cast:sir"
+    }
+   ],
+   "actors": [
+    {
+     "id": "sir",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "angry",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:sir",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Problem one. Knights charge on horses. Helicopters don't touch the ground.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 10,
+   "prop_state": {
+    "state": "launch",
+    "on_word": "ground"
+   },
+   "fx": [],
+   "actors": [
+    {
+     "id": "sir",
+     "x": -2.0,
+     "z": 3.0,
+     "action": "run",
+     "face": "determined",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Problem two. The helicopter's gun has twelve hundred rounds and fires over six hundred a minute.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "spin",
+    "on_word": "fires"
+   },
+   "fx": [
+    {
+     "kind": "bang",
+     "on_word": "fires",
+     "target": ""
+    },
+    {
+     "kind": "shake",
+     "on_word": "fires",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": -0.4,
+    "push": 0.5,
+    "roll": -4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Hey guys. Any of you have, like, a missile?",
+   "speaker": "pilot",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "pilot",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:pilot",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "The knights' best long range weapon is a longbow, good for a couple hundred metres.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "squire",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "determined",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:squire",
+    "side": -0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Arrows do reach it, then bounce right off armour built to stop cannon shells.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "wobble",
+    "on_word": "bounce"
+   },
+   "fx": [
+    {
+     "kind": "stars",
+     "on_word": "bounce",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "insert",
+    "target": "prop",
+    "side": 0.4,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Did it... say ouch?",
+   "speaker": "squire",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "ouch",
+     "target": "cast:squire"
+    }
+   ],
+   "actors": [
+    {
+     "id": "squire",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "confused",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:squire",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "So the knights do the smartest medieval thing. Run inside the castle.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 10,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "lines",
+     "on_word": "Run",
+     "target": "cast:sir"
+    }
+   ],
+   "actors": [
+    {
+     "id": "sir",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "run",
+     "face": "scared",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "squire",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "run",
+     "face": "scared",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "group",
+    "side": -0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Luckily, stone walls are thick. Unluckily, the helicopter also has missiles.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "glow",
+    "on_word": "missiles"
+   },
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "missiles",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "But helicopters have one weakness. Fuel. After a few hours, it has to fly home.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "weakness",
+     "target": "cast:sir"
+    }
+   ],
+   "actors": [
+    {
+     "id": "sir",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "think",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:sir",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Low fuel. Heading back to base.",
+   "speaker": "pilot",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "pilot",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "sad",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:pilot",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "The knights cheer! Victory! The beast has fled!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "golden",
+   "crowd": 12,
+   "prop_state": {
+    "state": "launch",
+    "on_word": "fled"
+   },
+   "fx": [
+    {
+     "kind": "hearts",
+     "on_word": "Victory",
+     "target": "cast:sir"
+    }
+   ],
+   "actors": [
+    {
+     "id": "sir",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "squire",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "jump",
+     "face": "laughing",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "group",
+    "side": 0.0,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Then the next morning, it comes back. With a friend.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "day",
+   "crowd": 0,
+   "prop_state": {
+    "state": "intact",
+    "on_word": "back"
+   },
+   "fx": [
+    {
+     "kind": "shake",
+     "on_word": "friend",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.5,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Sire? I would like to go back to the dark ages.",
+   "speaker": "squire",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "dark",
+     "target": "cast:squire"
+    }
+   ],
+   "actors": [
+    {
+     "id": "squire",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "scared",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:squire",
+    "side": 0.2,
+    "push": 0.5,
+    "roll": 0.0,
+    "glide": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "100 Knights vs 1 Attack Helicopter",
+  "description": "A longbow reaches a couple hundred metres. An attack helicopter carries 1,200 cannon rounds and armour built to shrug off far worse than arrows. The knights' only real hope? It eventually runs out of fuel.\n\nSources:\nhttps://en.wikipedia.org/wiki/Boeing_AH-64_Apache\nhttps://en.wikipedia.org/wiki/M230_chain_gun\nhttps://en.wikipedia.org/wiki/English_longbow\n\n#versus #knights #history #shorts",
+  "tags": [
+   "knights vs helicopter",
+   "who would win",
+   "100 knights",
+   "apache helicopter",
+   "medieval vs modern",
+   "versus battle",
+   "longbow range",
+   "history vs modern",
+   "military facts",
+   "cartoon battle"
+  ]
+ },
+ "queue_topic": "100 Medieval Knights vs. 1 modern Apache attack helicopter."
+}

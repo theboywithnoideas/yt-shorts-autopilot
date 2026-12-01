@@ -1,0 +1,563 @@
+{
+ "topic": "The town where your shadow moves on its own and judges your choices",
+ "facts": [
+  {
+   "claim": "In a famous experiment, a picture of eyes above a coffee honesty box made people pay nearly three times more",
+   "source": "https://en.wikipedia.org/wiki/Watching-eye_effect"
+  },
+  {
+   "claim": "People tend to behave more honestly and generously when they feel watched",
+   "source": "https://en.wikipedia.org/wiki/Hawthorne_effect"
+  },
+  {
+   "claim": "Shadows are longest at sunrise and sunset, and shortest around midday",
+   "source": "https://en.wikipedia.org/wiki/Shadow"
+  }
+ ],
+ "setting": "town",
+ "light": "golden",
+ "prop": {
+  "kind": "clock_tower",
+  "color": "#e8dcc0",
+  "color2": "#5a4a7a"
+ },
+ "cast": [
+  {
+   "id": "ned",
+   "shirt": "#3fb6c8",
+   "pants": "#3b3346",
+   "hair": "#6b4a2e",
+   "hat": "cap",
+   "hatColor": "#e04848",
+   "height": 1.7,
+   "voice": "am_eric",
+   "skin": "#f4efe6",
+   "beard": false,
+   "glasses": false,
+   "dress": false
+  },
+  {
+   "id": "shade",
+   "skin": "#2a2a33",
+   "shirt": "#1d1d24",
+   "pants": "#1d1d24",
+   "hair": "#111111",
+   "hat": "cap",
+   "hatColor": "#1d1d24",
+   "height": 1.7,
+   "voice": "bm_lewis",
+   "beard": false,
+   "glasses": false,
+   "dress": false
+  }
+ ],
+ "beats": [
+  {
+   "text": "In this town, everybody's shadow moves on its own. And it judges every choice you make.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "glow",
+    "on_word": "judges"
+   },
+   "fx": [],
+   "actors": [
+    {
+     "id": "ned",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "neutral",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "shade",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Really? Another donut?",
+   "speaker": "shade",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "donut",
+     "target": "cast:shade"
+    }
+   ],
+   "actors": [
+    {
+     "id": "shade",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "smug",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:shade",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Ned's shadow follows him everywhere. Arms crossed. Tapping its foot.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "ned",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "walk",
+     "face": "sad",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "shade",
+     "x": 0.5,
+     "z": 3.0,
+     "action": "walk",
+     "face": "angry",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "group",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Sounds silly, but scientists found something weird about being watched.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "weird",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "medium",
+    "target": "prop",
+    "side": -0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "An office put a picture of eyes above a coffee money box. Just a picture!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "insert",
+    "target": "prop",
+    "side": 0.4,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "People paid almost three times more. For fake eyes!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "three",
+     "target": "cast:ned"
+    }
+   ],
+   "actors": [
+    {
+     "id": "ned",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "shocked",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "group",
+    "side": 0.0,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "So you can guess how honest this town is.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 12,
+   "prop_state": null,
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "aerial",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Nobody lies. Nobody litters. Nobody takes the last slice of pizza.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 8,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "ned",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "sad",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "shade",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "group",
+    "side": -0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "I just want ONE slice!",
+   "speaker": "ned",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "slice",
+     "target": "cast:ned"
+    }
+   ],
+   "actors": [
+    {
+     "id": "ned",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "panic",
+     "face": "angry",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:ned",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Absolutely not.",
+   "speaker": "shade",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "shade",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "angry",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:shade",
+    "side": -0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Luckily, Ned knows something about shadows. At noon, they're at their shortest.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "day",
+   "crowd": 0,
+   "prop_state": {
+    "state": "spin",
+    "on_word": "noon"
+   },
+   "fx": [],
+   "actors": [
+    {
+     "id": "ned",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "think",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Stand under the midday sun, and your shadow shrinks into a tiny puddle at your feet.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "day",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "hearts",
+     "on_word": "puddle",
+     "target": "cast:ned"
+    }
+   ],
+   "actors": [
+    {
+     "id": "ned",
+     "x": 0.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:ned",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Can't see. Can't judge. Pizza time!",
+   "speaker": "ned",
+   "setting": null,
+   "light": "day",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "ned",
+     "x": 0.0,
+     "z": 3.0,
+     "action": "jump",
+     "face": "laughing",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:ned",
+    "side": -0.3,
+    "push": 0.5,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Unluckily, the sun goes down at six. And shadows get really long at sunset.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "sunset",
+     "target": "cast:ned"
+    }
+   ],
+   "actors": [
+    {
+     "id": "ned",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "scared",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "shade",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "angry",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "group",
+    "side": 0.0,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "We need to talk about the pizza.",
+   "speaker": "shade",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "shake",
+     "on_word": "pizza",
+     "target": ""
+    }
+   ],
+   "actors": [
+    {
+     "id": "shade",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "angry",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "low",
+    "target": "cast:shade",
+    "side": 0.3,
+    "push": 0.5,
+    "roll": -4.0,
+    "glide": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "The Town Where Your Shadow Judges You",
+  "description": "Your shadow follows you everywhere, arms crossed. Weirdly, real experiments show that just a picture of eyes makes people almost three times more honest.\n\nSources:\nhttps://en.wikipedia.org/wiki/Watching-eye_effect\nhttps://en.wikipedia.org/wiki/Shadow\n\n#inthistown #psychology #story #shorts",
+  "tags": [
+   "in this town",
+   "watching eyes effect",
+   "psychology facts",
+   "shadow story",
+   "weird town",
+   "moral choices",
+   "short story",
+   "cartoon story",
+   "being watched",
+   "honesty experiment"
+  ]
+ },
+ "queue_topic": "In this town, every resident is assigned a shadow that moves independently and judges their moral choices."
+}

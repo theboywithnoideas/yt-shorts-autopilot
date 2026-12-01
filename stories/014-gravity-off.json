@@ -1,0 +1,580 @@
+{
+ "topic": "What would happen if gravity switched off for five seconds",
+ "facts": [
+  {
+   "claim": "Earth's surface at the equator moves at about 465 metres per second as the planet spins",
+   "source": "https://en.wikipedia.org/wiki/Earth%27s_rotation"
+  },
+  {
+   "claim": "Objects keep moving in a straight line unless a force acts on them (Newton's first law)",
+   "source": "https://en.wikipedia.org/wiki/Newton%27s_laws_of_motion"
+  },
+  {
+   "claim": "Gravity holds the atmosphere down; air at sea level presses with about 101 kilopascals",
+   "source": "https://en.wikipedia.org/wiki/Atmospheric_pressure"
+  }
+ ],
+ "setting": "countryside",
+ "light": "day",
+ "prop": {
+  "kind": "car",
+  "color": "#e04848",
+  "color2": "#f4f4f4"
+ },
+ "cast": [
+  {
+   "id": "benny",
+   "shirt": "#ffcc33",
+   "pants": "#3a5a9a",
+   "hair": "#3a2a1e",
+   "hat": "cap",
+   "hatColor": "#38c172",
+   "height": 1.7,
+   "voice": "am_liam",
+   "skin": "#f4efe6",
+   "beard": false,
+   "glasses": false,
+   "dress": false
+  },
+  {
+   "id": "meg",
+   "shirt": "#6b3fa0",
+   "pants": "#2d3350",
+   "hair": "#1d1b22",
+   "hat": "none",
+   "height": 1.6,
+   "dress": true,
+   "glasses": true,
+   "voice": "af_sarah",
+   "skin": "#f4efe6",
+   "hatColor": "#3b3346",
+   "beard": false
+  }
+ ],
+ "beats": [
+  {
+   "text": "What if gravity switched off for just five seconds? Everywhere. All at once.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "wobble",
+    "on_word": "switched"
+   },
+   "fx": [
+    {
+     "kind": "flash",
+     "on_word": "five",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Best five seconds of my life. Let's go!",
+   "speaker": "benny",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "benny",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:benny",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Three, two, one... off.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "launch",
+    "on_word": "off"
+   },
+   "fx": [
+    {
+     "kind": "shake",
+     "on_word": "off",
+     "target": ""
+    }
+   ],
+   "actors": [
+    {
+     "id": "benny",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "jump",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "meg",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "idle",
+     "face": "scared",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "group",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Here's the weird part. You don't shoot into space.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "space",
+     "target": "cast:meg"
+    }
+   ],
+   "actors": [
+    {
+     "id": "meg",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "think",
+     "face": "confused",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:meg",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Earth is spinning, and at the equator you're moving four hundred sixty five metres every second.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "spin",
+    "on_word": "spinning"
+   },
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "aerial",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "With no gravity, you keep going in a straight line, while the round Earth curves away under you.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "benny",
+     "x": 0.0,
+     "z": 2.0,
+     "action": "jump",
+     "face": "laughing",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "low",
+    "target": "group",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": -3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "After five seconds, that's only about forty centimetres off the ground. Basically a big hop.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "hop",
+     "target": "cast:benny"
+    }
+   ],
+   "actors": [
+    {
+     "id": "benny",
+     "x": 0.0,
+     "z": 2.0,
+     "action": "idle",
+     "face": "confused",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:benny",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Forty centimetres? That's it?",
+   "speaker": "benny",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "benny",
+     "x": 0.0,
+     "z": 2.0,
+     "action": "idle",
+     "face": "sad",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:benny",
+    "side": -0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Luckily, the fall back down is tiny. Unluckily, gravity was also holding down something else. The air.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "intact",
+    "on_word": "fall"
+   },
+   "fx": [
+    {
+     "kind": "stars",
+     "on_word": "fall",
+     "target": "cast:benny"
+    }
+   ],
+   "actors": [
+    {
+     "id": "benny",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "fall",
+     "face": "shocked",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Air is pushing on you with the weight of a small car on every square metre.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "car",
+     "target": "cast:meg"
+    }
+   ],
+   "actors": [
+    {
+     "id": "meg",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "idle",
+     "face": "scared",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "insert",
+    "target": "group",
+    "side": 0.4,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Without gravity, it starts rushing upwards. Your ears pop. Hats fly. Water bubbles!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "shake",
+     "on_word": "rushing",
+     "target": ""
+    },
+    {
+     "kind": "splash",
+     "on_word": "Water",
+     "target": ""
+    },
+    {
+     "kind": "exclaim",
+     "on_word": "pop",
+     "target": "cast:meg"
+    }
+   ],
+   "actors": [
+    {
+     "id": "meg",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "panic",
+     "face": "shocked",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "benny",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "panic",
+     "face": "scared",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "low",
+    "target": "group",
+    "side": -0.3,
+    "push": 0.5,
+    "roll": 5.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "My ears! Everything popped!",
+   "speaker": "meg",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "meg",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "shiver",
+     "face": "shocked",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:meg",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Five seconds isn't long enough to lose the air though. Gravity snaps back, and it all settles.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "intact",
+    "on_word": "snaps"
+   },
+   "fx": [
+    {
+     "kind": "dust",
+     "on_word": "settles",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "aerial",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Biggest danger? Being on a trampoline at the time.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "hearts",
+     "on_word": "trampoline",
+     "target": "cast:benny"
+    }
+   ],
+   "actors": [
+    {
+     "id": "benny",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "jump",
+     "face": "laughing",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:benny",
+    "side": -0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Totally worth it.",
+   "speaker": "benny",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "stars",
+     "on_word": "worth",
+     "target": "cast:benny"
+    }
+   ],
+   "actors": [
+    {
+     "id": "benny",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "fall",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:benny",
+    "side": 0.2,
+    "push": 0.5,
+    "roll": 0.0,
+    "glide": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "What If Gravity Turned Off for 5 Seconds?",
+  "description": "You wouldn't fly into space. The spinning Earth would curve away under you by about forty centimetres. The real surprise is what happens to the air that gravity was holding down.\n\nSources:\nhttps://en.wikipedia.org/wiki/Earth%27s_rotation\nhttps://en.wikipedia.org/wiki/Atmospheric_pressure\n\n#whatif #physics #gravity #shorts",
+  "tags": [
+   "what if gravity turned off",
+   "no gravity",
+   "gravity off for 5 seconds",
+   "physics what if",
+   "earth rotation",
+   "atmospheric pressure",
+   "what if",
+   "science explained",
+   "physics shorts",
+   "gravity facts"
+  ]
+ },
+ "queue_topic": "What if gravity turned off for just 5 seconds across the entire planet?"
+}

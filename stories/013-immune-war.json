@@ -1,0 +1,615 @@
+{
+ "topic": "How your immune system hunts and destroys a virus, shown as a war",
+ "facts": [
+  {
+   "claim": "Macrophages are white blood cells that swallow and digest invaders",
+   "source": "https://en.wikipedia.org/wiki/Macrophage"
+  },
+  {
+   "claim": "Viruses hijack your own cells to make copies of themselves",
+   "source": "https://en.wikipedia.org/wiki/Viral_replication"
+  },
+  {
+   "claim": "B cells make antibodies that latch onto viruses; killer T cells destroy infected cells",
+   "source": "https://en.wikipedia.org/wiki/Adaptive_immune_system"
+  },
+  {
+   "claim": "Memory cells let the body respond much faster the second time, which is how vaccines work",
+   "source": "https://en.wikipedia.org/wiki/Memory_B_cell"
+  }
+ ],
+ "setting": "castle",
+ "light": "day",
+ "prop": {
+  "kind": "wall",
+  "color": "#e8b4b4",
+  "color2": "#b05a5a"
+ },
+ "cast": [
+  {
+   "id": "mac",
+   "skin": "#f4efe6",
+   "shirt": "#f4f4f4",
+   "pants": "#d0d0d8",
+   "hair": "#e8e8e8",
+   "hat": "chef",
+   "hatColor": "#f4f4f4",
+   "height": 2.0,
+   "voice": "am_adam",
+   "beard": false,
+   "glasses": false,
+   "dress": false
+  },
+  {
+   "id": "tee",
+   "shirt": "#3a7bd5",
+   "pants": "#2d3350",
+   "hair": "#1d1b22",
+   "hat": "military",
+   "hatColor": "#2d3350",
+   "height": 1.75,
+   "dress": true,
+   "voice": "bf_emma",
+   "skin": "#f4efe6",
+   "beard": false,
+   "glasses": false
+  },
+  {
+   "id": "vix",
+   "skin": "#8ac74a",
+   "shirt": "#5a9a2a",
+   "pants": "#3a6a1a",
+   "hair": "#3a6a1a",
+   "hat": "crown",
+   "hatColor": "#c83ad5",
+   "height": 1.3,
+   "voice": "am_echo",
+   "beard": false,
+   "glasses": false,
+   "dress": false
+  }
+ ],
+ "beats": [
+  {
+   "text": "Right now, inside your body, there's a war going on. And you're winning!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "glow",
+    "on_word": "war"
+   },
+   "fx": [
+    {
+     "kind": "flash",
+     "on_word": "war",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "A virus sneaks in. Tiny, spiky, and very rude.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "rude",
+     "target": "cast:vix"
+    }
+   ],
+   "actors": [
+    {
+     "id": "vix",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "walk",
+     "face": "smug",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:vix",
+    "side": -0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Nice body. I'll take it!",
+   "speaker": "vix",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "vix",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "laughing",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:vix",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": -3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "A virus can't copy itself, so it breaks into your cells and turns them into virus factories.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "wobble",
+    "on_word": "breaks"
+   },
+   "fx": [
+    {
+     "kind": "shake",
+     "on_word": "factories",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "insert",
+    "target": "prop",
+    "side": 0.4,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "First on the scene? The macrophage. A giant cell that literally eats invaders.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "eats",
+     "target": "cast:mac"
+    }
+   ],
+   "actors": [
+    {
+     "id": "mac",
+     "x": -2.0,
+     "z": 3.0,
+     "action": "march",
+     "face": "determined",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "low",
+    "target": "cast:mac",
+    "side": 0.3,
+    "push": 0.5,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Chomp. Delicious.",
+   "speaker": "mac",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "hearts",
+     "on_word": "Delicious",
+     "target": "cast:mac"
+    }
+   ],
+   "actors": [
+    {
+     "id": "mac",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:mac",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "But there are too many. So it waves around virus pieces like a wanted poster.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 8,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "mac",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "determined",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "vix",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "group",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Then your body raises the temperature. That's a fever, and viruses hate the heat.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "fever",
+     "target": "cast:vix"
+    },
+    {
+     "kind": "smoke",
+     "on_word": "heat",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": -0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Meanwhile, B cells build antibodies. Tiny sticky tags that glue onto the virus.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "stars",
+     "on_word": "glue",
+     "target": "cast:vix"
+    }
+   ],
+   "actors": [
+    {
+     "id": "vix",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "shiver",
+     "face": "scared",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "insert",
+    "target": "group",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Hey! I'm stuck!",
+   "speaker": "vix",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "stuck",
+     "target": "cast:vix"
+    }
+   ],
+   "actors": [
+    {
+     "id": "vix",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "panic",
+     "face": "scared",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:vix",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "And the killer T cells destroy any cell that's been turned into a factory.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": {
+    "state": "explode",
+    "on_word": "destroy"
+   },
+   "fx": [
+    {
+     "kind": "bang",
+     "on_word": "destroy",
+     "target": ""
+    },
+    {
+     "kind": "shake",
+     "on_word": "destroy",
+     "target": ""
+    }
+   ],
+   "actors": [
+    {
+     "id": "tee",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "march",
+     "face": "angry",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "low",
+    "target": "cast:tee",
+    "side": -0.3,
+    "push": 0.5,
+    "roll": -3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Target eliminated.",
+   "speaker": "tee",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "tee",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:tee",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Luckily, the first time takes your body about a week or two to win.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "day",
+   "crowd": 0,
+   "prop_state": {
+    "state": "intact",
+    "on_word": "first"
+   },
+   "fx": [],
+   "actors": [
+    {
+     "id": "mac",
+     "x": -2.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "tee",
+     "x": 0.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "group",
+    "side": 0.0,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Unluckily for the virus, your body keeps memory cells. A wanted poster that never comes down.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "day",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "vix",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "walk",
+     "face": "sad",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Next time it shows up, the army is waiting at the door. That's exactly how vaccines work.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "day",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "waiting",
+     "target": "cast:vix"
+    }
+   ],
+   "actors": [
+    {
+     "id": "mac",
+     "x": -2.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "tee",
+     "x": 0.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "determined",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "vix",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "shocked",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "low",
+    "target": "group",
+    "side": 0.2,
+    "push": 0.5,
+    "roll": 4.0,
+    "glide": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "How Your Body Hunts Down a Virus",
+  "description": "Giant cells that eat invaders, sticky antibody tags, killer T cells and a fever to cook the enemy. And your body keeps a wanted poster forever, which is exactly how vaccines work.\n\nSources:\nhttps://en.wikipedia.org/wiki/Macrophage\nhttps://en.wikipedia.org/wiki/Adaptive_immune_system\nhttps://en.wikipedia.org/wiki/Memory_B_cell\n\n#immunesystem #science #biology #shorts",
+  "tags": [
+   "how the immune system works",
+   "immune system war",
+   "white blood cells",
+   "antibodies",
+   "t cells",
+   "macrophage",
+   "how vaccines work",
+   "biology explained",
+   "virus vs body",
+   "science shorts"
+  ]
+ },
+ "queue_topic": "How an immune system hunts down and destroys a virus in real time (visualized like a sci-fi war)."
+}
