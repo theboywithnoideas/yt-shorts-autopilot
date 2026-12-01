@@ -23,7 +23,9 @@ jobs:
           DIGITAL_MAKER_API_KEY: ${{ secrets.DIGITAL_MAKER_API_KEY }}
       - name: Push samples
         if: always()
+        env:
+          B: ${{ inputs.script == 'ref_study.py' && 'ref-study' || 'fish-samples' }}
         run: |
           ls samples/* || exit 0
-          cd samples && git init -q -b fish-samples && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm samples
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" fish-samples
+          cd samples && git init -q -b $B && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm samples
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" $B
