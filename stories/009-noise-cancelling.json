@@ -1,0 +1,543 @@
+{
+ "topic": "How noise-cancelling headphones erase sound with more sound",
+ "facts": [
+  {
+   "claim": "Active noise cancelling uses microphones to measure noise and a speaker to play an inverted (anti-phase) copy",
+   "source": "https://en.wikipedia.org/wiki/Active_noise_control"
+  },
+  {
+   "claim": "When a wave meets its exact opposite, they cancel out (destructive interference)",
+   "source": "https://en.wikipedia.org/wiki/Wave_interference"
+  },
+  {
+   "claim": "Noise cancelling works best on steady low-frequency sounds like engine hum, and worse on sudden or high-pitched sounds",
+   "source": "https://en.wikipedia.org/wiki/Noise-cancelling_headphones"
+  },
+  {
+   "claim": "Noise-cancelling headsets were first developed for pilots",
+   "source": "https://en.wikipedia.org/wiki/Noise-cancelling_headphones"
+  }
+ ],
+ "setting": "town",
+ "light": "day",
+ "prop": {
+  "kind": "machine",
+  "color": "#e0b040",
+  "color2": "#4a4a5a"
+ },
+ "cast": [
+  {
+   "id": "max",
+   "shirt": "#3a7bd5",
+   "pants": "#2d3350",
+   "hair": "#1d1b22",
+   "hat": "cap",
+   "hatColor": "#e04848",
+   "height": 1.7,
+   "glasses": true,
+   "voice": "am_eric",
+   "skin": "#f4efe6",
+   "beard": false,
+   "dress": false
+  },
+  {
+   "id": "nora",
+   "shirt": "#e04848",
+   "pants": "#3b3346",
+   "hair": "#f2c14e",
+   "hat": "none",
+   "height": 1.6,
+   "dress": true,
+   "voice": "bf_emma",
+   "skin": "#f4efe6",
+   "hatColor": "#3b3346",
+   "beard": false,
+   "glasses": false
+  }
+ ],
+ "beats": [
+  {
+   "text": "Noise cancelling headphones don't block sound. They delete it... by making more sound!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "wobble",
+    "on_word": "delete"
+   },
+   "fx": [
+    {
+     "kind": "shake",
+     "on_word": "delete",
+     "target": ""
+    },
+    {
+     "kind": "exclaim",
+     "on_word": "more",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "That makes zero sense.",
+   "speaker": "nora",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "zero",
+     "target": "cast:nora"
+    }
+   ],
+   "actors": [
+    {
+     "id": "nora",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "idle",
+     "face": "confused",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:nora",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Sound is just air being pushed and pulled, in waves, like ripples in a pond.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "spin",
+    "on_word": "waves"
+   },
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Tiny microphones on the outside listen to the noise coming at you.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "lines",
+     "on_word": "listen",
+     "target": "cast:max"
+    }
+   ],
+   "actors": [
+    {
+     "id": "max",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "think",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:max",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Then a chip makes the exact opposite wave. Where the noise pushes, it pulls.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "glow",
+    "on_word": "opposite"
+   },
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "insert",
+    "target": "prop",
+    "side": -0.4,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "A push plus a pull equals... nothing. Silence!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "flash",
+     "on_word": "Silence",
+     "target": ""
+    },
+    {
+     "kind": "hearts",
+     "on_word": "Silence",
+     "target": "cast:max"
+    }
+   ],
+   "actors": [
+    {
+     "id": "max",
+     "x": -1.5,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "nora",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "idle",
+     "face": "shocked",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "group",
+    "side": 0.0,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "It's like two kids on a seesaw. Same weight, opposite sides. Nobody moves.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "max",
+     "x": -2.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "nora",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "happy",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "group",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "And it does this thousands of times every second.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "spin",
+    "on_word": "thousands"
+   },
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.4,
+    "push": 0.5,
+    "roll": -3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "So I can't hear the drill anymore?",
+   "speaker": "nora",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "nora",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "idle",
+     "face": "happy",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:nora",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Luckily, it's amazing at steady, low sounds. Engines, fans, that humming drill.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "intact",
+    "on_word": "steady"
+   },
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "medium",
+    "target": "prop",
+    "side": -0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "That's why the idea was first used for pilots stuck next to roaring engines.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "aerial",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Unluckily, sudden sounds are too fast and random to copy. Like voices.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "voices",
+     "target": "cast:max"
+    }
+   ],
+   "actors": [
+    {
+     "id": "max",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "sad",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:max",
+    "side": -0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Max! Dinner's ready! Max!",
+   "speaker": "nora",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "ready",
+     "target": "cast:nora"
+    }
+   ],
+   "actors": [
+    {
+     "id": "nora",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "angry",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:nora",
+    "side": -0.3,
+    "push": 0.5,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Sorry, can't hear you. Noise cancelling!",
+   "speaker": "max",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "max",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:max",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Which is the real reason people buy them.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "zzz",
+     "on_word": "reason",
+     "target": "cast:max"
+    }
+   ],
+   "actors": [
+    {
+     "id": "max",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "nora",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "idle",
+     "face": "angry",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "group",
+    "side": 0.0,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "How Headphones Delete Sound With More Sound",
+  "description": "Noise-cancelling headphones listen to the noise, make the exact opposite wave, and the two cancel out. That's why engine hum vanishes but your name being shouted doesn't.\n\nSources:\nhttps://en.wikipedia.org/wiki/Active_noise_control\nhttps://en.wikipedia.org/wiki/Noise-cancelling_headphones\n\n#howitworks #science #headphones #shorts",
+  "tags": [
+   "how noise cancelling works",
+   "noise cancelling headphones",
+   "active noise control",
+   "destructive interference",
+   "sound waves",
+   "physics explained",
+   "how it works",
+   "anc headphones",
+   "science shorts",
+   "tech explained"
+  ]
+ },
+ "queue_topic": "How noise-canceling headphones actually erase sound waves before they hit your eardrum."
+}

@@ -1,0 +1,541 @@
+{
+ "topic": "The town where groceries cost memories instead of money",
+ "facts": [
+  {
+   "claim": "Ebbinghaus's forgetting curve shows people forget much of new information within a day unless they review it",
+   "source": "https://en.wikipedia.org/wiki/Forgetting_curve"
+  },
+  {
+   "claim": "After surgery removed parts of his hippocampus, patient Henry Molaison could no longer form new long-term memories",
+   "source": "https://en.wikipedia.org/wiki/Henry_Molaison"
+  },
+  {
+   "claim": "Memories are reconstructed each time they are recalled, which is why they change over time",
+   "source": "https://en.wikipedia.org/wiki/Reconsolidation"
+  }
+ ],
+ "setting": "town",
+ "light": "golden",
+ "prop": {
+  "kind": "crates",
+  "color": "#c98a4a",
+  "color2": "#e04848"
+ },
+ "cast": [
+  {
+   "id": "grocer",
+   "shirt": "#f4f4f4",
+   "pants": "#3b3346",
+   "hair": "#3a2a1e",
+   "hat": "chef",
+   "hatColor": "#f4f4f4",
+   "height": 1.75,
+   "beard": true,
+   "voice": "am_echo",
+   "skin": "#f4efe6",
+   "glasses": false,
+   "dress": false
+  },
+  {
+   "id": "bert",
+   "shirt": "#8a8a8a",
+   "pants": "#5b4a3a",
+   "hair": "#b0b0b0",
+   "hat": "beanie",
+   "hatColor": "#5a5a7a",
+   "height": 1.7,
+   "voice": "bm_daniel",
+   "skin": "#f4efe6",
+   "beard": false,
+   "glasses": false,
+   "dress": false
+  },
+  {
+   "id": "lulu",
+   "shirt": "#ffcc33",
+   "pants": "#6b3fa0",
+   "hair": "#c4572e",
+   "hat": "none",
+   "height": 1.3,
+   "dress": true,
+   "voice": "af_nicole",
+   "skin": "#f4efe6",
+   "hatColor": "#3b3346",
+   "beard": false,
+   "glasses": false
+  }
+ ],
+ "beats": [
+  {
+   "text": "In this town, you don't pay for groceries with money. You pay with memories!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "glow",
+    "on_word": "memories"
+   },
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "memories",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Bread? That'll be your tenth birthday, please.",
+   "speaker": "grocer",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "grocer",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:grocer",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Small stuff is cheap. A boring Tuesday buys you milk.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "hearts",
+     "on_word": "milk",
+     "target": "cast:lulu"
+    }
+   ],
+   "actors": [
+    {
+     "id": "lulu",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "happy",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:lulu",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Here's the real science. Your brain already deletes most of a boring day by tomorrow.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "science",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": -0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Scientists call it the forgetting curve. So paying with Tuesdays? Basically free!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "grocer",
+     "x": -2.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "lulu",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "jump",
+     "face": "laughing",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "group",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "But the poorest man in town is Bert. He's spent almost everything.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "everything",
+     "target": "cast:bert"
+    }
+   ],
+   "actors": [
+    {
+     "id": "bert",
+     "x": 0.0,
+     "z": 3.0,
+     "action": "walk",
+     "face": "sad",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:bert",
+    "side": -0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Hello! Do I... live here?",
+   "speaker": "bert",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "live",
+     "target": "cast:bert"
+    }
+   ],
+   "actors": [
+    {
+     "id": "bert",
+     "x": 0.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "confused",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:bert",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": -3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Real brains can lose memories too. One famous patient couldn't make new ones after brain surgery.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "wobble",
+    "on_word": "lose"
+   },
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "insert",
+    "target": "prop",
+    "side": 0.4,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "He'd meet the same doctors for years, and every time it felt like the first time.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "bert",
+     "x": 0.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "neutral",
+     "facing": 1,
+     "face2": "confused",
+     "face2_on_word": "first"
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:bert",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Mister Bert, why don't you just stop buying stuff?",
+   "speaker": "lulu",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "stop",
+     "target": "cast:lulu"
+    }
+   ],
+   "actors": [
+    {
+     "id": "lulu",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "point",
+     "face": "confused",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:lulu",
+    "side": -0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Luckily, Bert has one memory left. Buying bread yesterday.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "hearts",
+     "on_word": "bread",
+     "target": "cast:bert"
+    }
+   ],
+   "actors": [
+    {
+     "id": "bert",
+     "x": 0.0,
+     "z": 3.0,
+     "action": "think",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:bert",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Unluckily, that's exactly what he pays with.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "spin",
+    "on_word": "pays"
+   },
+   "fx": [],
+   "actors": [
+    {
+     "id": "grocer",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:grocer",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "One bread, please! I don't think I've ever been here before!",
+   "speaker": "bert",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "bert",
+     "x": 0.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "grocer",
+     "x": -2.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "group",
+    "side": 0.0,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "So every morning, Bert buys bread with the memory of buying bread.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "day",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "aerial",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Which makes him the poorest man in town, and the only one who never runs out of bread.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "day",
+   "crowd": 0,
+   "prop_state": {
+    "state": "grow",
+    "on_word": "bread"
+   },
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "The Town Where Groceries Cost Memories",
+  "description": "A boring Tuesday buys you milk, and your brain was going to delete it anyway. The forgetting curve is real, and so is the patient who couldn't form new memories for decades.\n\nSources:\nhttps://en.wikipedia.org/wiki/Forgetting_curve\nhttps://en.wikipedia.org/wiki/Henry_Molaison\n\n#inthistown #memory #brain #shorts",
+  "tags": [
+   "in this town",
+   "pay with memories",
+   "forgetting curve",
+   "memory science",
+   "brain facts",
+   "psychology",
+   "short story",
+   "cartoon story",
+   "weird town",
+   "memory loss"
+  ]
+ },
+ "queue_topic": "In this town, you pay for groceries using memories instead of money—and the poorest people have completely forgotten who they are."
+}

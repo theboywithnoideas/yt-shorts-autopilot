@@ -1,0 +1,556 @@
+{
+ "topic": "What if a zombie virus infected insects instead of humans",
+ "facts": [
+  {
+   "claim": "Scientists estimate about 10 quintillion insects are alive at any time",
+   "source": "https://www.si.edu/spotlight/buginfo/bugnos"
+  },
+  {
+   "claim": "The Ophiocordyceps fungus takes over ants, makes them climb and lock their jaws onto a leaf, then grows out of them",
+   "source": "https://en.wikipedia.org/wiki/Ophiocordyceps_unilateralis"
+  },
+  {
+   "claim": "Animal pollinators like bees are needed for about three quarters of the world's crop types",
+   "source": "https://en.wikipedia.org/wiki/Pollinator"
+  }
+ ],
+ "setting": "countryside",
+ "light": "day",
+ "prop": {
+  "kind": "giant_tree",
+  "color": "#4f9a4a",
+  "color2": "#7a5232"
+ },
+ "cast": [
+  {
+   "id": "farmer",
+   "shirt": "#d9534f",
+   "pants": "#3a5a9a",
+   "hair": "#c9a36a",
+   "hat": "cowboy",
+   "hatColor": "#b5864a",
+   "height": 1.8,
+   "beard": true,
+   "voice": "am_liam",
+   "skin": "#f4efe6",
+   "glasses": false,
+   "dress": false
+  },
+  {
+   "id": "doc",
+   "shirt": "#f4f4f4",
+   "pants": "#2d3350",
+   "hair": "#1d1b22",
+   "hat": "bun",
+   "hatColor": "#1d1b22",
+   "height": 1.6,
+   "dress": true,
+   "glasses": true,
+   "voice": "af_sarah",
+   "skin": "#f4efe6",
+   "beard": false
+  }
+ ],
+ "beats": [
+  {
+   "text": "What if the zombie virus skipped humans... and infected every insect on Earth instead?",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "wobble",
+    "on_word": "insect"
+   },
+   "fx": [
+    {
+     "kind": "shake",
+     "on_word": "insect",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Ha! Bugs? I'll just use a fly swatter.",
+   "speaker": "farmer",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "farmer",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:farmer",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Bad news. There are about ten quintillion insects alive right now.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "quintillion",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "aerial",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "That's over a billion bugs for every single person. Bring a bigger swatter.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "swatter",
+     "target": "cast:farmer"
+    }
+   ],
+   "actors": [
+    {
+     "id": "farmer",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": 1,
+     "face2": "shocked",
+     "face2_on_word": "billion"
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:farmer",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Here's the creepy part. Zombie insects are already real!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "real",
+     "target": "cast:doc"
+    }
+   ],
+   "actors": [
+    {
+     "id": "doc",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "point",
+     "face": "determined",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:doc",
+    "side": -0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "A fungus infects ants, makes them climb up high, bite a leaf, and never let go.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "glow",
+    "on_word": "fungus"
+   },
+   "fx": [],
+   "actors": [
+    {
+     "id": "doc",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "neutral",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": -0.4,
+    "push": 0.5,
+    "roll": -4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Then it grows right out of their heads to rain spores on the ants below.",
+   "speaker": "doc",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "smoke",
+     "on_word": "spores",
+     "target": ""
+    }
+   ],
+   "actors": [
+    {
+     "id": "doc",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "idle",
+     "face": "scared",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:doc",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Now imagine that, but for every mosquito, beetle, and wasp. All at once.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "shake",
+     "on_word": "once",
+     "target": ""
+    }
+   ],
+   "actors": [
+    {
+     "id": "farmer",
+     "x": -2.0,
+     "z": 3.0,
+     "action": "panic",
+     "face": "scared",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "doc",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "run",
+     "face": "scared",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "group",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Luckily, zombie bugs only want other bugs. Humans are safe!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "hearts",
+     "on_word": "safe",
+     "target": "cast:farmer"
+    }
+   ],
+   "actors": [
+    {
+     "id": "farmer",
+     "x": -1.5,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "doc",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "idle",
+     "face": "happy",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "group",
+    "side": 0.0,
+    "push": 0.2,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Unluckily, bees pollinate a huge chunk of the crops we eat.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "crops",
+     "target": "cast:farmer"
+    }
+   ],
+   "actors": [
+    {
+     "id": "farmer",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "shocked",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:farmer",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "If the bees go zombie, they stop visiting flowers. No pollen, no apples, no almonds.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "sink",
+    "on_word": "stop"
+   },
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": -0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "So no apple pie?!",
+   "speaker": "farmer",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "pie",
+     "target": "cast:farmer"
+    }
+   ],
+   "actors": [
+    {
+     "id": "farmer",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "fall",
+     "face": "sad",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:farmer",
+    "side": -0.3,
+    "push": 0.5,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Farmers would be painting pollen onto flowers by hand, one by one.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "hand",
+     "target": "cast:farmer"
+    }
+   ],
+   "actors": [
+    {
+     "id": "farmer",
+     "x": 0.0,
+     "z": 3.0,
+     "action": "think",
+     "face": "sad",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:farmer",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "So the zombie apocalypse wouldn't end with a bite. It would end with an empty grocery store.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "collapse",
+    "on_word": "empty"
+   },
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "aerial",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Okay. Maybe the fly swatter isn't enough.",
+   "speaker": "farmer",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "farmer",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "sad",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:farmer",
+    "side": 0.2,
+    "push": 0.5,
+    "roll": 0.0,
+    "glide": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "What If Zombies Were Bugs Instead of People?",
+  "description": "Ten quintillion insects, and zombie ants already exist in real life thanks to a mind-controlling fungus. The scary part isn't the bites, it's what happens to food when the bees stop working.\n\nSources:\nhttps://www.si.edu/spotlight/buginfo/bugnos\nhttps://en.wikipedia.org/wiki/Ophiocordyceps_unilateralis\nhttps://en.wikipedia.org/wiki/Pollinator\n\n#whatif #zombies #insects #shorts",
+  "tags": [
+   "what if zombie insects",
+   "zombie ants",
+   "cordyceps",
+   "zombie fungus",
+   "how many insects",
+   "bees pollination",
+   "what if",
+   "science what if",
+   "zombie apocalypse",
+   "insect facts"
+  ]
+ },
+ "queue_topic": "What if the zombie virus infected insects instead of humans?"
+}

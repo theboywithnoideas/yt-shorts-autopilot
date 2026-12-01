@@ -1,0 +1,556 @@
+{
+ "topic": "How to survive if all electricity on Earth switched off forever",
+ "facts": [
+  {
+   "claim": "Your heartbeat and nerves run on electrical signals",
+   "source": "https://en.wikipedia.org/wiki/Electrical_conduction_system_of_the_heart"
+  },
+  {
+   "claim": "Refrigerated food is safe for about 4 hours without power if the door stays closed",
+   "source": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/food-safety-during-power-outage"
+  },
+  {
+   "claim": "City water systems rely on electric pumps to keep water flowing to taps",
+   "source": "https://en.wikipedia.org/wiki/Water_supply"
+  }
+ ],
+ "setting": "coast",
+ "light": "day",
+ "prop": {
+  "kind": "lighthouse",
+  "color": "#f4f4f4",
+  "color2": "#d9534f"
+ },
+ "cast": [
+  {
+   "id": "dave",
+   "shirt": "#38c172",
+   "pants": "#3a5a9a",
+   "hair": "#6b4a2e",
+   "hat": "cap",
+   "hatColor": "#3a7bd5",
+   "height": 1.75,
+   "voice": "am_adam",
+   "skin": "#f4efe6",
+   "beard": false,
+   "glasses": false,
+   "dress": false
+  },
+  {
+   "id": "gran",
+   "shirt": "#a86bd5",
+   "pants": "#5b4a3a",
+   "hair": "#e8e8e8",
+   "hat": "bun",
+   "hatColor": "#e8e8e8",
+   "height": 1.5,
+   "dress": true,
+   "glasses": true,
+   "voice": "bf_isabella",
+   "skin": "#f4efe6",
+   "beard": false
+  }
+ ],
+ "beats": [
+  {
+   "text": "Ten seconds from now, every bit of electricity on Earth switches off forever. How do you survive?",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "glow",
+    "on_word": "electricity"
+   },
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "survive",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Easy. Candles, snacks, board games.",
+   "speaker": "dave",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "dave",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:dave",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Bad news, Dave. Your heart runs on electricity.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "intact",
+    "on_word": "Bad"
+   },
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "heart",
+     "target": "cast:dave"
+    }
+   ],
+   "actors": [
+    {
+     "id": "dave",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": 1,
+     "face2": "shocked",
+     "face2_on_word": "heart"
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:dave",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Every heartbeat starts as a tiny electric spark. Your nerves talk with electric signals too.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "nerves",
+     "target": "cast:dave"
+    }
+   ],
+   "actors": [
+    {
+     "id": "dave",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "scared",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:dave",
+    "side": -0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "So if it's really all electricity... the game ends in ten seconds.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "night",
+   "crowd": 0,
+   "prop_state": {
+    "state": "intact",
+    "on_word": "ends"
+   },
+   "fx": [
+    {
+     "kind": "shake",
+     "on_word": "ends",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": -0.4,
+    "push": 0.5,
+    "roll": -5.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Okay, okay. Let's say bodies get a free pass.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "day",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "dave",
+     "x": -1.5,
+     "z": 3.0,
+     "action": "idle",
+     "face": "confused",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "gran",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "group",
+    "side": 0.0,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "First to go? The lights. The lighthouse goes dark.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "night",
+   "crowd": 0,
+   "prop_state": {
+    "state": "intact",
+    "on_word": "dark"
+   },
+   "fx": [
+    {
+     "kind": "flash",
+     "on_word": "lights",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Next, your fridge. Cold food is only safe for about four hours.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "night",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "fridge",
+     "target": "cast:dave"
+    }
+   ],
+   "actors": [
+    {
+     "id": "dave",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "think",
+     "face": "sad",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:dave",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Then the taps. City water needs electric pumps, so it slowly stops flowing.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "night",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "splash",
+     "on_word": "taps",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "insert",
+    "target": "prop",
+    "side": -0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "No phone, no internet, no Wi-Fi?!",
+   "speaker": "dave",
+   "setting": null,
+   "light": "night",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "Wi-Fi",
+     "target": "cast:dave"
+    }
+   ],
+   "actors": [
+    {
+     "id": "dave",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "panic",
+     "face": "scared",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:dave",
+    "side": -0.3,
+    "push": 0.5,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Calm down, sweetie. We lived like this for thousands of years.",
+   "speaker": "gran",
+   "setting": null,
+   "light": "night",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "gran",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:gran",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Luckily, survival skills don't need power. Fire, fresh water, food you can grow.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "smoke",
+     "on_word": "Fire",
+     "target": ""
+    }
+   ],
+   "actors": [
+    {
+     "id": "gran",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "point",
+     "face": "happy",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:gran",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Move near a river, salt or dry your food, and make friends with someone who owns chickens.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "dave",
+     "x": -2.0,
+     "z": 3.0,
+     "action": "walk",
+     "face": "determined",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "gran",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "walk",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "group",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Unluckily, the person who knows all that is Gran.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "gran",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:gran",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "And Gran says you still have to do the dishes.",
+   "speaker": "gran",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "dishes",
+     "target": "cast:gran"
+    }
+   ],
+   "actors": [
+    {
+     "id": "gran",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "point",
+     "face": "laughing",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:gran",
+    "side": 0.2,
+    "push": 0.5,
+    "roll": 0.0,
+    "glide": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "How to Survive If Electricity Disappeared",
+  "description": "Fridges, taps and phones go first, but the real twist is that your own heartbeat is electrical. Cold food stays safe for only about four hours, and city water needs electric pumps.\n\nSources:\nhttps://en.wikipedia.org/wiki/Electrical_conduction_system_of_the_heart\nhttps://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/food-safety-during-power-outage\n\n#survival #whatif #science #shorts",
+  "tags": [
+   "what if electricity stopped",
+   "survival scenario",
+   "no electricity",
+   "power outage",
+   "how to survive",
+   "heart electricity",
+   "what if",
+   "survival tips",
+   "science what if",
+   "blackout forever"
+  ]
+ },
+ "queue_topic": "How to survive if all electricity on Earth permanently shut off in the next 10 seconds."
+}
