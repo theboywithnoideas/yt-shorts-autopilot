@@ -253,7 +253,7 @@ const Scene: React.FC<{ plan: Plan; f: number }> = ({ plan, f }) => {
       if (plan.cast[0]?.style === 'blocky') Object.assign(ms[ms.length - 1], {
         style: 'blocky', outfit: (['plain', 'stripes', 'trim', 'jacket', 'twotone', 'plaid'] as const)[Math.floor(r() * 6)],
         shirt2: ['#2b2b6e', '#e8e8e8', '#1d1d24', '#c9d3e0', '#f3c623'][Math.floor(r() * 5)],
-        hairStyle: (['messy', 'swoop', 'long', 'slick'] as const)[Math.floor(r() * 4)], hat: (['none', 'none', 'none', 'cap', 'hood'] as const)[Math.floor(r() * 5)],
+        hairStyle: (['messy', 'swoop', 'long', 'slick', 'spiky', 'curly'] as const)[Math.floor(r() * 6)], hat: (['none', 'none', 'none', 'cap', 'hood'] as const)[Math.floor(r() * 5)],
         pants: ['#2b2f3a', '#3f5f8a', '#5a4a3a', '#1d1d24'][Math.floor(r() * 4)], height: 1.6 + r() * 0.2 });
       arr.push({ id, x: (i % 7 - 3) * 1.3 + (r() - 0.5) * 0.5, z: -2.5 - Math.floor(i / 7) * 1.6 - r() * 0.4, action: 'idle', face: 'neutral' });
     }

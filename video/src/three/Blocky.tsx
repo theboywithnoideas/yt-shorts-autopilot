@@ -5,7 +5,7 @@ import { geo, toonMat, outlineMat, outfitMat, Outfit } from './toon';
 import { drawDecalFace } from './draw';
 import type { Action, CastMember, Face } from '../types';
 
-const Blk: React.FC<{ p: [number, number, number]; s: [number, number, number]; c: string; ink: number; resY: number; sh?: 'box' | 'cyl' | 'cone' | 'head' | 'hemi' | 'sphere'; r?: [number, number, number]; mat?: THREE.Material }> =
+const Blk: React.FC<{ p: [number, number, number]; s: [number, number, number]; c: string; ink: number; resY: number; sh?: 'box' | 'cyl' | 'cone' | 'head' | 'hemi' | 'sphere' | 'pyr'; r?: [number, number, number]; mat?: THREE.Material }> =
   ({ p, s, c, ink, resY, sh = 'box', r = [0, 0, 0], mat }) => {
     const g = geo(sh);
     return (
@@ -47,7 +47,7 @@ export const BlockyActor: React.FC<{ m: CastMember; t: number; action: Action; f
     const { legX, armX, armZ, bob, lean, jitter } = pose(action, t);
     const hipY = legH, shY = legH + torsoH, head = U * 1.15;
     const legCol = m.dress ? m.shirt : m.pants;
-    const hairOn = (m.hat === 'none' || m.hat === 'bun') && m.hairStyle !== 'bald';
+    const hairOn = (m.hat === 'none' || m.hat === 'bun') && (m.hairStyle as string) !== 'bald';
     const outfit: Outfit = m.outfit ?? (m.shirt2 ? 'stripes' : 'plain');
     const acc = m.shirt2 ?? '#2b2b55';
     return (
@@ -83,46 +83,49 @@ export const BlockyActor: React.FC<{ m: CastMember; t: number; action: Action; f
     );
   };
 
-// Hair styles: a rounded cap over the top/back of the head plus style pieces. Fixed per character.
+// Hair styles: a rounded mop over the top/back of the head plus chunky strands. Fixed per character.
+// Each strand sits on a ring around the head (angle a, 0 = front) and points by tilt (0 up, PI/2 outward, PI down) and sway (sideways).
+type HairStyle = 'messy' | 'swoop' | 'long' | 'slick' | 'spiky' | 'curly' | 'bald';
 const Hair: React.FC<{ m: CastMember; head: number; ink: number; resY: number }> = ({ m, head, ink, resY }) => {
   let seed = 0; for (const ch of m.id) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
   const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
-  const style = m.hairStyle ?? 'messy', c = m.hair, h = head;
-  const B = (p: [number, number, number], sc: [number, number, number], r: [number, number, number] = [0, 0, 0], sh: any = 'box') =>
-    <Blk p={p} s={sc} r={r} c={c} ink={ink} resY={resY} sh={sh} />;
-  const pieces: React.ReactNode[] = [];
-  pieces.push(<group key="cap">{B([0, h * 0.27, -h * 0.06], [h * 1.3, h * 0.66, h * 1.16], [0, 0, 0], 'hemi')}</group>);
-  pieces.push(<group key="back">{B([0, -h * 0.05, -h * 0.4], [h * 1.24, h * 0.8, h * 0.32], [0, 0, 0], 'head')}</group>);
+  const style = (m.hairStyle ?? 'messy') as HairStyle, c = m.hair, h = head;
+  const B = (k: string, p: [number, number, number], sc: [number, number, number], r: [number, number, number] = [0, 0, 0], sh: any = 'box') =>
+    <Blk key={k} p={p} s={sc} r={r} c={c} ink={ink} resY={resY} sh={sh} />;
+  const out: React.ReactNode[] = [];
+  const mopH = style === 'slick' ? 0.62 : style === 'curly' ? 0.95 : 0.82, mopW = style === 'curly' ? 1.5 : style === 'slick' ? 1.3 : 1.38;
+  out.push(B('mop', [0, h * 0.27, -h * 0.07], [h * mopW, h * mopH, h * (mopW - 0.1)], [0, 0, 0], 'hemi'));
+  if (style !== 'slick') out.push(B('back', [0, -h * 0.02, -h * 0.42], [h * 1.28, h * 0.9, h * 0.4], [0, 0, 0], 'head'));
+  const strand = (k: string, a: number, y: number, r: number, len: number, wid: number, tilt: number, sway: number) => out.push(
+    <group key={k} position={[Math.sin(a) * r, y, Math.cos(a) * r * 0.95 - h * 0.06]} rotation={[0, a, 0]}>
+      <Blk p={[0, 0, 0]} s={[wid, len, wid * 0.65]} r={[tilt, 0, sway]} c={c} ink={ink} resY={resY} sh="pyr" />
+    </group>);
+  const R = (lo: number, hi: number) => lo + rnd() * (hi - lo);
   if (style === 'messy') {
-    pieces.length = 0;  // fuller volume: big rounded mop + chunky strands that fall outward and down
-    pieces.push(<group key="mop">{B([0, h * 0.26, -h * 0.08], [h * 1.42, h * 0.86, h * 1.3], [0, 0, 0], 'hemi')}</group>);
-    pieces.push(<group key="back">{B([0, -h * 0.02, -h * 0.42], [h * 1.3, h * 0.9, h * 0.4], [0, 0, 0], 'head')}</group>);
-    for (let i = 0; i < 18; i++) {
-      const a = (i / 18) * Math.PI * 2 + (rnd() - 0.5) * 0.25;           // around the head
-      const front = Math.cos(a) > 0.55;
-      const y = front ? h * (0.3 + rnd() * 0.08) : h * (0.22 + rnd() * 0.35);
-      const rr = h * (front ? 0.5 : 0.62);
-      const x = Math.sin(a) * rr, z = Math.cos(a) * rr * 0.95 - h * 0.06;
-      const len = h * (0.45 + rnd() * 0.3), wid = h * (0.26 + rnd() * 0.12);
-      // tip points outward and droops; front strands hang over the forehead
-      const tilt = front ? 2.5 : 1.5 + rnd() * 0.5;
-      pieces.push(<group key={'s' + i} position={[x, y, z]} rotation={[0, a, 0]}>
-        {B([0, 0, 0], [wid, len, wid * 0.7], [tilt, 0, (rnd() - 0.5) * 0.6], 'pyr')}
-      </group>);
-    }
-    for (let i = 0; i < 5; i++) {  // a few strands sticking up on top
-      const a = rnd() * Math.PI * 2, r0 = h * 0.25 * rnd();
-      pieces.push(<group key={'u' + i}>{B([Math.sin(a) * r0, h * 0.62, Math.cos(a) * r0 - h * 0.1], [h * 0.3, h * 0.4, h * 0.22], [-0.5 + rnd() * 0.4, a, (rnd() - 0.5) * 0.9], 'pyr')}</group>);
-    }
+    for (let i = 0; i < 18; i++) { const a = (i / 18) * Math.PI * 2 + R(-0.12, 0.12), front = Math.cos(a) > 0.55;
+      strand('m' + i, a, h * (front ? R(0.42, 0.48) : R(0.25, 0.58)), h * (front ? 0.5 : 0.62), h * (front ? R(0.32, 0.45) : R(0.45, 0.75)), h * R(0.26, 0.38), front ? R(2.2, 2.5) : R(1.4, 1.9), R(-0.35, 0.35)); }
+    for (let i = 0; i < 8; i++) strand('u' + i, rnd() * 6.28, h * R(0.6, 0.7), h * R(0.1, 0.35), h * R(0.4, 0.55), h * 0.32, R(0.4, 1.0), R(-0.5, 0.5));
   }
-  if (style === 'swoop') {
-    pieces.push(<group key="f1">{B([-h * 0.15, h * 0.42, h * 0.42], [h * 0.9, h * 0.25, h * 0.35], [0.5, 0, 0.35])}</group>);
-    pieces.push(<group key="f2">{B([h * 0.3, h * 0.3, h * 0.48], [h * 0.45, h * 0.45, h * 0.12], [0.2, 0, -0.5], 'cone')}</group>);
+  if (style === 'swoop') {  // fringe swept to one side, tidy sides
+    const dir = rnd() > 0.5 ? 1 : -1;
+    for (let i = 0; i < 7; i++) { const a = -0.9 + i * 0.3; strand('f' + i, a, h * R(0.36, 0.44), h * 0.5, h * R(0.6, 0.8), h * R(0.3, 0.38), 2.1, dir * R(0.8, 1.1)); }
+    for (let i = 0; i < 10; i++) { const a = 1.2 + (i / 9) * (Math.PI * 2 - 2.4); strand('s' + i, a, h * R(0.15, 0.4), h * 0.63, h * R(0.4, 0.6), h * R(0.28, 0.36), R(2.4, 2.8), R(-0.2, 0.2)); }
+    for (let i = 0; i < 3; i++) strand('t' + i, R(-0.5, 0.5), h * 0.58, h * 0.25, h * 0.45, h * 0.32, R(0.9, 1.3), dir * 0.5);
   }
-  if (style === 'long') {
-    pieces.push(<group key="l1">{B([0, -h * 0.55, -h * 0.42], [h * 1.2, h * 1.2, h * 0.25])}</group>);
-    for (const s of [-1, 1]) pieces.push(<group key={'ls' + s}>{B([s * h * 0.62, -h * 0.45, -h * 0.05], [h * 0.18, h * 1.3, h * 0.5])}</group>);
+  if (style === 'long') {  // fringe + long strands falling past the shoulders at the sides and back
+    for (let i = 0; i < 6; i++) { const a = -0.75 + i * 0.3; strand('f' + i, a, h * 0.38, h * 0.5, h * R(0.45, 0.6), h * 0.32, 2.75, R(-0.2, 0.2)); }
+    for (let i = 0; i < 14; i++) { const a = 1.05 + (i / 13) * (Math.PI * 2 - 2.1);
+      strand('l' + i, a, h * R(-0.25, 0.05), h * 0.62, h * R(1.2, 1.6), h * R(0.34, 0.44), Math.PI - R(0.05, 0.25), R(-0.15, 0.15)); }
   }
-  if (style === 'slick') pieces.push(<group key="sl">{B([0, h * 0.45, h * 0.1], [h * 1.25, h * 0.2, h * 0.95], [-0.15, 0, 0], 'hemi')}</group>);
-  return <group>{pieces}</group>;
+  if (style === 'slick') {  // combed back: strands lie flat pointing backwards
+    for (let i = 0; i < 9; i++) { const a = -0.9 + i * 0.22; strand('b' + i, a, h * 0.52, h * 0.35, h * R(0.7, 0.9), h * 0.3, -1.25, R(-0.1, 0.1)); }
+  }
+  if (style === 'spiky') {
+    for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2 + R(-0.15, 0.15); strand('k' + i, a, h * R(0.42, 0.55), h * R(0.25, 0.5), h * R(0.55, 0.8), h * 0.3, R(0.35, 0.8), R(-0.2, 0.2)); }
+  }
+  if (style === 'curly') {
+    for (let i = 0; i < 26; i++) { const a = rnd() * Math.PI * 2, y = R(0.0, 0.7), r = h * (0.72 - y * 0.45), sz = h * R(0.3, 0.42);
+      out.push(B('c' + i, [Math.sin(a) * r, h * (0.2 + y * 0.6), Math.cos(a) * r * (Math.cos(a) > 0.4 ? 0.8 : 1) - h * 0.08], [sz, sz, sz], [0, 0, 0], 'sphere')); }
+  }
+  return <group>{out}</group>;
 };
