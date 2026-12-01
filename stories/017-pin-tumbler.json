@@ -1,0 +1,513 @@
+{
+ "topic": "How a pin tumbler lock and key work inside",
+ "facts": [
+  {
+   "claim": "A pin tumbler lock has stacks of key pins and driver pins pushed down by springs",
+   "source": "https://en.wikipedia.org/wiki/Pin_tumbler_lock"
+  },
+  {
+   "claim": "The right key lifts every stack so the gap between pins lines up with the shear line, letting the plug turn",
+   "source": "https://en.wikipedia.org/wiki/Pin_tumbler_lock"
+  },
+  {
+   "claim": "Pin locks date back to ancient Egypt; Linus Yale Jr. developed the modern version in the 1860s",
+   "source": "https://en.wikipedia.org/wiki/Linus_Yale_Jr."
+  },
+  {
+   "claim": "Lock picking works because tiny manufacturing errors let pins be set one at a time",
+   "source": "https://en.wikipedia.org/wiki/Lock_picking"
+  }
+ ],
+ "setting": "town",
+ "light": "day",
+ "prop": {
+  "kind": "machine",
+  "color": "#d4af37",
+  "color2": "#6b5a3a"
+ },
+ "cast": [
+  {
+   "id": "lenny",
+   "shirt": "#3a3f4a",
+   "pants": "#2a2d35",
+   "hair": "#6b4a2e",
+   "hat": "beanie",
+   "hatColor": "#2a2d35",
+   "height": 1.7,
+   "beard": true,
+   "voice": "am_onyx",
+   "skin": "#f4efe6",
+   "glasses": false,
+   "dress": false
+  },
+  {
+   "id": "key",
+   "shirt": "#d4af37",
+   "pants": "#b8962e",
+   "hair": "#d4af37",
+   "hat": "none",
+   "height": 1.4,
+   "voice": "bf_lily",
+   "skin": "#f4efe6",
+   "hatColor": "#3b3346",
+   "beard": false,
+   "glasses": false,
+   "dress": false
+  }
+ ],
+ "beats": [
+  {
+   "text": "You use one every day, and it's basically a tiny puzzle with five secret heights.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "glow",
+    "on_word": "secret"
+   },
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "puzzle",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Inside a normal door lock are little stacks of pins, pushed down by tiny springs.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "wobble",
+    "on_word": "pins"
+   },
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "insert",
+    "target": "prop",
+    "side": 0.4,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Each stack is two pins. A bottom pin and a top pin, cut at different heights.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "lines",
+     "on_word": "heights",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "medium",
+    "target": "prop",
+    "side": -0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Those top pins block the lock from turning. Like a bunch of tiny doorstops.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "block",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Now slide in the right key. Its bumps push every stack up to an exact height.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "spin",
+    "on_word": "slide"
+   },
+   "fx": [],
+   "actors": [
+    {
+     "id": "key",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "walk",
+     "face": "happy",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:key",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Excuse me, coming through!",
+   "speaker": "key",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "key",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "happy",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:key",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "When every gap between the pins lines up perfectly, the lock spins free. Click!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "spin",
+    "on_word": "Click"
+   },
+   "fx": [
+    {
+     "kind": "flash",
+     "on_word": "Click",
+     "target": ""
+    },
+    {
+     "kind": "stars",
+     "on_word": "Click",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "insert",
+    "target": "prop",
+    "side": -0.4,
+    "push": 0.5,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Wrong key? Even one pin too high or too low, and nothing moves.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "Wrong",
+     "target": "cast:lenny"
+    }
+   ],
+   "actors": [
+    {
+     "id": "lenny",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "confused",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:lenny",
+    "side": -0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "People used wooden versions of this in ancient Egypt, four thousand years ago.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "aerial",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "So how do lock pickers do it without the key?",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "pickers",
+     "target": "cast:lenny"
+    }
+   ],
+   "actors": [
+    {
+     "id": "lenny",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "think",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:lenny",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Gentle twist, then lift one pin at a time. Easy.",
+   "speaker": "lenny",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "lenny",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:lenny",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "No lock is perfect. One pin always gets stuck first, so you can set them one by one.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "wobble",
+    "on_word": "stuck"
+   },
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "first",
+     "target": "cast:lenny"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "insert",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": -3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Luckily, Lenny's a pro. Unluckily, he's locked inside his own house.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "lenny",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "sad",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "key",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "laughing",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "group",
+    "side": 0.0,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Took me forty minutes. My key was in my pocket.",
+   "speaker": "lenny",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "pocket",
+     "target": "cast:lenny"
+    }
+   ],
+   "actors": [
+    {
+     "id": "lenny",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "sad",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:lenny",
+    "side": 0.3,
+    "push": 0.5,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Classic.",
+   "speaker": "key",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "key",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:key",
+    "side": -0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "How a Key Actually Opens a Lock",
+  "description": "Every key is a secret code of five heights. Pin stacks push up, and when every gap lines up, the lock turns. Pin locks go back four thousand years to ancient Egypt.\n\nSources:\nhttps://en.wikipedia.org/wiki/Pin_tumbler_lock\nhttps://en.wikipedia.org/wiki/Lock_picking\n\n#howitworks #locks #engineering #shorts",
+  "tags": [
+   "how locks work",
+   "pin tumbler lock",
+   "how keys work",
+   "lock mechanism",
+   "lock picking explained",
+   "how it works",
+   "engineering explained",
+   "door lock",
+   "inside a lock",
+   "mechanical explained"
+  ]
+ },
+ "queue_topic": "How a lock and key work from the inside (the exact mechanics of pin tumblers)."
+}

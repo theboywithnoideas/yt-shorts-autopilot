@@ -1,0 +1,475 @@
+{
+ "topic": "What if the ocean suddenly turned completely transparent",
+ "facts": [
+  {
+   "claim": "The ocean's average depth is about 3,700 metres, and the Mariana Trench is about 11,000 metres deep",
+   "source": "https://en.wikipedia.org/wiki/Ocean"
+  },
+  {
+   "claim": "Sunlight only reaches the top ~200 metres of the ocean; below that it gets dark fast",
+   "source": "https://en.wikipedia.org/wiki/Photic_zone"
+  },
+  {
+   "claim": "Many deep-sea animals use their own light (bioluminescence) to hunt and hide",
+   "source": "https://en.wikipedia.org/wiki/Bioluminescence"
+  }
+ ],
+ "setting": "coast",
+ "light": "day",
+ "prop": {
+  "kind": "boat",
+  "color": "#f4f4f4",
+  "color2": "#e04848"
+ },
+ "cast": [
+  {
+   "id": "sally",
+   "shirt": "#ffcc33",
+   "pants": "#3a7bd5",
+   "hair": "#f2c14e",
+   "hat": "cap",
+   "hatColor": "#e04848",
+   "height": 1.6,
+   "dress": true,
+   "voice": "af_river",
+   "skin": "#f4efe6",
+   "beard": false,
+   "glasses": false
+  },
+  {
+   "id": "sam",
+   "shirt": "#38c172",
+   "pants": "#3b3346",
+   "hair": "#3a2a1e",
+   "hat": "none",
+   "height": 1.75,
+   "glasses": true,
+   "voice": "am_eric",
+   "skin": "#f4efe6",
+   "hatColor": "#3b3346",
+   "beard": false,
+   "dress": false
+  }
+ ],
+ "beats": [
+  {
+   "text": "What if all the ocean on Earth suddenly turned as clear as glass?",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "glow",
+    "on_word": "glass"
+   },
+   "fx": [
+    {
+     "kind": "flash",
+     "on_word": "clear",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Ooh, I could finally see my lost sunglasses!",
+   "speaker": "sally",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "sally",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "happy",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:sally",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "You'd see a lot more than that. The ocean is about four kilometres deep on average.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "four",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "aerial",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Right now, sunlight only reaches the top couple hundred metres. Below that? Total darkness.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": -0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Now it's like looking off the edge of a glass skyscraper. Your boat is floating over a four kilometre drop.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "wobble",
+    "on_word": "drop"
+   },
+   "fx": [
+    {
+     "kind": "shake",
+     "on_word": "drop",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": -0.4,
+    "push": 0.5,
+    "roll": -4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "I would like to go back to land now.",
+   "speaker": "sam",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "land",
+     "target": "cast:sam"
+    }
+   ],
+   "actors": [
+    {
+     "id": "sam",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "shiver",
+     "face": "scared",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:sam",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "And the deep sea creatures? They're built for the dark. Many even make their own light.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "creatures",
+     "target": "cast:sally"
+    }
+   ],
+   "actors": [
+    {
+     "id": "sally",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "shocked",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "group",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Suddenly, they're exposed. Giant squid, anglerfish, all in broad daylight.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "exposed",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "insert",
+    "target": "prop",
+    "side": 0.4,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Predators could spot prey from way further away, so the food chain goes into chaos.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "spin",
+    "on_word": "chaos"
+   },
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Luckily, you'd see whales swimming from your beach towel.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "hearts",
+     "on_word": "whales",
+     "target": "cast:sally"
+    }
+   ],
+   "actors": [
+    {
+     "id": "sally",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "happy",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:sally",
+    "side": -0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Unluckily, you'd also see the sharks. And exactly how close they really were.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "sharks",
+     "target": "cast:sam"
+    }
+   ],
+   "actors": [
+    {
+     "id": "sam",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "scared",
+     "facing": 1,
+     "face2": "shocked",
+     "face2_on_word": "close"
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:sam",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Wait, they were THAT close this whole time?",
+   "speaker": "sam",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "sam",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "panic",
+     "face": "shocked",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:sam",
+    "side": -0.3,
+    "push": 0.5,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "The scariest thing about a clear ocean? Nothing changed. You just finally saw it.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "aerial",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "I'm never swimming again.",
+   "speaker": "sam",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "lines",
+     "on_word": "never",
+     "target": "cast:sam"
+    }
+   ],
+   "actors": [
+    {
+     "id": "sam",
+     "x": -2.0,
+     "z": 3.0,
+     "action": "run",
+     "face": "scared",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "sally",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "laughing",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "group",
+    "side": 0.0,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "What If the Ocean Turned Completely Clear?",
+  "description": "The average ocean is about four kilometres deep, and sunlight only reaches the top couple hundred metres. Make it clear and your boat is floating over a glass cliff, with every shark in full view.\n\nSources:\nhttps://en.wikipedia.org/wiki/Ocean\nhttps://en.wikipedia.org/wiki/Photic_zone\n\n#whatif #ocean #science #shorts",
+  "tags": [
+   "what if the ocean was clear",
+   "transparent ocean",
+   "how deep is the ocean",
+   "deep sea",
+   "photic zone",
+   "mariana trench",
+   "what if",
+   "ocean facts",
+   "thalassophobia",
+   "science what if"
+  ]
+ },
+ "queue_topic": "What if the ocean suddenly turned completely transparent?"
+}

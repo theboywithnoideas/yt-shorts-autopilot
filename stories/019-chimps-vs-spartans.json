@@ -1,0 +1,606 @@
+{
+ "topic": "50,000 angry chimpanzees vs 1,000 elite Spartan warriors",
+ "facts": [
+  {
+   "claim": "Chimpanzee muscle is about 1.35 times as powerful as human muscle, not five times as often claimed",
+   "source": "https://www.pnas.org/doi/10.1073/pnas.1619269114"
+  },
+  {
+   "claim": "Spartan hoplites fought in a tight phalanx with large shields and long spears",
+   "source": "https://en.wikipedia.org/wiki/Phalanx"
+  },
+  {
+   "claim": "At Thermopylae, a small Greek force used a narrow pass to hold off a much larger army",
+   "source": "https://en.wikipedia.org/wiki/Battle_of_Thermopylae"
+  },
+  {
+   "claim": "Chimpanzees are known to throw objects, including feces, at rivals",
+   "source": "https://en.wikipedia.org/wiki/Chimpanzee"
+  }
+ ],
+ "setting": "desert",
+ "light": "golden",
+ "prop": {
+  "kind": "wall",
+  "color": "#c9a36a",
+  "color2": "#8a6a3a"
+ },
+ "cast": [
+  {
+   "id": "leo",
+   "shirt": "#b33a3a",
+   "pants": "#8a6a3a",
+   "hair": "#2a2230",
+   "hat": "helmet",
+   "hatColor": "#c9a33a",
+   "height": 1.8,
+   "beard": true,
+   "voice": "bm_lewis",
+   "skin": "#f4efe6",
+   "glasses": false,
+   "dress": false
+  },
+  {
+   "id": "chip",
+   "skin": "#b08a6a",
+   "shirt": "#4a3a2a",
+   "pants": "#3a2a1a",
+   "hair": "#2a1a10",
+   "hat": "none",
+   "height": 1.4,
+   "voice": "am_echo",
+   "hatColor": "#3b3346",
+   "beard": false,
+   "glasses": false,
+   "dress": false
+  }
+ ],
+ "beats": [
+  {
+   "text": "Fifty thousand angry chimpanzees versus one thousand elite Spartans. Who wins?",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 14,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "flash",
+     "on_word": "wins",
+     "target": ""
+    }
+   ],
+   "actors": [
+    {
+     "id": "leo",
+     "x": -2.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "determined",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "chip",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "jump",
+     "face": "angry",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "low",
+    "target": "group",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Spartans! Tonight we dine on bananas!",
+   "speaker": "leo",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "bananas",
+     "target": "cast:leo"
+    }
+   ],
+   "actors": [
+    {
+     "id": "leo",
+     "x": -2.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "angry",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:leo",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "You've heard chimps are five times stronger than humans. That's a myth.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "myth",
+     "target": "cast:chip"
+    }
+   ],
+   "actors": [
+    {
+     "id": "chip",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": -1,
+     "face2": "confused",
+     "face2_on_word": "myth"
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:chip",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Scientists measured it. A chimp's muscles are about one and a third times stronger. Still scary.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "chip",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "angry",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:chip",
+    "side": -0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Ook! Ook! Get them!",
+   "speaker": "chip",
+   "setting": null,
+   "light": null,
+   "crowd": 10,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "Get",
+     "target": "cast:chip"
+    }
+   ],
+   "actors": [
+    {
+     "id": "chip",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "jump",
+     "face": "angry",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:chip",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "The Spartans lock shields into a phalanx. A wall of bronze and spears.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 8,
+   "prop_state": {
+    "state": "grow",
+    "on_word": "phalanx"
+   },
+   "fx": [
+    {
+     "kind": "shake",
+     "on_word": "lock",
+     "target": ""
+    }
+   ],
+   "actors": [
+    {
+     "id": "leo",
+     "x": -2.0,
+     "z": 3.0,
+     "action": "march",
+     "face": "determined",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": -0.3,
+    "push": 0.5,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "The chimps charge, and the front row bounces right off.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 12,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "bang",
+     "on_word": "bounces",
+     "target": ""
+    },
+    {
+     "kind": "stars",
+     "on_word": "bounces",
+     "target": "cast:chip"
+    }
+   ],
+   "actors": [
+    {
+     "id": "chip",
+     "x": 0.0,
+     "z": 3.0,
+     "action": "fall",
+     "face": "shocked",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "group",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "But fifty to one is a LOT. And chimps can climb.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 12,
+   "prop_state": {
+    "state": "wobble",
+    "on_word": "climb"
+   },
+   "fx": [],
+   "actors": [
+    {
+     "id": "chip",
+     "x": 0.0,
+     "z": 2.0,
+     "action": "jump",
+     "face": "laughing",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "They swarm over the shield wall like it's a jungle gym.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 14,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "dust",
+     "on_word": "swarm",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "aerial",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Fall back! To the narrow pass!",
+   "speaker": "leo",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "pass",
+     "target": "cast:leo"
+    }
+   ],
+   "actors": [
+    {
+     "id": "leo",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "run",
+     "face": "scared",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:leo",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": -3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Luckily, Spartans have done this before. In a narrow pass, numbers stop mattering.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "intact",
+    "on_word": "narrow"
+   },
+   "fx": [],
+   "actors": [
+    {
+     "id": "leo",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": -0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Only a few chimps fit at a time, and a Spartan wall can hold a gap for days.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "leo",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "march",
+     "face": "determined",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "chip",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "idle",
+     "face": "confused",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "low",
+    "target": "group",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Unluckily, chimps have one ranged weapon real armies never planned for.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "weapon",
+     "target": "cast:chip"
+    }
+   ],
+   "actors": [
+    {
+     "id": "chip",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "think",
+     "face": "smug",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:chip",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "They throw poop. And they have really good aim.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "splash",
+     "on_word": "poop",
+     "target": ""
+    },
+    {
+     "kind": "exclaim",
+     "on_word": "aim",
+     "target": "cast:leo"
+    }
+   ],
+   "actors": [
+    {
+     "id": "leo",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "fall",
+     "face": "shocked",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:leo",
+    "side": 0.2,
+    "push": 0.5,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "This... is... disgusting!",
+   "speaker": "leo",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "disgusting",
+     "target": "cast:leo"
+    }
+   ],
+   "actors": [
+    {
+     "id": "leo",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "panic",
+     "face": "angry",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:leo",
+    "side": -0.3,
+    "push": 0.5,
+    "roll": 0.0,
+    "glide": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "50,000 Chimps vs 1,000 Spartans",
+  "description": "Chimps aren't five times stronger than people (that's a myth), but fifty to one is a lot, and they can climb your shield wall. The Spartans' best hope is a narrow pass. The chimps' secret weapon is disgusting.\n\nSources:\nhttps://www.pnas.org/doi/10.1073/pnas.1619269114\nhttps://en.wikipedia.org/wiki/Phalanx\nhttps://en.wikipedia.org/wiki/Battle_of_Thermopylae\n\n#versus #spartans #animals #shorts",
+  "tags": [
+   "chimps vs spartans",
+   "who would win",
+   "chimpanzee strength",
+   "spartan phalanx",
+   "thermopylae",
+   "versus battle",
+   "animals vs humans",
+   "history battle",
+   "chimp myth",
+   "cartoon battle"
+  ]
+ },
+ "queue_topic": "An army of 50,000 angry chimpanzees vs. 1,000 elite Spartan warriors."
+}

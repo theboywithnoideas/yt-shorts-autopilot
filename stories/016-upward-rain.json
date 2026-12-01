@@ -1,0 +1,525 @@
+{
+ "topic": "The town where it rains upward once a year and lost things fly into the clouds",
+ "facts": [
+  {
+   "claim": "Waterspouts and strong updrafts have sucked up fish and frogs and dropped them miles away as 'animal rain'",
+   "source": "https://en.wikipedia.org/wiki/Rain_of_animals"
+  },
+  {
+   "claim": "Thunderstorm updrafts can be strong enough to hold hailstones in the air, sometimes over 160 km/h",
+   "source": "https://en.wikipedia.org/wiki/Hail"
+  },
+  {
+   "claim": "In Yoro, Honduras, people report a 'rain of fish' almost every year",
+   "source": "https://en.wikipedia.org/wiki/Lluvia_de_peces"
+  }
+ ],
+ "setting": "town",
+ "light": "day",
+ "prop": {
+  "kind": "crates",
+  "color": "#c98a4a",
+  "color2": "#3a7bd5"
+ },
+ "cast": [
+  {
+   "id": "mira",
+   "shirt": "#ff6fa8",
+   "pants": "#3a5a9a",
+   "hair": "#1d1b22",
+   "hat": "beanie",
+   "hatColor": "#ffcc33",
+   "height": 1.35,
+   "dress": true,
+   "voice": "af_nova",
+   "skin": "#f4efe6",
+   "beard": false,
+   "glasses": false
+  },
+  {
+   "id": "mayor",
+   "shirt": "#3a7bd5",
+   "pants": "#2a2433",
+   "hair": "#b0b0b0",
+   "hat": "top",
+   "hatColor": "#2a2433",
+   "height": 1.75,
+   "glasses": true,
+   "voice": "bm_daniel",
+   "skin": "#f4efe6",
+   "beard": false,
+   "dress": false
+  }
+ ],
+ "beats": [
+  {
+   "text": "In this town, once a year, it rains upwards. And it takes all your lost stuff with it!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "launch",
+    "on_word": "upwards"
+   },
+   "fx": [
+    {
+     "kind": "splash",
+     "on_word": "rains",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Everyone, hold on to your hats!",
+   "speaker": "mayor",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "hats",
+     "target": "cast:mayor"
+    }
+   ],
+   "actors": [
+    {
+     "id": "mayor",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "scared",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:mayor",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Lost socks, single earrings, that remote you swore was in the couch. Whoosh. Into the clouds.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "lines",
+     "on_word": "Whoosh",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "aerial",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Sounds made up? The sky really does pick things up.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "made",
+     "target": "cast:mira"
+    }
+   ],
+   "actors": [
+    {
+     "id": "mira",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "think",
+     "face": "confused",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:mira",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Storms have sucked up fish and frogs from lakes, then dropped them on towns miles away!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "spin",
+    "on_word": "sucked"
+   },
+   "fx": [
+    {
+     "kind": "splash",
+     "on_word": "dropped",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": -0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "In one town in Honduras, people say it rains fish almost every year.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 6,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "fish",
+     "target": "cast:mira"
+    }
+   ],
+   "actors": [
+    {
+     "id": "mira",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "jump",
+     "face": "shocked",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "mayor",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "shocked",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "group",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Storm updrafts can blow upward faster than a car on the highway. Strong enough to hold up hailstones.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "shake",
+     "on_word": "faster",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.4,
+    "push": 0.5,
+    "roll": -3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "So on Upward Day, Mira stands outside with a list.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "mira",
+     "x": 0.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "determined",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:mira",
+    "side": -0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Bye, old homework. Bye, broccoli I hid under the table!",
+   "speaker": "mira",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "hearts",
+     "on_word": "broccoli",
+     "target": "cast:mira"
+    }
+   ],
+   "actors": [
+    {
+     "id": "mira",
+     "x": 0.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "laughing",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:mira",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Luckily, the clouds take everything you lost. Unluckily, they only take it for a year.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "mira",
+     "x": 0.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "happy",
+     "facing": 1,
+     "face2": "shocked",
+     "face2_on_word": "year"
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "group",
+    "side": 0.0,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Wait... what do you mean, a year?",
+   "speaker": "mira",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "year",
+     "target": "cast:mira"
+    }
+   ],
+   "actors": [
+    {
+     "id": "mira",
+     "x": 0.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "scared",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:mira",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Because what goes up, must come down. Every single thing. On the same day.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": {
+    "state": "collapse",
+    "on_word": "down"
+   },
+   "fx": [
+    {
+     "kind": "bang",
+     "on_word": "down",
+     "target": ""
+    },
+    {
+     "kind": "shake",
+     "on_word": "down",
+     "target": ""
+    },
+    {
+     "kind": "dust",
+     "on_word": "day",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.5,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "My toupee! It's back!",
+   "speaker": "mayor",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "hearts",
+     "on_word": "toupee",
+     "target": "cast:mayor"
+    }
+   ],
+   "actors": [
+    {
+     "id": "mayor",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:mayor",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "And right on top of Mira's plate... one year old broccoli.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "broccoli",
+     "target": "cast:mira"
+    }
+   ],
+   "actors": [
+    {
+     "id": "mira",
+     "x": 0.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "sad",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:mira",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "The Town Where Rain Falls Upward",
+  "description": "Once a year the sky takes everything you lost. Not as crazy as it sounds: storms really have lifted fish and frogs out of lakes and dropped them on towns miles away.\n\nSources:\nhttps://en.wikipedia.org/wiki/Rain_of_animals\nhttps://en.wikipedia.org/wiki/Hail\n\n#inthistown #weather #story #shorts",
+  "tags": [
+   "in this town",
+   "rain upwards",
+   "raining fish",
+   "rain of animals",
+   "weird weather",
+   "storm updraft",
+   "short story",
+   "cartoon story",
+   "lost things",
+   "weird town"
+  ]
+ },
+ "queue_topic": "In this town, it rains upwards once a year, carrying lost objects back into the clouds."
+}
