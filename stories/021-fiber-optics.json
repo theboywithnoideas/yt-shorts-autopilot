@@ -1,0 +1,488 @@
+{
+ "topic": "How undersea fibre optic cables carry the internet with light",
+ "facts": [
+  {
+   "claim": "Almost all intercontinental internet traffic travels through cables on the sea floor, not satellites",
+   "source": "https://en.wikipedia.org/wiki/Submarine_communications_cable"
+  },
+  {
+   "claim": "Light stays inside an optical fibre by total internal reflection, bouncing along the glass",
+   "source": "https://en.wikipedia.org/wiki/Total_internal_reflection"
+  },
+  {
+   "claim": "Light travels through fibre at about two thirds of its speed in a vacuum, roughly 200,000 km per second",
+   "source": "https://en.wikipedia.org/wiki/Optical_fiber"
+  },
+  {
+   "claim": "Deep-sea cables can be about as thin as a garden hose, with thicker armour near shore",
+   "source": "https://en.wikipedia.org/wiki/Submarine_communications_cable"
+  }
+ ],
+ "setting": "coast",
+ "light": "day",
+ "prop": {
+  "kind": "lighthouse",
+  "color": "#f4f4f4",
+  "color2": "#3a7bd5"
+ },
+ "cast": [
+  {
+   "id": "ivy",
+   "shirt": "#ff6fa8",
+   "pants": "#3b3346",
+   "hair": "#1d1b22",
+   "hat": "none",
+   "height": 1.6,
+   "dress": true,
+   "glasses": true,
+   "voice": "af_nicole",
+   "skin": "#f4efe6",
+   "hatColor": "#3b3346",
+   "beard": false
+  },
+  {
+   "id": "gus",
+   "shirt": "#e0b040",
+   "pants": "#3a5a9a",
+   "hair": "#c4572e",
+   "hat": "helmet",
+   "hatColor": "#e0b040",
+   "height": 1.75,
+   "beard": true,
+   "voice": "bm_george",
+   "skin": "#f4efe6",
+   "glasses": false,
+   "dress": false
+  }
+ ],
+ "beats": [
+  {
+   "text": "When you open a video from across the world, it doesn't come from space. It comes from the bottom of the ocean!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "glow",
+    "on_word": "ocean"
+   },
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "ocean",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Wait, the internet is... underwater?",
+   "speaker": "ivy",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "underwater",
+     "target": "cast:ivy"
+    }
+   ],
+   "actors": [
+    {
+     "id": "ivy",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "confused",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:ivy",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Almost all the data between continents runs through cables lying on the sea floor.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "aerial",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Out in the deep, some are about as thick as a garden hose. Crossing entire oceans!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "lines",
+     "on_word": "hose",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "insert",
+    "target": "prop",
+    "side": 0.4,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Inside are glass threads thinner than a hair. And through them, lasers flash on and off.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "glow",
+    "on_word": "lasers"
+   },
+   "fx": [
+    {
+     "kind": "flash",
+     "on_word": "lasers",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "medium",
+    "target": "prop",
+    "side": -0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "On means one. Off means zero. Billions of flashes every second.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "spin",
+    "on_word": "Billions"
+   },
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.5,
+    "roll": -3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "But how does light go around corners?",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "corners",
+     "target": "cast:ivy"
+    }
+   ],
+   "actors": [
+    {
+     "id": "ivy",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "think",
+     "face": "confused",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:ivy",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "It bounces! The glass is built so the light keeps reflecting off the inside walls, like a ball in a pipe.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "gus",
+     "x": -2.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "And it's fast. About two hundred thousand kilometres every second.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "shake",
+     "on_word": "fast",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": -0.4,
+    "push": 0.5,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "That's across the Atlantic in a few hundredths of a second.",
+   "speaker": "gus",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "stars",
+     "on_word": "Atlantic",
+     "target": "cast:gus"
+    }
+   ],
+   "actors": [
+    {
+     "id": "gus",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:gus",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Luckily, these cables are tough. Unluckily, the ocean has teeth.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "gus",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "ivy",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "idle",
+     "face": "scared",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "group",
+    "side": 0.0,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Ship anchors and earthquakes cut them every year, so repair ships fish them up and fix them.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "wobble",
+    "on_word": "cut"
+   },
+   "fx": [
+    {
+     "kind": "bang",
+     "on_word": "cut",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": -0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "One time, a whole country's internet slowed down... because of one anchor.",
+   "speaker": "gus",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "anchor",
+     "target": "cast:gus"
+    }
+   ],
+   "actors": [
+    {
+     "id": "gus",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "sad",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:gus",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "So next time a page loads instantly, thank a laser, a glass hair, and a guy on a boat.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "hearts",
+     "on_word": "laser",
+     "target": "cast:ivy"
+    }
+   ],
+   "actors": [
+    {
+     "id": "ivy",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "happy",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:ivy",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "How the Internet Crosses the Ocean",
+  "description": "Your videos don't come from space. They travel as laser flashes through glass threads on the sea floor, bouncing along the inside of the glass at about 200,000 km per second.\n\nSources:\nhttps://en.wikipedia.org/wiki/Submarine_communications_cable\nhttps://en.wikipedia.org/wiki/Optical_fiber\n\n#internet #howitworks #science #shorts",
+  "tags": [
+   "how the internet works",
+   "undersea cables",
+   "fiber optics",
+   "submarine cable",
+   "total internal reflection",
+   "how it works",
+   "internet explained",
+   "laser data",
+   "tech explained",
+   "science shorts"
+  ]
+ },
+ "queue_topic": "How fiber optic cables shoot lasers across the bottom of the ocean to load a webpage in milliseconds."
+}

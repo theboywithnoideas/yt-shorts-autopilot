@@ -1,0 +1,528 @@
+{
+ "topic": "How general anaesthesia switches off consciousness and back on",
+ "facts": [
+  {
+   "claim": "General anaesthesia causes unconsciousness, no pain and no memory of the procedure",
+   "source": "https://en.wikipedia.org/wiki/General_anaesthesia"
+  },
+  {
+   "claim": "Exactly how anaesthetics cause unconsciousness is still not fully understood; many act on GABA receptors that quiet nerve signalling",
+   "source": "https://en.wikipedia.org/wiki/General_anaesthetic"
+  },
+  {
+   "claim": "The first public demonstration of ether anaesthesia took place in 1846 at Massachusetts General Hospital, in a room now called the Ether Dome",
+   "source": "https://en.wikipedia.org/wiki/Ether_Dome"
+  },
+  {
+   "claim": "Because anaesthesia also relaxes breathing, a machine often breathes for the patient",
+   "source": "https://en.wikipedia.org/wiki/Anesthesia_machine"
+  }
+ ],
+ "setting": "lab",
+ "light": "day",
+ "prop": {
+  "kind": "machine",
+  "color": "#7ab8d6",
+  "color2": "#f4f4f4"
+ },
+ "cast": [
+  {
+   "id": "doc",
+   "shirt": "#4fb0a0",
+   "pants": "#4fb0a0",
+   "hair": "#1d1b22",
+   "hat": "cap",
+   "hatColor": "#4fb0a0",
+   "height": 1.7,
+   "dress": true,
+   "glasses": true,
+   "voice": "af_kore",
+   "skin": "#f4efe6",
+   "beard": false
+  },
+  {
+   "id": "phil",
+   "shirt": "#e8e8f0",
+   "pants": "#c0c8d0",
+   "hair": "#c4572e",
+   "hat": "none",
+   "height": 1.75,
+   "voice": "am_liam",
+   "skin": "#f4efe6",
+   "hatColor": "#3b3346",
+   "beard": false,
+   "glasses": false,
+   "dress": false
+  }
+ ],
+ "beats": [
+  {
+   "text": "Doctors can switch your consciousness off like a light, then switch it back on. And nobody fully knows how!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "glow",
+    "on_word": "switch"
+   },
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "knows",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Count back from ten for me.",
+   "speaker": "doc",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "doc",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "happy",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:doc",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Ten. Nine. Eigh...",
+   "speaker": "phil",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "zzz",
+     "on_word": "Nine",
+     "target": "cast:phil"
+    }
+   ],
+   "actors": [
+    {
+     "id": "phil",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "confused",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:phil",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": -3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Out. Not sleeping. Way deeper. No pain, no dreams, and no memories being saved.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "zzz",
+     "on_word": "deeper",
+     "target": "cast:phil"
+    }
+   ],
+   "actors": [
+    {
+     "id": "phil",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "fall",
+     "face": "neutral",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:phil",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Your brain is a giant chat room. Billions of cells messaging each other non stop.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "spin",
+    "on_word": "chat"
+   },
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": -0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Many anaesthetics boost the brain's own off signal, so the messages go quiet.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "intact",
+    "on_word": "quiet"
+   },
+   "fx": [
+    {
+     "kind": "lines",
+     "on_word": "off",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "insert",
+    "target": "prop",
+    "side": 0.4,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "The cells are fine. They just stop gossiping.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "hearts",
+     "on_word": "gossiping",
+     "target": "cast:doc"
+    }
+   ],
+   "actors": [
+    {
+     "id": "doc",
+     "x": 0.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "smug",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:doc",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "There's one problem. Breathing gets lazy too.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "wobble",
+    "on_word": "lazy"
+   },
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "problem",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "So the doctor's whole job is watching you breathe, and often a machine helps breathe for you.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "doc",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "think",
+     "face": "determined",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "phil",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "fall",
+     "face": "neutral",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "group",
+    "side": 0.0,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Heart rate good. Oxygen good. Still snoring.",
+   "speaker": "doc",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "doc",
+     "x": 1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:doc",
+    "side": -0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Before eighteen forty six, surgery meant a strong drink and something to bite on.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "bite",
+     "target": "prop"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "aerial",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Then a doctor in Boston showed ether could knock patients out. The room is still called the Ether Dome!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": {
+    "state": "glow",
+    "on_word": "ether"
+   },
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Luckily, when the drugs wash out, the brain reboots, good as new.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "day",
+   "crowd": 0,
+   "prop_state": {
+    "state": "intact",
+    "on_word": "reboots"
+   },
+   "fx": [],
+   "actors": [
+    {
+     "id": "phil",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "confused",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:phil",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Unluckily, some people wake up a little loopy.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "stars",
+     "on_word": "loopy",
+     "target": "cast:phil"
+    }
+   ],
+   "actors": [
+    {
+     "id": "phil",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "laughing",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:phil",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Doc... I love you. And I love this chair.",
+   "speaker": "phil",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "hearts",
+     "on_word": "love",
+     "target": "cast:phil"
+    }
+   ],
+   "actors": [
+    {
+     "id": "phil",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "laughing",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:phil",
+    "side": 0.2,
+    "push": 0.5,
+    "roll": 0.0,
+    "glide": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "How Anesthesia Switches Your Brain Off",
+  "description": "Not sleep, something much deeper: no pain, no dreams, no memories saved. Doctors still don't fully know how it works, but they know exactly how to bring you back.\n\nSources:\nhttps://en.wikipedia.org/wiki/General_anaesthesia\nhttps://en.wikipedia.org/wiki/Ether_Dome\n\n#anesthesia #science #brain #shorts",
+  "tags": [
+   "how anesthesia works",
+   "general anesthesia",
+   "anesthesia explained",
+   "brain science",
+   "ether dome",
+   "medical facts",
+   "how it works",
+   "consciousness",
+   "surgery facts",
+   "science shorts"
+  ]
+ },
+ "queue_topic": "How anesthesia temporarily shuts down your consciousness without harming your brain."
+}

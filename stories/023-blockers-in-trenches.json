@@ -1,0 +1,625 @@
+{
+ "topic": "Two block-game legends dropped into the WWI trenches in full magic armour",
+ "facts": [
+  {
+   "claim": "WWI soldiers faced machine guns firing hundreds of rounds a minute across no man's land",
+   "source": "https://en.wikipedia.org/wiki/Trench_warfare"
+  },
+  {
+   "claim": "Trench foot, caused by cold, wet feet for days, was a major problem in WWI trenches",
+   "source": "https://en.wikipedia.org/wiki/Trench_foot"
+  },
+  {
+   "claim": "At Christmas 1914, soldiers on both sides held an unofficial truce, met in no man's land and swapped gifts; some played football",
+   "source": "https://en.wikipedia.org/wiki/Christmas_truce"
+  }
+ ],
+ "setting": "snow",
+ "light": "day",
+ "prop": {
+  "kind": "wall",
+  "color": "#7a6a52",
+  "color2": "#4a3f30"
+ },
+ "cast": [
+  {
+   "id": "sprint",
+   "shirt": "#38c172",
+   "pants": "#2a5a3a",
+   "hair": "#3a2a1e",
+   "hat": "hood",
+   "hatColor": "#38c172",
+   "height": 1.75,
+   "voice": "am_eric",
+   "skin": "#f4efe6",
+   "beard": false,
+   "glasses": false,
+   "dress": false
+  },
+  {
+   "id": "hamlet",
+   "skin": "#f4c4c4",
+   "shirt": "#6b3fa0",
+   "pants": "#3b3346",
+   "hair": "#f4c4c4",
+   "hat": "crown",
+   "hatColor": "#e0b040",
+   "height": 1.8,
+   "voice": "bm_lewis",
+   "beard": false,
+   "glasses": false,
+   "dress": false
+  },
+  {
+   "id": "tommy",
+   "shirt": "#7a7a52",
+   "pants": "#5a5a3a",
+   "hair": "#3a2a1e",
+   "hat": "helmet",
+   "hatColor": "#6b6b45",
+   "height": 1.7,
+   "voice": "am_liam",
+   "skin": "#f4efe6",
+   "beard": false,
+   "glasses": false,
+   "dress": false
+  }
+ ],
+ "beats": [
+  {
+   "text": "Two block game legends, dropped into the trenches of World War One, in full enchanted armour. Go!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "flash",
+     "on_word": "Go",
+     "target": ""
+    }
+   ],
+   "actors": [
+    {
+     "id": "sprint",
+     "x": -1.5,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "hamlet",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "smug",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "low",
+    "target": "group",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Easy. I've done harder speedruns.",
+   "speaker": "sprint",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "sprint",
+     "x": -1.5,
+     "z": 3.0,
+     "action": "idle",
+     "face": "smug",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:sprint",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Then the machine guns open up. Hundreds of rounds every minute.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "wobble",
+    "on_word": "guns"
+   },
+   "fx": [
+    {
+     "kind": "bang",
+     "on_word": "guns",
+     "target": ""
+    },
+    {
+     "kind": "shake",
+     "on_word": "guns",
+     "target": ""
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "low",
+    "target": "prop",
+    "side": -0.4,
+    "push": 0.5,
+    "roll": -4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "The armour holds! Bullets just bounce off.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "stars",
+     "on_word": "bounce",
+     "target": "cast:hamlet"
+    }
+   ],
+   "actors": [
+    {
+     "id": "hamlet",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "laughing",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "cast:hamlet",
+    "side": 0.3,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Is that all you've got?",
+   "speaker": "hamlet",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "hamlet",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "point",
+     "face": "smug",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:hamlet",
+    "side": 0.3,
+    "push": 0.4,
+    "roll": 3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "But armour doesn't stop the real enemies of the trenches. Mud. Cold. Rats.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": {
+    "state": "sink",
+    "on_word": "Mud"
+   },
+   "fx": [
+    {
+     "kind": "splash",
+     "on_word": "Mud",
+     "target": ""
+    }
+   ],
+   "actors": [
+    {
+     "id": "sprint",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "shiver",
+     "face": "sad",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Soldiers stood in freezing water for days and got trench foot. Their feet literally started to rot.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "on_word": "rot",
+     "target": "cast:sprint"
+    }
+   ],
+   "actors": [
+    {
+     "id": "sprint",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "shiver",
+     "face": "scared",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "insert",
+    "target": "group",
+    "side": 0.4,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Why are my toes... squishy?",
+   "speaker": "sprint",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "question",
+     "on_word": "squishy",
+     "target": "cast:sprint"
+    }
+   ],
+   "actors": [
+    {
+     "id": "sprint",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "shocked",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:sprint",
+    "side": -0.2,
+    "push": 0.4,
+    "roll": -3.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "No respawns. No crafting table. No sprinting through barbed wire.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": null,
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "zzz",
+     "on_word": "respawns",
+     "target": "cast:hamlet"
+    }
+   ],
+   "actors": [
+    {
+     "id": "sprint",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "idle",
+     "face": "sad",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "hamlet",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "idle",
+     "face": "sad",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "group",
+    "side": 0.0,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Luckily, it's December nineteen fourteen. And something real is about to happen.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": {
+    "state": "intact",
+    "on_word": "December"
+   },
+   "fx": [],
+   "actors": [],
+   "camera": {
+    "type": "aerial",
+    "target": "prop",
+    "side": 0.2,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Soldiers on both sides climbed out, shook hands, swapped gifts, and played football. The Christmas truce!",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "golden",
+   "crowd": 10,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "hearts",
+     "on_word": "truce",
+     "target": "cast:tommy"
+    }
+   ],
+   "actors": [
+    {
+     "id": "tommy",
+     "x": 0.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "hamlet",
+     "x": 2.0,
+     "z": 3.0,
+     "action": "cheer",
+     "face": "happy",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "group",
+    "side": 0.2,
+    "push": 0.3,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Fancy a kick about, lads?",
+   "speaker": "tommy",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [],
+   "actors": [
+    {
+     "id": "tommy",
+     "x": 0.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "happy",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:tommy",
+    "side": -0.3,
+    "push": 0.4,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "The legends join in. Enchanted boots, perfect aim, unstoppable.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "golden",
+   "crowd": 8,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "lines",
+     "on_word": "unstoppable",
+     "target": "cast:sprint"
+    }
+   ],
+   "actors": [
+    {
+     "id": "sprint",
+     "x": -1.0,
+     "z": 3.0,
+     "action": "run",
+     "face": "determined",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    },
+    {
+     "id": "hamlet",
+     "x": 1.5,
+     "z": 3.0,
+     "action": "jump",
+     "face": "laughing",
+     "facing": -1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "low",
+    "target": "group",
+    "side": 0.3,
+    "push": 0.5,
+    "roll": 0.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Unluckily, nobody told them football isn't PvP.",
+   "speaker": "narrator",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "bang",
+     "on_word": "PvP",
+     "target": ""
+    },
+    {
+     "kind": "stars",
+     "on_word": "PvP",
+     "target": "cast:tommy"
+    }
+   ],
+   "actors": [
+    {
+     "id": "tommy",
+     "x": 0.0,
+     "z": 3.0,
+     "action": "fall",
+     "face": "shocked",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "group",
+    "side": -0.2,
+    "push": 0.4,
+    "roll": 4.0,
+    "glide": false
+   }
+  },
+  {
+   "text": "Red card. Both of you.",
+   "speaker": "tommy",
+   "setting": null,
+   "light": "golden",
+   "crowd": 0,
+   "prop_state": null,
+   "fx": [
+    {
+     "kind": "exclaim",
+     "on_word": "card",
+     "target": "cast:tommy"
+    }
+   ],
+   "actors": [
+    {
+     "id": "tommy",
+     "x": 0.0,
+     "z": 3.0,
+     "action": "point",
+     "face": "angry",
+     "facing": 1,
+     "face2": null,
+     "face2_on_word": null
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "cast:tommy",
+    "side": 0.2,
+    "push": 0.5,
+    "roll": 0.0,
+    "glide": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "Block Game Legends in the WWI Trenches",
+  "description": "Enchanted armour stops bullets, but not mud, rats or trench foot. And in December 1914 something real happened: soldiers from both sides met in no man's land and played football.\n\nSources:\nhttps://en.wikipedia.org/wiki/Trench_warfare\nhttps://en.wikipedia.org/wiki/Trench_foot\nhttps://en.wikipedia.org/wiki/Christmas_truce\n\n#ww1 #history #gaming #shorts",
+  "tags": [
+   "ww1 trenches",
+   "christmas truce",
+   "trench foot",
+   "gamers in ww1",
+   "block game legends",
+   "what if",
+   "history shorts",
+   "trench warfare",
+   "gaming vs history",
+   "cartoon story"
+  ]
+ },
+ "queue_topic": "Dream and Technoblade dropped into the trenches of World War I with full Netherite gear."
+}
