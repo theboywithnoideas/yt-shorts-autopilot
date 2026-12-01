@@ -1,3 +1,4 @@
+import pathlib
 """Publisher agent: writes title / description / tags with Claude and uploads to YouTube via the Data API v3."""
 import os
 from ..common import ask_json, log
@@ -49,4 +50,11 @@ def upload(video_path, meta):
         if status: log(f"publisher: upload {int(status.progress() * 100)}%")
     vid = resp["id"]
     log(f"publisher: live at https://youtube.com/shorts/{vid}")
+    thumb = meta.get("thumbnail")
+    if thumb and pathlib.Path(thumb).exists():
+        try:  # custom thumbnails need a phone-verified channel; skip quietly if not allowed
+            yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(thumb), mimetype="image/jpeg")).execute()
+            log("publisher: thumbnail set")
+        except Exception as e:
+            log("publisher: thumbnail not set:", str(e)[:200])
     return vid

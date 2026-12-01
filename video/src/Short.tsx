@@ -312,6 +312,22 @@ const Stars: React.FC<{ seed: number }> = ({ seed }) => {
   return <points geometry={geom}><pointsMaterial color="#ffffff" size={2.2} sizeAttenuation={false} fog={false} /></points>;
 };
 
+// "In this town.." hook title (thumbnail style): white "In this", red "town..", pops in and fades out.
+const TownTitle: React.FC<{ f: number; height: number }> = ({ f, height }) => {
+  const k = Math.min(1, f / 6), sc = f < 6 ? 0.6 + 0.5 * k : f < 10 ? 1.1 - 0.1 * ((f - 6) / 4) : 1;
+  const op = f > 44 ? (54 - f) / 10 : 1, px = height * 0.085;
+  const st: React.CSSProperties = { fontFamily: 'Montserrat, "Arial Black", "DejaVu Sans", sans-serif', fontWeight: 900, fontSize: px, lineHeight: 1.05,
+    WebkitTextStroke: `${px * 0.07}px #000`, paintOrder: 'stroke fill', textShadow: `0 ${px * 0.06}px 0 #000` };
+  return (
+    <AbsoluteFill style={{ justifyContent: 'flex-start', alignItems: 'flex-start', padding: `${height * 0.08}px ${height * 0.035}px`, opacity: op }}>
+      <div style={{ transform: `scale(${sc})`, transformOrigin: 'left top' }}>
+        <div style={{ ...st, color: '#fff' }}>In this</div>
+        <div style={{ ...st, color: '#e8231f' }}>town..</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 export const Short: React.FC<{ plan: Plan }> = ({ plan }) => {
   const f = useCurrentFrame(); const { width, height } = useVideoConfig();
   const idx = shotAt(plan, f); const shot = plan.shots[idx];
@@ -328,6 +344,7 @@ export const Short: React.FC<{ plan: Plan }> = ({ plan }) => {
       </AbsoluteFill>
       <AbsoluteFill style={{ background: 'radial-gradient(ellipse at center, rgba(0,0,0,0) 62%, rgba(20,10,30,0.28) 100%)' }} />
       {plan.captions?.length ? <Captions caps={plan.captions} height={height} /> : null}
+      {(plan as any).town && f < 54 ? <TownTitle f={f} height={height} /> : null}
       {flash > 0 ? <AbsoluteFill style={{ backgroundColor: '#fff', opacity: flash }} /> : null}
     </AbsoluteFill>
   );
