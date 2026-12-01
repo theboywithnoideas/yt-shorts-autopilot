@@ -1,5 +1,4 @@
 # Topic queue: one per line, top first. The idea agent uses these before inventing its own. Lines starting with # are ignored.
-10,000 Roman Legionnaires vs. 1 modern US Marine infantry platoon with unlimited ammo.
 In this town, you pay for groceries using memories instead of money—and the poorest people have completely forgotten who they are.
 How noise-canceling headphones actually erase sound waves before they hit your eardrum.
 How to survive if all electricity on Earth permanently shut off in the next 10 seconds.
