@@ -1,0 +1,27 @@
+name: Voice lab
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q espeak-ng ffmpeg
+      - name: Kokoro
+        run: |
+          python -m venv /tmp/k && /tmp/k/bin/pip install -q --extra-index-url https://download.pytorch.org/whl/cpu torch -r requirements.txt
+          /tmp/k/bin/python tools/voice_lab.py kokoro
+      - name: Chatterbox
+        continue-on-error: true
+        run: |
+          python -m venv /tmp/c && /tmp/c/bin/pip install -q --extra-index-url https://download.pytorch.org/whl/cpu torch==2.6.0 torchaudio==2.6.0 chatterbox-tts
+          /tmp/c/bin/python tools/voice_lab.py turbo || true
+          /tmp/c/bin/python tools/voice_lab.py full || true
+      - name: Push samples
+        run: |
+          git config user.name "shorts-bot"; git config user.email "actions@users.noreply.github.com"
+          mkdir /tmp/s && cp samples/*.wav /tmp/s/ && git checkout -q --orphan voice-lab && git rm -rqf . && mkdir -p samples && cp /tmp/s/*.wav samples/ && git add -f samples/*.wav && git commit -qm "Voice lab" && git push -f origin voice-lab
