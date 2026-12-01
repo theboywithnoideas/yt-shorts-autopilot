@@ -16,6 +16,7 @@ export interface CastMember {
   hat: Hat; hatColor?: string; height?: number; // meters, default 1.7
   beard?: boolean; glasses?: boolean; dress?: boolean;
   style?: 'bean' | 'blocky'; shirt2?: string;
+  outfit?: 'plain' | 'stripes' | 'trim' | 'jacket' | 'twotone' | 'plaid'; hairStyle?: 'messy' | 'swoop' | 'long' | 'slick' | 'bald';
 }
 export interface ActorInShot {
   id: string; x: number; z: number; action: Action; face: Face;

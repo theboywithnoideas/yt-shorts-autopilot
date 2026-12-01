@@ -67,6 +67,11 @@ def split_long(shots, lines):
     return out
 
 
+# Recurring "In this town" hero: messy orange hair, red/white striped shirt, black trousers.
+MAIN_CHARACTER = {"skin": "#f2d7b6", "shirt": "#e23b3b", "shirt2": "#f4f4f4", "outfit": "stripes", "pants": "#151515",
+                  "hair": "#ff8a1f", "hairStyle": "messy", "hat": "none", "dress": False, "beard": False, "glasses": False}
+
+
 def build_plan(story, voice):
     lines, total = voice["lines"], round(voice["duration"] * FPS)
     shots = []
@@ -100,6 +105,13 @@ def build_plan(story, voice):
         c.setdefault("hatColor", "#3b3346")
         if town:  # original blocky avatars for "In this town" videos
             c["style"] = "blocky"
+            h = sum(map(ord, c["id"]))
+            c.setdefault("outfit", ["plain", "trim", "jacket", "twotone", "plaid", "stripes"][h % 6])
+            c.setdefault("hairStyle", ["swoop", "long" if c.get("dress") else "slick", "messy", "swoop"][h % 4])
+            if c["outfit"] != "plain" and not c.get("shirt2"):
+                c["shirt2"] = ["#2b2b6e", "#e8e8e8", "#1d1d24", "#c9d3e0", "#f3c623"][h % 5]
+    if town and story["cast"]:  # the recurring main character
+        story["cast"][0].update(MAIN_CHARACTER)
     return {"seed": random.randint(1, 10_000), "fps": FPS, "durationInFrames": total, "width": W, "height": H,
             "setting": story["setting"], "light": story["light"], "cast": story["cast"],
             "prop": story["prop"], "shots": shots,

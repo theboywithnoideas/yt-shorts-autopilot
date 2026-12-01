@@ -72,7 +72,7 @@ export function outlineMat(px: number, resY: number): THREE.ShaderMaterial {
   return m;
 }
 
-export type Shape = 'box' | 'cyl' | 'cone' | 'sphere' | 'torus' | 'pyr' | 'hemi';
+export type Shape = 'box' | 'cyl' | 'cone' | 'sphere' | 'torus' | 'pyr' | 'hemi' | 'head';
 const geoCache = new Map<string, { g: THREE.BufferGeometry; o: THREE.BufferGeometry }>();
 export function geo(shape: Shape) {
   let e = geoCache.get(shape);
@@ -86,6 +86,14 @@ export function geo(shape: Shape) {
       case 'sphere': g = new THREE.SphereGeometry(0.5, 24, 16); break;
       case 'hemi': g = new THREE.SphereGeometry(0.5, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2); break;
       case 'torus': g = new THREE.TorusGeometry(0.4, 0.1, 10, 28); break;
+      case 'head': { // block-avatar head: a cylinder with well-rounded top and bottom edges
+        const pts: THREE.Vector2[] = [], r = 0.5, c = 0.2;
+        pts.push(new THREE.Vector2(0, -0.5));
+        for (let i = 0; i <= 6; i++) { const a = -Math.PI / 2 + (i / 6) * Math.PI / 2; pts.push(new THREE.Vector2(r - c + Math.cos(a) * c, -0.5 + c + Math.sin(a) * c)); }
+        for (let i = 0; i <= 6; i++) { const a = (i / 6) * Math.PI / 2; pts.push(new THREE.Vector2(r - c + Math.cos(a) * c, 0.5 - c + Math.sin(a) * c)); }
+        pts.push(new THREE.Vector2(0, 0.5));
+        g = new THREE.LatheGeometry(pts, 28); break;
+      }
     }
     const o = g.clone(); o.deleteAttribute('normal'); o.deleteAttribute('uv');
     const om = mergeVertices(o); om.computeVertexNormals();
@@ -93,4 +101,49 @@ export function geo(shape: Shape) {
     geoCache.set(shape, e);
   }
   return e;
+}
+
+const stripeCache = new Map<string, THREE.Material>();
+// Horizontal stripe shirt material (n stripe pairs per face), toon-shaded.
+export function stripeMat(c1: string, c2: string, n = 7): THREE.Material {
+  const k = c1 + c2 + n; let m = stripeCache.get(k);
+  if (!m) {
+    const cv = document.createElement('canvas'); cv.width = 16; cv.height = 256; const x = cv.getContext('2d')!;
+    for (let i = 0; i < n * 2; i++) { x.fillStyle = i % 2 ? c2 : c1; x.fillRect(0, (i * 256) / (n * 2), 16, 256 / (n * 2) + 1); }
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.magFilter = THREE.NearestFilter;
+    m = new THREE.MeshToonMaterial({ map: t, gradientMap: grad }); stripeCache.set(k, m);
+  }
+  return m;
+}
+
+const outfitCache = new Map<string, THREE.Material>();
+export type Outfit = 'plain' | 'stripes' | 'trim' | 'jacket' | 'twotone' | 'plaid';
+// Clothing textures for block avatars. part: torso | arm | leg. c1 = main colour, c2 = accent.
+export function outfitMat(kind: Outfit, part: 'torso' | 'arm' | 'leg', c1: string, c2: string): THREE.Material {
+  const k = [kind, part, c1, c2].join('|'); let m = outfitCache.get(k);
+  if (m) return m;
+  const N = 128, cv = document.createElement('canvas'); cv.width = cv.height = N; const x = cv.getContext('2d')!;
+  const dark = (c: string, f: number) => { const q = new THREE.Color(c).multiplyScalar(f); return '#' + q.getHexString(); };
+  x.fillStyle = c1; x.fillRect(0, 0, N, N);
+  if (part === 'leg') {
+    if (kind === 'trim') { x.fillStyle = c2; x.fillRect(0, N * 0.9, N, N * 0.1); }
+    else { x.fillStyle = dark(c1, 0.35); x.fillRect(0, N * 0.88, N, N * 0.12); }  // shoes
+  } else if (kind === 'stripes') {
+    for (let i = 0; i < 14; i += 2) { x.fillStyle = c2; x.fillRect(0, (i * N) / 14, N, N / 14 + 1); }
+  } else if (kind === 'plaid') {
+    x.globalAlpha = 0.55; x.fillStyle = c2;
+    for (let i = 0; i < 6; i++) { x.fillRect((i + 0.3) * N / 6, 0, 4, N); x.fillRect(0, (i + 0.3) * N / 6, N, 4); }
+    x.globalAlpha = 0.25; for (let i = 0; i < 6; i++) { x.fillRect((i + 0.6) * N / 6, 0, 10, N); x.fillRect(0, (i + 0.6) * N / 6, N, 10); }
+    x.globalAlpha = 1;
+  } else if (kind === 'trim') {
+    x.fillStyle = c2; x.fillRect(0, N * 0.9, N, N * 0.1);
+    if (part === 'torso') { x.fillRect(0, 0, N, N * 0.07); for (let i = 0; i < 4; i++) { x.fillRect(N * 0.54, N * (0.2 + i * 0.18), 8, 8); } x.fillRect(N * 0.5, 0, 3, N); }
+  } else if (kind === 'twotone' && part === 'arm') {
+    x.fillStyle = c2; x.fillRect(0, N * 0.45, N, N * 0.55);
+  } else if (kind === 'jacket') {
+    if (part === 'torso') { x.fillStyle = c2; x.fillRect(N * 0.3, 0, N * 0.4, N); x.fillStyle = dark(c1, 0.7); x.fillRect(N * 0.28, 0, 4, N); x.fillRect(N * 0.7, 0, 4, N); }
+  }
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace;
+  m = new THREE.MeshToonMaterial({ map: t, gradientMap: grad }); outfitCache.set(k, m);
+  return m;
 }

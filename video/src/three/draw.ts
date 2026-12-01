@@ -199,3 +199,54 @@ function drawBlocky(c: Ctx, m: CastMember, pose: Pose) {
   drawHat(c, m.hat, m.hatColor ?? '#3b3346', hy, hw * 1.05, hh);
   c.restore();
 }
+
+// Classic block-avatar decal face: white round eyes with small pupils, thin brows, open coloured mouth. Drawn on a 300x300 canvas.
+export function drawDecalFace(c: Ctx, face: Face, blink: boolean, beard = false, glasses = false, hair = '#2a1d17') {
+  c.clearRect(0, 0, 300, 300);
+  const ink = '#1a1418', cx = 150, ey = 128, ex = 46;
+  const wide = face === 'shocked' || face === 'scared';
+  const closed = blink || face === 'laughing' || face === 'happy';
+  c.lineCap = 'round'; c.lineJoin = 'round';
+  for (const s of [-1, 1]) {
+    const x = cx + s * ex;
+    if (closed) {
+      c.beginPath(); c.lineWidth = 7; c.strokeStyle = ink;
+      if (face === 'happy' || face === 'laughing') { c.moveTo(x - 18, ey + 6); c.quadraticCurveTo(x, ey - 18, x + 18, ey + 6); }
+      else { c.moveTo(x - 18, ey); c.lineTo(x + 18, ey); }
+      c.stroke();
+    } else {
+      const rx = wide ? 24 : 20, ry = wide ? 30 : 25;
+      c.beginPath(); c.ellipse(x, ey, rx, ry, 0, 0, Math.PI * 2); c.fillStyle = '#ffffff'; c.fill(); c.lineWidth = 5; c.strokeStyle = ink; c.stroke();
+      const px = face === 'smug' ? x + 6 : face === 'confused' ? x - 5 * s : x, py = ey + (face === 'sad' ? 6 : 2);
+      c.beginPath(); c.arc(px, py, wide ? 5 : 8, 0, Math.PI * 2); c.fillStyle = ink; c.fill();
+      if (face === 'smug' || face === 'determined' || face === 'angry') { // heavy lids
+        c.beginPath(); c.ellipse(x, ey, rx + 1, ry + 1, 0, Math.PI, Math.PI * 2); c.lineTo(x - rx, ey - ry * 0.15); c.closePath();
+        c.save(); c.clip(); c.fillStyle = '#e9cfa9'; c.fillRect(x - rx - 2, ey - ry - 2, rx * 2 + 4, ry * (face === 'smug' ? 0.95 : 0.75)); c.restore();
+        c.beginPath(); c.moveTo(x - rx, ey - ry * (face === 'smug' ? 0.05 : 0.25)); c.lineTo(x + rx, ey - ry * (face === 'smug' ? 0.05 : 0.25)); c.lineWidth = 5; c.stroke();
+      }
+    }
+    // brows
+    const by = ey - (wide ? 52 : 40);
+    c.beginPath(); c.lineWidth = 6; c.strokeStyle = ink;
+    if (face === 'angry' || face === 'determined') { c.moveTo(x - 20 * s, by - 8); c.lineTo(x + 16 * s, by + 8); }
+    else if (face === 'sad' || face === 'scared') { c.moveTo(x - 18 * s, by + 6); c.quadraticCurveTo(x, by - 10, x + 18 * s, by - 6); }
+    else if (face === 'confused' && s > 0) { c.moveTo(x - 18, by - 10); c.lineTo(x + 18, by - 2); }
+    else { c.moveTo(x - 18, by + 2); c.quadraticCurveTo(x, by - 8, x + 18, by + 2); }
+    c.stroke();
+  }
+  if (glasses) { c.lineWidth = 6; c.strokeStyle = '#1a1418'; for (const s of [-1, 1]) { c.beginPath(); c.arc(cx + s * ex, ey, 32, 0, Math.PI * 2); c.stroke(); } c.beginPath(); c.moveTo(cx - 14, ey); c.lineTo(cx + 14, ey); c.stroke(); }
+  if (beard) { c.fillStyle = hair; c.beginPath(); c.moveTo(20, 150); c.quadraticCurveTo(30, 300, 150, 298); c.quadraticCurveTo(270, 300, 280, 150); c.lineTo(250, 160); c.quadraticCurveTo(240, 250, 150, 252); c.quadraticCurveTo(60, 250, 50, 160); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(100, 195); c.quadraticCurveTo(150, 170, 200, 195); c.quadraticCurveTo(150, 188, 100, 195); c.fill(); }
+  const my = 205, fillM = '#e8553b';
+  c.beginPath(); c.lineWidth = 6; c.strokeStyle = ink;
+  switch (face) {
+    case 'happy': case 'laughing': c.moveTo(cx - 40, my - 12); c.quadraticCurveTo(cx, my + 40, cx + 40, my - 12); c.closePath(); c.fillStyle = fillM; c.fill(); c.stroke(); break;
+    case 'shocked': case 'scared': c.moveTo(cx - 20, my + 8); c.quadraticCurveTo(cx, my - 22, cx + 20, my + 8); c.quadraticCurveTo(cx, my + 16, cx - 20, my + 8); c.fillStyle = fillM; c.fill(); c.stroke(); break;
+    case 'sad': c.moveTo(cx - 24, my + 10); c.quadraticCurveTo(cx, my - 10, cx + 24, my + 10); c.stroke(); break;
+    case 'angry': c.moveTo(cx - 24, my + 6); c.quadraticCurveTo(cx, my - 6, cx + 24, my + 6); c.stroke(); break;
+    case 'smug': c.moveTo(cx - 22, my); c.quadraticCurveTo(cx + 6, my + 12, cx + 28, my - 10); c.stroke(); break;
+    case 'confused': c.moveTo(cx - 24, my + 4); c.lineTo(cx - 8, my - 4); c.lineTo(cx + 8, my + 6); c.lineTo(cx + 24, my - 2); c.stroke(); break;
+    case 'determined': c.moveTo(cx - 22, my + 2); c.lineTo(cx + 22, my); c.stroke(); break;
+    default: c.moveTo(cx - 20, my - 2); c.quadraticCurveTo(cx, my + 14, cx + 20, my - 2); c.stroke();
+  }
+}
