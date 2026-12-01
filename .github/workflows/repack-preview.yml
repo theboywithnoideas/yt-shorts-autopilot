@@ -1,0 +1,24 @@
+name: repack-preview
+# Turns a finished run's saved video into a preview branch (for runs whose preview push failed).
+on:
+  workflow_dispatch:
+    inputs:
+      run_id: { description: "Run id of the Shorts run", required: true }
+      run_number: { description: "Its run number (names the branch preview-N)", required: true }
+permissions:
+  contents: write
+  actions: read
+jobs:
+  repack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: "short-${{ inputs.run_number }}", run-id: "${{ inputs.run_id }}", github-token: "${{ github.token }}", path: art }
+      - run: |
+          sudo apt-get install -y -q ffmpeg >/dev/null
+          mkdir -p /tmp/pv && d=$(dirname $(find art -name final.mp4 | head -1))
+          cp $d/*.json /tmp/pv/ 2>/dev/null || true
+          ffmpeg -y -loglevel error -i $d/final.mp4 -c:v libx264 -crf 21 -preset slow -pix_fmt yuv420p -c:a copy -movflags +faststart /tmp/pv/final.mp4
+          ls -la /tmp/pv
+          cd /tmp/pv && git init -q -b preview && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "preview ${{ inputs.run_number }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" preview:preview-${{ inputs.run_number }}
