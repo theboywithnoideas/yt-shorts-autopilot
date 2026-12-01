@@ -1,5 +1,4 @@
 # Topic queue: one per line, top first. The idea agent uses these before inventing its own. Lines starting with # are ignored.
-How a mechanical watch keeps exact time without a single battery or microchip inside.
 What if the zombie virus infected insects instead of humans?
 10,000 Roman Legionnaires vs. 1 modern US Marine infantry platoon with unlimited ammo.
 In this town, you pay for groceries using memories instead of money—and the poorest people have completely forgotten who they are.
