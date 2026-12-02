@@ -1,0 +1,372 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}#g{display:none}</style></head>
+<body><canvas id="g"></canvas><canvas id="c"></canvas>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+// Zach-D-Films-style macro engine: inside-the-body 3D shots (three.js), one caption per shot, question first, answer last.
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const W = 720, H = 1280;
+const GC = document.getElementById('g'), C = document.getElementById('c'); C.width = W; C.height = H;
+const X = C.getContext('2d');
+const R = new THREE.WebGLRenderer({ canvas: GC, antialias: true, preserveDrawingBuffer: true });
+R.setSize(W, H, false); R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 0.9;
+const ENV = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), 0.04).texture;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), lerp = (a, b, k) => a + (b - a) * k;
+const ease = (k) => { k = clamp(k); return k * k * (3 - 2 * k); };
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+function rng(seed) { let s = seed >>> 0 || 1; return () => ((s = (s * 16807) % 2147483647) / 2147483647); }
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+
+// ---------- procedural textures ----------
+function cv(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+function noiseTex(opts) {
+  const { size = 1024, base = '#6a0a12', blobs = ['#8a1420', '#4a050c', '#a01c28'], veins = '#3a0418', veinN = 26, seed = 1, spots = 0, spotCol = '#000', streak = 0 } = opts;
+  const c = cv(size, size), g = c.getContext('2d'), r = rng(seed);
+  g.fillStyle = base; g.fillRect(0, 0, size, size);
+  for (let i = 0; i < 900; i++) { const x = r() * size, y = r() * size, rad = 10 + r() * 90; const col = blobs[i % blobs.length];
+    const gr = g.createRadialGradient(x, y, 0, x, y, rad); gr.addColorStop(0, col + '55'); gr.addColorStop(1, col + '00'); g.fillStyle = gr;
+    for (const dx of [-size, 0, size]) for (const dy of [-size, 0, size]) { g.save(); g.translate(dx, dy); g.fillRect(x - rad, y - rad, rad * 2, rad * 2); g.restore(); } }
+  if (streak) { for (let i = 0; i < 260; i++) { const x = r() * size; g.strokeStyle = blobs[i % blobs.length] + '66'; g.lineWidth = 2 + r() * 10; g.beginPath(); g.moveTo(x, 0); g.bezierCurveTo(x + 30 * (r() - .5), size / 3, x + 30 * (r() - .5), size * 2 / 3, x, size); g.stroke(); } }
+  g.lineCap = 'round';
+  const vein = (x, y, a, w, n) => { for (let k = 0; k < n; k++) { const nx = x + Math.cos(a) * 14, ny = y + Math.sin(a) * 14; g.lineWidth = w; g.beginPath(); g.moveTo(x, y); g.lineTo(nx, ny); g.stroke();
+      x = nx; y = ny; a += (r() - .5) * 0.7; w *= 0.985; if (r() < 0.06 && w > 1.2) vein(x, y, a + (r() < .5 ? 1 : -1) * (0.5 + r() * 0.6), w * 0.6, n - k); } };
+  g.strokeStyle = veins; g.globalAlpha = 0.55; for (let i = 0; i < veinN; i++) vein(r() * size, r() * size, r() * 6.28, 3 + r() * 5, 40 + r() * 50); g.globalAlpha = 1;
+  if (spots) { g.fillStyle = spotCol; for (let i = 0; i < spots; i++) { g.globalAlpha = 0.25 + r() * 0.4; g.beginPath(); g.arc(r() * size, r() * size, 1 + r() * 3, 0, 7); g.fill(); } g.globalAlpha = 1; }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+}
+function bumpTex(seed = 2, size = 512, cells = 220, soft = 1) {
+  const c = cv(size, size), g = c.getContext('2d'), r = rng(seed); g.fillStyle = '#808080'; g.fillRect(0, 0, size, size);
+  for (let i = 0; i < cells; i++) { const x = r() * size, y = r() * size, rad = (6 + r() * 30) * soft, l = r() < .5 ? 255 : 0;
+    for (const dx of [-size, 0, size]) for (const dy of [-size, 0, size]) { const gr = g.createRadialGradient(x + dx, y + dy, 0, x + dx, y + dy, rad); gr.addColorStop(0, `rgba(${l},${l},${l},0.35)`); gr.addColorStop(1, `rgba(${l},${l},${l},0)`); g.fillStyle = gr; g.fillRect(x + dx - rad, y + dy - rad, rad * 2, rad * 2); } }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
+}
+// wet flesh with optional glow from a moving point (shines through the wall)
+function flesh(o = {}) {
+  const m = new THREE.MeshPhysicalMaterial({ map: o.map || noiseTex(o.tex || {}), bumpMap: o.bump || bumpTex(o.seed || 3), bumpScale: o.bumpScale ?? 2.2, roughness: o.rough ?? 0.32,
+    clearcoat: 1, clearcoatRoughness: o.cc ?? 0.08, side: o.side ?? THREE.DoubleSide, sheen: 0.4, sheenColor: new THREE.Color(o.sheen || '#ff6070'), transparent: !!o.opacity, opacity: o.opacity ?? 1 });
+  if (o.repeat) { m.map.repeat.set(...o.repeat); m.bumpMap.repeat.set(...o.repeat); }
+  m.userData.u = { gPos: { value: V(0, 0, 999) }, gCol: { value: new THREE.Color(o.glow || '#ff9a5a') }, gK: { value: o.glowK ?? 0.8 }, gAmt: { value: 0 }, frost: { value: 0 }, fPos: { value: V(0, 0, 999) }, fR: { value: 1 } };
+  m.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, m.userData.u);
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;').replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvW = (modelMatrix * vec4(transformed,1.0)).xyz;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; uniform vec3 gPos; uniform vec3 gCol; uniform float gK; uniform float gAmt; uniform float frost; uniform vec3 fPos; uniform float fR;')
+      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+        float gd = distance(vW, gPos); totalEmissiveRadiance += gCol * gAmt * exp(-gd * gd * gK) ;
+        float fd = distance(vW, fPos); float fz = frost * smoothstep(fR, fR*0.4, fd);
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.75,0.88,1.0), fz*0.75); totalEmissiveRadiance += vec3(0.25,0.45,0.7)*fz*0.25;`);
+  };
+  return m;
+}
+const glossy = (col, o = {}) => new THREE.MeshPhysicalMaterial({ color: col, roughness: o.rough ?? 0.25, clearcoat: o.cc ?? 1, clearcoatRoughness: 0.1, metalness: o.metal ?? 0, emissive: o.em || '#000', emissiveIntensity: o.ei ?? 1, transparent: !!o.opacity, opacity: o.opacity ?? 1, transmission: o.trans ?? 0, thickness: 1, ior: 1.33, side: o.side ?? THREE.FrontSide, map: o.map || null, bumpMap: o.bump || null, bumpScale: o.bumpScale ?? 1, depthWrite: o.depthWrite ?? true });
+
+// deformable tube along a curve; radius(u, ang, t) given per frame
+function defTube(curve, R0, segs = 360, rad = 56) {
+  const frames = curve.computeFrenetFrames(segs, false), pos = new Float32Array((segs + 1) * (rad + 1) * 3), uv = new Float32Array((segs + 1) * (rad + 1) * 2), idx = [];
+  const C0 = [], N0 = [], B0 = [];
+  for (let i = 0; i <= segs; i++) { C0.push(curve.getPointAt(i / segs)); N0.push(frames.normals[i]); B0.push(frames.binormals[i]); }
+  for (let i = 0; i <= segs; i++) for (let j = 0; j <= rad; j++) { const k = i * (rad + 1) + j; uv[k * 2] = j / rad * 3; uv[k * 2 + 1] = i / segs * curve.getLength() / (R0 * 2.2); }
+  for (let i = 0; i < segs; i++) for (let j = 0; j < rad; j++) { const a = i * (rad + 1) + j, b = a + rad + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); geo.setIndex(idx);
+  const set = (rf) => { for (let i = 0; i <= segs; i++) { const u = i / segs, c = C0[i], n = N0[i], b = B0[i]; for (let j = 0; j <= rad; j++) { const a = j / rad * Math.PI * 2, r = R0 * rf(u, a);
+      const k = (i * (rad + 1) + j) * 3; pos[k] = c.x + r * (Math.cos(a) * n.x + Math.sin(a) * b.x); pos[k + 1] = c.y + r * (Math.cos(a) * n.y + Math.sin(a) * b.y); pos[k + 2] = c.z + r * (Math.cos(a) * n.z + Math.sin(a) * b.z); } }
+    geo.attributes.position.needsUpdate = true; geo.computeVertexNormals(); };
+  set(() => 1); return { geo, set, frames: { C0, N0, B0 }, segs };
+}
+
+// ---------- hero objects ----------
+function blob(col, o = {}) { const g = new THREE.SphereGeometry(1, 96, 72), p = g.attributes.position, r = rng(o.seed || 7), ph = [...Array(6)].map(() => r() * 6);
+  for (let i = 0; i < p.count; i++) { const v = V(p.getX(i), p.getY(i), p.getZ(i)); const n = 1 + (o.amp ?? 0.12) * (Math.sin(v.x * 3 + ph[0]) * Math.sin(v.y * 2.5 + ph[1]) + 0.5 * Math.sin(v.z * 5 + ph[2]) * Math.cos(v.x * 4 + ph[3]));
+    v.multiplyScalar(n); v.multiply(V(...(o.stretch || [1, 1, 1]))); p.setXYZ(i, v.x, v.y, v.z); } g.computeVertexNormals();
+  return new THREE.Mesh(g, glossy(col, { rough: o.rough ?? 0.35, cc: 0.6, bump: bumpTex(o.seed || 9, 256, 120, 0.4), bumpScale: 1.5 })); }
+function seed() { const pts = []; for (let i = 0; i <= 24; i++) { const t = i / 24, y = (t - 0.5) * 2; pts.push(new THREE.Vector2(Math.sin(Math.PI * t) * (0.55 + 0.25 * (1 - t)) * (t < .5 ? 1 : 1), y)); }
+  const g = new THREE.LatheGeometry(pts, 48); g.scale(1, 1, 0.45); return new THREE.Mesh(g, glossy('#151010', { rough: 0.18, cc: 1 })); }
+function makeObj(kind) {
+  if (kind === 'seed') { const m = seed(); m.scale.setScalar(0.55); return m; }
+  const m = blob('#ff6fa8', { amp: 0.16, stretch: [1.15, 0.85, 1] }); m.scale.setScalar(0.5); return m;
+}
+
+// ---------- shared scene bits ----------
+function baseScene(fog = '#200204', near = 1, far = 9) { const s = new THREE.Scene(); s.environment = ENV; s.environmentIntensity = 0.35; s.background = new THREE.Color(fog); s.fog = new THREE.Fog(fog, near, far); return s; }
+function particles(n, col, size, o = {}) { const g = new THREE.SphereGeometry(1, 10, 8), m = glossy(col, { rough: 0.05, em: o.em || '#000', ei: o.ei ?? 0, opacity: o.opacity, trans: o.trans ?? 0 });
+  const im = new THREE.InstancedMesh(g, m, n); im.userData.size = size; return im; }
+const DUMMY = new THREE.Object3D();
+function setInst(im, i, p, s, rot) { DUMMY.position.copy(p); DUMMY.scale.setScalar(s); DUMMY.rotation.set(rot || 0, (rot || 0) * 1.3, 0); DUMMY.updateMatrix(); im.setMatrixAt(i, DUMMY.matrix); }
+
+// ================= SCENES =================
+const SC = {};
+// --- throat: camera ahead of the object looking back; squeeze wave pushes it down ---
+SC.throat = (p) => {
+  const s = baseScene('#140103', 0.5, 6), cam = new THREE.PerspectiveCamera(78, W / H, 0.02, 40);
+  const curve = new THREE.CatmullRomCurve3([V(0, 8, 0), V(0.3, 5, 0.2), V(-0.3, 2, -0.2), V(0.2, -1, 0.1), V(0, -4, 0), V(-0.2, -7, 0.2)]);
+  const T = defTube(curve, 0.85, 420, 64), mat = flesh({ tex: { base: '#7a0c16', blobs: ['#a01826', '#58060e', '#c02a36', '#8e1020'], veins: '#3c0420', streak: 1, seed: 11 }, repeat: [1, 1], seed: 4 });
+  const tube = new THREE.Mesh(T.geo, mat); s.add(tube);
+  const obj = makeObj(p.obj); s.add(obj);
+  const head = new THREE.PointLight('#ffd9c4', 4, 6, 1.4); s.add(head); s.add(new THREE.AmbientLight('#ff5050', 0.25));
+  const rim = new THREE.PointLight('#ff7a6a', 2.5, 4, 1.5); s.add(rim);
+  return { s, cam, update(k) {
+    const u = lerp(0.18, 0.62, ease(k * 0.9 + 0.05)), wave = u - 0.055;
+    T.set((uu, a) => { const fold = 1 + 0.08 * Math.sin(a * 7 + uu * 6) ; const sq = 1 - 0.62 * Math.exp(-(((uu - wave) / 0.028) ** 2)); const bulge = 1 + 0.18 * Math.exp(-(((uu - u - 0.01) / 0.03) ** 2));
+      const relax = 0.78 + 0.22 * clamp((uu - u + 0.02) / 0.06); return fold * sq * bulge * (uu > u ? 0.72 + 0.28 * Math.exp(-(((uu - u) / 0.05) ** 2)) : relax); });
+    const op = curve.getPointAt(u); obj.position.copy(op); obj.rotation.set(k * 2, k * 3, 0.4);
+    const cp = curve.getPointAt(Math.min(1, u + 0.11)); cam.position.copy(cp).add(V(0.15, 0, 0.2)); obj.scale.setScalar(0.34); cam.lookAt(op.clone().add(V(0, 0.15, 0)));
+    head.position.copy(cam.position).add(V(0.1, 0.05, 0)); rim.position.copy(curve.getPointAt(Math.max(0, u - 0.03)));
+  } };
+};
+// --- stomach: cavity with rugae folds, acid pool fizzing around the object ---
+SC.stomach = (p) => {
+  const s = baseScene('#1d0306', 2, 14), cam = new THREE.PerspectiveCamera(58, W / H, 0.05, 60);
+  const sg = new THREE.SphereGeometry(7, 160, 120), sp = sg.attributes.position, r = rng(5);
+  const ph = [...Array(8)].map(() => r() * 6);
+  for (let i = 0; i < sp.count; i++) { const v = V(sp.getX(i), sp.getY(i), sp.getZ(i)).normalize(); const th = Math.atan2(v.z, v.x), la = Math.asin(v.y);
+    const fold = 0.35 * Math.pow(Math.abs(Math.sin(th * 9 + Math.sin(la * 3 + ph[0]) * 1.4)), 3) + 0.12 * Math.sin(la * 13 + th * 2 + ph[1]);
+    v.multiplyScalar(7 - fold * 1.6); v.y *= 0.72; sp.setXYZ(i, v.x, v.y, v.z); } sg.computeVertexNormals();
+  const wall = new THREE.Mesh(sg, flesh({ tex: { base: '#86101c', blobs: ['#a8202e', '#5c0810', '#c43644'], veins: '#3a0420', seed: 21 }, repeat: [3, 2], seed: 6, side: THREE.BackSide })); s.add(wall);
+  const pg = new THREE.PlaneGeometry(16, 16, 120, 120); pg.rotateX(-Math.PI / 2);
+  const acid = new THREE.Mesh(pg, glossy('#9aa82a', { rough: 0.04, cc: 1, em: '#3a4a06', ei: 0.25, opacity: 0.72 })); acid.position.y = -1.3; s.add(acid);
+  const obj = makeObj(p.obj); s.add(obj); const objCol0 = obj.material.color.clone();
+  const nb = 260, bub = particles(nb, '#f4ffb0', 1, { em: '#a8c828', ei: 0.25, opacity: 0.8 }); s.add(bub);
+  const bseed = [...Array(nb)].map(() => [r() * 6.28, r(), r(), r()]);
+  const L1 = new THREE.PointLight('#ffe6c8', 14, 14, 1.3); L1.position.set(2, 3, 3); s.add(L1);
+  const L2 = new THREE.PointLight('#b6ff4a', 3, 6, 1.5); L2.position.set(0, -1, 0); s.add(L2); s.add(new THREE.AmbientLight('#ff4040', 0.3));
+  return { s, cam, update(k, t) {
+    const pa = pg.attributes.position; for (let i = 0; i < pa.count; i++) { const x = pa.getX(i), z = pa.getZ(i); pa.setY(i, 0.05 * Math.sin(x * 2 + t * 1.6) + 0.04 * Math.sin(z * 2.6 - t * 1.3) - 0.12 * Math.exp(-(x * x + z * z) * 1.5) * Math.sin(t * 3)); } pa.needsUpdate = true; pg.computeVertexNormals();
+    obj.position.set(0, -1.18 + 0.06 * Math.sin(t * 1.7), 0); obj.rotation.set(0.3 + 0.1 * Math.sin(t), t * 0.25, 0.1);
+    if (p.fade) obj.material.color.copy(objCol0).lerp(new THREE.Color(p.fade), ease(seg(k, 0.15, 0.95)));
+    for (let i = 0; i < nb; i++) { const [a, d, sp2, ph2] = bseed[i]; const life = (t * (0.35 + sp2 * 0.5) + ph2) % 1; const near = i < nb * 0.65;
+      const rr = near ? 0.42 + d * 0.35 : 0.8 + d * 4; const pos = V(Math.cos(a + life * 0.6) * rr, -1.45 + life * (near ? 0.55 : 0.4), Math.sin(a + life * 0.6) * rr);
+      setInst(bub, i, pos, (near ? 0.022 + 0.03 * d : 0.02 + 0.04 * d) * Math.sin(Math.PI * life) * (p.fizz ?? 1) * 1.4); } bub.instanceMatrix.needsUpdate = true;
+    const ang = 0.6 + k * 0.7; cam.position.set(Math.sin(ang) * lerp(3.0, 2.3, ease(k)), -0.75 + 0.15 * (1 - k), Math.cos(ang) * lerp(3.0, 2.3, ease(k))); cam.lookAt(0, -1.15, 0);
+  } };
+};
+// --- gut: coiled intestine seen from outside; the object glows through the wall as it travels ---
+SC.gut = (p) => {
+  const s = baseScene('#120104', 3, 16), cam = new THREE.PerspectiveCamera(55, W / H, 0.05, 60);
+  const pts = []; for (let i = 0; i <= 60; i++) { const t = i / 60, a = t * Math.PI * 7; pts.push(V(Math.cos(a) * (1.4 + 0.7 * Math.sin(t * 9)), 5 - t * 10, Math.sin(a) * (1.2 + 0.6 * Math.cos(t * 7)))); }
+  const curve = new THREE.CatmullRomCurve3(pts), T = defTube(curve, 0.42, 900, 40);
+  const mat = flesh({ tex: { base: '#c2505a', blobs: ['#d86670', '#9a2c3a', '#e48a8a'], veins: '#7a1430', veinN: 60, seed: 33 }, repeat: [1, 1], seed: 8, glow: p.glow || '#ffb070', glowK: 3.5, rough: 0.28 });
+  T.set((u, a) => 1 + 0.12 * Math.pow(Math.abs(Math.sin(u * 420)), 6));
+  s.add(new THREE.Mesh(T.geo, mat));
+  // mesentery backdrop: big soft flesh sheet behind
+  const bg = new THREE.Mesh(new THREE.SphereGeometry(14, 64, 48), flesh({ tex: { base: '#3a0710', blobs: ['#4c0a16', '#2a040a'], veins: '#1c0208', seed: 44 }, repeat: [4, 3], side: THREE.BackSide })); s.add(bg);
+  const L1 = new THREE.PointLight('#ffe0cc', 16, 16, 1.2); s.add(L1); const glowL = new THREE.PointLight(p.glow || '#ffb070', 3, 2.5, 2); s.add(glowL); s.add(new THREE.AmbientLight('#ff6070', 0.35));
+  return { s, cam, update(k, t) {
+    const u = lerp(0.1, 0.55, k), op = curve.getPointAt(u); mat.userData.u.gPos.value.copy(op); mat.userData.u.gAmt.value = 2.0 + 0.4 * Math.sin(t * 6);
+    glowL.position.copy(op); const out = V(op.x, 0, op.z).normalize(); cam.position.copy(op).add(out.multiplyScalar(3.4)).add(V(0, 0.9, 0)); cam.lookAt(op);
+    L1.position.copy(cam.position).add(V(1, 2, 0));
+  } };
+};
+
+// --- mosquito model (faces +x, proboscis down-forward) ---
+function mosquito() {
+  const gr = new THREE.Group(), dark = glossy('#2a2422', { rough: 0.45, cc: 0.5 }), white = glossy('#e8e4dc', { rough: 0.5, cc: 0.3 });
+  const thorax = new THREE.Mesh(new THREE.SphereGeometry(0.2, 32, 24), dark); thorax.scale.set(1.15, 1, 0.85); gr.add(thorax);
+  for (const z of [-0.06, 0.06]) { const st = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 8), white); st.scale.set(2.4, 0.4, 0.4); st.position.set(0, 0.17, z); gr.add(st); }
+  const abd = new THREE.Group(); abd.position.set(-0.18, -0.02, 0); abd.rotation.z = 0.28; gr.add(abd);
+  const abdMat = glossy('#2a2020', { rough: 0.3, cc: 0.9, em: '#600008', ei: 0 }); abd.userData.mat = abdMat;
+  for (let i = 0; i < 8; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.1, 24, 16), abdMat); m.scale.set(1.0, 1 - i * 0.05, 1 - i * 0.05); m.position.x = -i * 0.12; abd.add(m);
+    const band = new THREE.Mesh(new THREE.TorusGeometry(0.095 * (1 - i * 0.05), 0.012, 6, 24), white); band.position.x = -i * 0.12 - 0.04; band.rotation.y = Math.PI / 2; abd.add(band); }
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.1, 24, 18), dark); head.position.set(0.24, -0.06, 0); gr.add(head);
+  for (const z of [-0.05, 0.05]) { const e = new THREE.Mesh(new THREE.SphereGeometry(0.065, 16, 12), glossy('#3a0c0c', { rough: 0.1, cc: 1 })); e.position.set(0.27, -0.04, z); gr.add(e); }
+  const pc = new THREE.CatmullRomCurve3([V(0.32, -0.1, 0), V(0.5, -0.4, 0), V(0.66, -0.75, 0), V(0.78, -1.02, 0)]);
+  const prob = new THREE.Mesh(new THREE.TubeGeometry(pc, 30, 0.014, 8), dark); gr.add(prob); gr.userData.prob = prob;
+  for (const z of [-0.03, 0.03]) { const a = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(0.3, -0.04, z), V(0.45, 0.1, z * 4), V(0.55, 0.28, z * 6)]), 12, 0.006, 5), dark); gr.add(a); }
+  const legC = [[0.1, 0.55, 0.7], [0.0, 0.0, 0.85], [-0.08, -0.6, 0.9]];
+  for (const [hx, fx, spread] of legC) for (const sd of [-1, 1]) {
+    const c = new THREE.CatmullRomCurve3([V(hx, -0.12, sd * 0.05), V(hx + fx * 0.35, 0.25, sd * spread * 0.45), V(hx + fx * 0.8, -0.3, sd * spread * 0.85), V(hx + fx * 1.1, -1.03, sd * spread * 1.05)]);
+    gr.add(new THREE.Mesh(new THREE.TubeGeometry(c, 40, 0.011, 6), dark));
+    for (const u of [0.35, 0.55, 0.75, 0.9]) { const w = new THREE.Mesh(new THREE.SphereGeometry(0.016, 8, 6), white); w.position.copy(c.getPointAt(u)); gr.add(w); } }
+  const wingM = new THREE.MeshPhysicalMaterial({ color: '#d8e6ff', transparent: true, opacity: 0.22, roughness: 0.1, iridescence: 1, side: THREE.DoubleSide, depthWrite: false });
+  const wg = new THREE.Shape(); wg.ellipse(0, 0, 0.42, 0.08, 0, Math.PI * 2);
+  for (const sd of [-1, 1]) { const w = new THREE.Mesh(new THREE.ShapeGeometry(wg, 24), wingM); w.position.set(-0.35, 0.12, sd * 0.1); w.rotation.set(Math.PI / 2 + sd * 0.15, 0, 0.12); gr.add(w); gr.userData['w' + sd] = w; }
+  gr.userData.abd = abd; return gr;
+}
+function skinTex(seed) { return noiseTex({ base: '#d99a7a', blobs: ['#e3a888', '#c98468', '#eab49a', '#d08a72'], veins: '#b06a62', veinN: 4, seed, spots: 900, spotCol: '#7a4434' }); }
+// --- mosquito lands on skin ---
+SC.landing = (p) => {
+  const s = baseScene('#3a2620', 3, 14), cam = new THREE.PerspectiveCamera(40, W / H, 0.02, 60);
+  const tx = skinTex(51); tx.repeat.set(4, 4); const b = bumpTex(52, 512, 600, 0.35); b.repeat.set(4, 4);
+  const skin = new THREE.Mesh(new THREE.PlaneGeometry(20, 20, 2, 2).rotateX(-Math.PI / 2), new THREE.MeshPhysicalMaterial({ map: tx, bumpMap: b, bumpScale: 3, roughness: 0.55, sheen: 0.6, sheenColor: new THREE.Color('#ffb0a0') })); s.add(skin);
+  const hr = rng(53), hairs = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.002, 0.005, 1, 5), glossy('#6a4a34', { rough: 0.6, opacity: 0.8 }), 90);
+  for (let i = 0; i < 90; i++) { DUMMY.position.set((hr() - .5) * 9, 0.08, (hr() - .5) * 9 - 2); DUMMY.rotation.set(1.2 + hr() * 0.3, hr() * 6, 0); DUMMY.scale.set(1, 0.2 + hr() * 0.15, 1); DUMMY.updateMatrix(); hairs.setMatrixAt(i, DUMMY.matrix); } s.add(hairs);
+  const m = mosquito(); m.scale.setScalar(1.0); s.add(m);
+  const sun = new THREE.DirectionalLight('#fff2e0', 2.6); sun.position.set(3, 6, 4); s.add(sun); s.add(new THREE.HemisphereLight('#ffe8d8', '#804030', 0.9));
+  return { s, cam, update(k, t) {
+    const land = ease(seg(k, 0, 0.55)); m.position.set(lerp(-1.4, 0, land), lerp(1.7, 1.03, land), 0); m.rotation.set(0, -0.4, -0.08 + 0.06 * Math.sin(t * 3) * (1 - land));
+    const f = Math.sin(t * 90) * (land < 1 ? 1 : 0.05); m.userData.w1.rotation.x = Math.PI / 2 + 0.25 + f * 0.6; m.userData['w-1'].rotation.x = Math.PI / 2 - 0.25 - f * 0.6;
+    if (p.swell) { const sw = ease(seg(k, 0.1, 0.9)); m.userData.abd.scale.set(1 + sw * 0.25, 1 + sw * 1.1, 1 + sw * 1.1); m.userData.abd.userData.mat.emissiveIntensity = sw * 0.9; m.userData.abd.userData.mat.color.set(sw > 0.3 ? '#8a1018' : '#3a2a26'); }
+    const ca = p.swell ? 0.3 + k * 0.4 : -0.1 + k * 0.4; const cd = p.swell ? 2.4 : 3.4; cam.position.set(Math.sin(ca) * cd + 0.1, lerp(0.9, 0.6, k), Math.cos(ca) * cd); cam.lookAt(p.swell ? -0.4 : 0.1, 0.55, 0);
+  } };
+};
+// --- proboscis close-up: the sheath peels back and six needles fan out ---
+SC.stylets = (p) => {
+  const s = baseScene('#24140f', 1, 10), cam = new THREE.PerspectiveCamera(38, W / H, 0.01, 40);
+  const tx = skinTex(61); tx.repeat.set(2, 2); const b = bumpTex(62, 512, 500, 0.4); b.repeat.set(2, 2);
+  s.add(new THREE.Mesh(new THREE.PlaneGeometry(12, 12).rotateX(-Math.PI / 2), new THREE.MeshPhysicalMaterial({ map: tx, bumpMap: b, bumpScale: 3, roughness: 0.55, sheen: 0.6, sheenColor: new THREE.Color('#ffb0a0') })));
+  const cols = ['#e8c070', '#e8c070', '#d06a4a', '#9ad0e8', '#c8a0e0', '#f0e0b0'], st = [];
+  for (let i = 0; i < 6; i++) { const g = new THREE.CylinderGeometry(0.012, 0.03, 2.4, 10, 1); g.translate(0, 1.2, 0);
+    const m = new THREE.Mesh(g, glossy(cols[i], { rough: 0.25, em: cols[i], ei: 0.25 })); s.add(m); st.push(m);
+    if (i < 2) for (let j = 0; j < 9; j++) { const tooth = new THREE.Mesh(new THREE.ConeGeometry(0.018, 0.06, 6), m.material); tooth.position.set(0.025, 0.06 + j * 0.06, 0); tooth.rotation.z = -1.2; m.add(tooth); } }
+  const sheath = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 1.6, 16, 1, true).translate(0, 0.8, 0), glossy('#3a2a24', { rough: 0.4, side: THREE.DoubleSide })); s.add(sheath);
+  const L = new THREE.DirectionalLight('#fff0e0', 3); L.position.set(2, 4, 3); s.add(L); s.add(new THREE.HemisphereLight('#ffe0d0', '#603020', 0.8));
+  const rim = new THREE.PointLight('#8ad0ff', 6, 5); rim.position.set(-1, 1.5, -1); s.add(rim);
+  return { s, cam, update(k, t) {
+    const sp = ease(seg(k, 0.25, 0.8)); const base = V(0, 0.15, 0);
+    st.forEach((m, i) => { const a = (i / 6) * Math.PI * 2 + 0.3; m.position.set(base.x + Math.cos(a) * 0.04 * sp, base.y + 1.9, base.z + Math.sin(a) * 0.04 * sp); m.rotation.set(Math.PI + Math.sin(a) * 0.32 * sp, 0, -Math.cos(a) * 0.32 * sp + (i < 2 ? Math.sin(t * 14 + i * 3) * 0.03 * sp : 0)); });
+    sheath.position.set(0, 2.1, 0); sheath.rotation.set(0, 0, Math.PI - 0.0 + sp * 0.9); sheath.position.x = -sp * 0.55; sheath.position.y = 2.1 + sp * 0.2;
+    const ang = 0.4 + k * 0.6; cam.position.set(Math.sin(ang) * 2.1, 0.7, Math.cos(ang) * 2.1); cam.lookAt(0, 0.55, 0);
+  } };
+};
+// --- skin cross-section: saws cut, tube finds a vessel, saliva in, blood up, itch swelling ---
+SC.section = (p) => {
+  const s = baseScene('#120808', 4, 20), cam = new THREE.PerspectiveCamera(42, W / H, 0.02, 60);
+  const lay = (y, h, col, tex) => { const m = new THREE.Mesh(new THREE.BoxGeometry(6, h, 3, 120, 8, 40), tex ? flesh({ tex, repeat: [2, 0.5], rough: 0.45 }) : glossy(col, { rough: 0.5 })); m.position.set(0, y - h / 2, -1.5); s.add(m); return m; };
+  const top = lay(0, 0.35, '#e0a688'); top.material = new THREE.MeshPhysicalMaterial({ map: skinTex(71), roughness: 0.5, sheen: 0.5, sheenColor: new THREE.Color('#ffc0a8') });
+  const derm = lay(-0.35, 1.5, 0, { base: '#c45a5a', blobs: ['#d87070', '#a83e48', '#e89090'], veins: '#801828', seed: 72 });
+  lay(-1.85, 1.3, 0, { base: '#e0b050', blobs: ['#f0c860', '#c89838', '#f8dc88'], veins: '#a07030', veinN: 6, seed: 73 });
+  const topP = top.geometry.attributes.position, top0 = Float32Array.from(topP.array);
+  const vc = new THREE.CatmullRomCurve3([V(-3.2, -1.25, 0), V(0, -1.2, 0), V(3.2, -1.3, 0)]);
+  const vessel = new THREE.Mesh(new THREE.TubeGeometry(vc, 80, 0.32, 32), glossy('#8a0a16', { rough: 0.2, opacity: 0.6, side: THREE.DoubleSide, depthWrite: false })); s.add(vessel);
+  const nc = 70, cells = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 16, 10).scale(1, 0.4, 1), glossy('#d01020', { rough: 0.15, em: '#500008', ei: 0.5 }), nc); s.add(cells);
+  const cr = rng(74), cs = [...Array(nc)].map(() => [cr(), cr(), cr(), cr()]);
+  const tip = V(0.15, -0.92, 0.12);
+  const fasc = new THREE.Group(); s.add(fasc);
+  const stM = glossy('#e8c070', { rough: 0.25, em: '#a07020', ei: 0.2 });
+  const saws = [0, 1].map((i) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.05, 2.2, 10).translate(0, 1.1, 0), stM); fasc.add(m); for (let j = 0; j < 6; j++) { const th = new THREE.Mesh(new THREE.ConeGeometry(0.03, 0.08, 6), stM); th.position.set(0.04, 0.08 + j * 0.08, 0); th.rotation.z = -1.2; m.add(th); } return m; });
+  const lc = new THREE.CatmullRomCurve3([V(0, 2.2, 0.12), V(0, 0.6, 0.12), V(0.05, -0.3, 0.12), tip]);
+  const labrum = new THREE.Mesh(new THREE.TubeGeometry(lc, 60, 0.05, 12), glossy('#f0d898', { rough: 0.2, opacity: 0.7, em: '#806020', ei: 0.3 })); s.add(labrum);
+  const nsal = 60, sal = particles(nsal, '#7dff6a', 1, { em: '#40c030', ei: 1.4, opacity: 0.9 }); s.add(sal);
+  const nbl = 40, bl = particles(nbl, '#ff1830', 1, { em: '#a00010', ei: 1.0 }); s.add(bl);
+  const nim = 26, imm = particles(nim, '#f4f0ff', 1, { em: '#a0a0ff', ei: 0.5 }); s.add(imm);
+  const glow = new THREE.PointLight('#ff4060', 0, 3, 2); glow.position.set(0.1, 0.1, 0.6); s.add(glow);
+  const L = new THREE.DirectionalLight('#fff0e8', 2.8); L.position.set(2, 5, 6); s.add(L); s.add(new THREE.HemisphereLight('#ffe8e0', '#401818', 0.7));
+  const ph = p.phase;
+  return { s, cam, update(k, t) {
+    const dig = ph === 'saw' ? ease(seg(k, 0.0, 0.9)) : 1;
+    saws.forEach((m, i) => { m.position.set(-0.05 + i * 0.12, 0.35 - dig * 0.6 + Math.sin(t * 18 + i * Math.PI) * 0.05 * (ph === 'saw' ? 1 : 0.2), 0.14); m.rotation.z = (i ? -1 : 1) * 0.06; });
+    const reach = ph === 'saw' ? ease(seg(k, 0.35, 1)) : 1; labrum.scale.set(1, 1, 1); labrum.position.y = (1 - reach) * 1.15; labrum.position.x = Math.sin(t * 5) * 0.04 * (1 - reach);
+    const tp = tip.clone(); tp.y += (1 - reach) * 1.15;
+    for (let i = 0; i < nc; i++) { const [a, b, c] = cs[i]; const x = ((a + t * 0.18 * (0.8 + b * 0.4)) % 1) * 6.4 - 3.2; const pos = vc.getPointAt(clamp((x + 3.2) / 6.4)).add(V(0, (b - .5) * 0.36, (c - .5) * 0.36));
+      if (ph === 'drink' && Math.abs(x - tip.x) < 0.6) pos.lerp(tp, 0.35 * (1 - Math.abs(x - tip.x) / 0.6)); setInst(cells, i, pos, 0.07, a * 6 + t); } cells.instanceMatrix.needsUpdate = true;
+    const salOn = ph === 'drink' ? 1 : 0; for (let i = 0; i < nsal; i++) { const life = (t * 0.6 + i / nsal) % 1, a = i * 2.4; const pos = tp.clone().add(V(Math.cos(a) * life * 0.7, -life * 0.25 + Math.sin(a * 1.7) * life * 0.2, Math.sin(a) * life * 0.5)); setInst(sal, i, pos, salOn * 0.05 * (1 - life)); } sal.instanceMatrix.needsUpdate = true;
+    for (let i = 0; i < nbl; i++) { const life = (t * 0.9 + i / nbl) % 1; const pos = lc.getPointAt(clamp(1 - life)); pos.y += labrum.position.y; setInst(bl, i, pos, salOn * 0.035, 0); } bl.instanceMatrix.needsUpdate = true;
+    const itch = ph === 'itch' ? ease(seg(k, 0.0, 0.8)) : 0;
+    for (let i = 0; i < topP.count; i++) { const x = top0[i * 3], y = top0[i * 3 + 1], z = top0[i * 3 + 2]; const d2 = x * x + (z + 1.5) * (z + 1.5) * 0.15; topP.setY(i, y + (y > 0.1 - 0.35 / 2 ? itch * 0.55 * Math.exp(-d2 * 1.2) : itch * 0.3 * Math.exp(-d2 * 1.2))); } topP.needsUpdate = true; top.geometry.computeVertexNormals();
+    if (ph === 'itch') { saws.forEach((m) => (m.visible = false)); labrum.visible = false; top.material.color.setRGB(1, lerp(1, 0.75, itch), lerp(1, 0.75, itch)); }
+    for (let i = 0; i < nim; i++) { const a = i * 2.39996, rr = 0.25 + (i % 7) * 0.12; const pos = V(Math.cos(a + t * 0.4) * rr * (1.6 - itch), lerp(-1.0, -0.45, itch) + Math.sin(a * 3 + t) * 0.15, 0.15 + Math.abs(Math.sin(a + t * 0.4)) * rr * 0.3); setInst(imm, i, pos, itch * 0.09, a); } imm.instanceMatrix.needsUpdate = true;
+    glow.intensity = itch * (5 + 2 * Math.sin(t * 5));
+    const zoom = ph === 'saw' ? lerp(5.4, 4.2, ease(k)) : ph === 'drink' ? lerp(3.6, 3.0, ease(k)) : lerp(5.2, 4.6, ease(k)); const ang = ph === 'itch' ? 0.35 : 0.15 + k * 0.1;
+    cam.position.set(Math.sin(ang) * zoom, ph === 'itch' ? 1.2 : 0.1, Math.cos(ang) * zoom); cam.lookAt(0.1, ph === 'itch' ? -0.4 : -0.6, 0);
+  } };
+};
+// --- knuckle joint: bones in a fluid capsule; pull apart -> bubble pops into being; then dissolves ---
+function bone(flip) { const pts = []; for (let i = 0; i <= 40; i++) { const t = i / 40, y = t * 3; const r = 0.32 + 0.28 * Math.exp(-(((y - 0.25) / 0.4) ** 2)) + (t > 0.97 ? -0.3 * (t - 0.97) / 0.03 : 0); pts.push(new THREE.Vector2(Math.max(0.001, i === 0 ? 0.001 : r * (i < 3 ? Math.sin(i / 3 * Math.PI / 2) : 1)), y)); }
+  const g = new THREE.LatheGeometry(pts, 48); if (flip) g.rotateZ(Math.PI); return new THREE.Mesh(g, glossy('#efe4cc', { rough: 0.45, cc: 0.5, bump: bumpTex(81, 256, 300, 0.2), bumpScale: 0.8 })); }
+SC.joint = (p) => {
+  const s = baseScene('#14060a', 3, 16), cam = new THREE.PerspectiveCamera(45, W / H, 0.02, 60);
+  const b1 = bone(false), b2 = bone(true); s.add(b1, b2);
+  const cart = glossy('#c8e4ff', { rough: 0.1, opacity: 0.35, em: '#4a80c0', ei: 0.2, depthWrite: false });
+  const capM = flesh({ tex: { base: '#c86a70', blobs: ['#e08890', '#a04850'], veins: '#802038', veinN: 30, seed: 82 }, opacity: 0.32, rough: 0.2 }); capM.depthWrite = false;
+  const cap = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 48), capM); cap.scale.set(0.95, 1.25, 0.95); s.add(cap);
+  const fluid = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), glossy('#8cd0ff', { rough: 0.02, opacity: 0.18, em: '#2a6090', ei: 0.4, depthWrite: false })); fluid.scale.set(0.8, 1.05, 0.8); s.add(fluid);
+  const bub = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), new THREE.MeshPhysicalMaterial({ color: '#dff4ff', roughness: 0, metalness: 0.2, transparent: true, opacity: 0.7, iridescence: 1, clearcoat: 1, emissive: '#6ab8ff', emissiveIntensity: 0.25, envMapIntensity: 3 })); s.add(bub);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(1, 0.02, 8, 80), new THREE.MeshBasicMaterial({ color: '#cff2ff', transparent: true })); s.add(ring);
+  const nsm = 40, small = particles(nsm, '#e8f8ff', 1, { em: '#80c0ff', ei: 0.6, opacity: 0.7 }); s.add(small);
+  const flash = new THREE.PointLight('#d0f0ff', 0, 6, 1.5); s.add(flash);
+  const L = new THREE.PointLight('#ffe8e0', 12, 14, 1.2); L.position.set(2.5, 2, 3); s.add(L); const L2 = new THREE.PointLight('#6aa8ff', 10, 10); L2.position.set(-3, -1, -2); s.add(L2); s.add(new THREE.AmbientLight('#ff8080', 0.25));
+  const ph = p.phase, POP = 0.42;
+  return { s, cam, update(k, t) {
+    let gap = 0.02, bs = 0;
+    if (ph === 'pop') { gap = 0.02 + 0.22 * ease(seg(k, 0.05, POP)); bs = k > POP ? 0.34 * (1 - Math.exp(-(k - POP) * 60)) : 0; }
+    if (ph === 'dissolve') { gap = 0.08; bs = 0.34 * (1 - ease(seg(k, 0.05, 1)) * 0.85); }
+    if (ph === 'idle') gap = 0.02 + 0.01 * Math.sin(t * 2);
+    b1.position.y = 0.28 + gap; b2.position.y = -0.28 - gap; cap.scale.y = 1.25 + gap * 1.2; fluid.scale.y = 1.05 + gap;
+    bub.scale.setScalar(Math.max(bs, 0.0001)); bub.visible = bs > 0.005; bub.position.set(0.05, 0, 0.15);
+    const rk = ph === 'pop' ? seg(k, POP, POP + 0.3) : 0; ring.visible = rk > 0 && rk < 1; ring.scale.setScalar(0.3 + rk * 2.2); ring.material.opacity = 1 - rk; ring.lookAt(cam.position);
+    flash.intensity = ph === 'pop' ? 40 * Math.exp(-Math.max(0, k - POP) * 25) * (k > POP ? 1 : 0) : 0;
+    for (let i = 0; i < nsm; i++) { const a = i * 2.4, life = (t * 0.25 + i / nsm) % 1; const on = ph === 'dissolve' ? 1 : 0; setInst(small, i, V(Math.cos(a) * (0.3 + life * 0.4), (life - 0.5) * 0.6, Math.sin(a) * (0.3 + life * 0.4)), on * 0.025 * (1 - life)); } small.instanceMatrix.needsUpdate = true;
+    capM.userData.u.gPos.value.set(0, 0, 0); capM.userData.u.gAmt.value = ph === 'idle' ? 0.25 : 0;
+    const shake = ph === 'pop' && k > POP && k < POP + 0.08 ? (Math.random() - .5) * 0.06 : 0;
+    const ang = (p.ang ?? 0.5) + k * 0.5, dist = ph === 'pop' ? lerp(5.2, 4.2, ease(k)) : ph === 'dissolve' ? lerp(3.6, 3.1, k) : lerp(6, 5, ease(k));
+    cam.position.set(Math.sin(ang) * dist + shake, 0.5 + shake, Math.cos(ang) * dist); cam.lookAt(0, 0, 0);
+  } };
+};
+// --- palate: ice cream touches the roof of the mouth; vessels clamp then swell; nerve fires up to the forehead ---
+SC.palate = (p) => {
+  const s = baseScene('#1a0608', 3, 16), cam = new THREE.PerspectiveCamera(55, W / H, 0.02, 60);
+  const dome = (x, y) => -0.16 * x * x + 0.05 * Math.pow(Math.abs(Math.sin(y * 2.4 + Math.sin(x * 1.4) * 0.8)), 4) * Math.max(0, 1 - Math.abs(x) / 1.6) * 3 - 0.05 * Math.exp(-x * x * 30);
+  const pg = new THREE.PlaneGeometry(8, 8, 180, 180); const pp = pg.attributes.position;
+  for (let i = 0; i < pp.count; i++) pp.setZ(i, -dome(pp.getX(i), pp.getY(i)));
+  pg.computeVertexNormals(); pg.rotateX(Math.PI / 2);
+  const RY = 1.6, roofY = (x, z) => RY + dome(x, z);
+  const roofM = flesh({ tex: { base: '#c85a6a', blobs: ['#e08090', '#a83c50', '#f09aa6'], veins: '#902040', veinN: 40, seed: 91 }, repeat: [2, 2], rough: 0.22, glow: '#ff2a3a', glowK: 0.5 });
+  const roof = new THREE.Mesh(pg, roofM); roof.position.y = RY; s.add(roof);
+  const vr = rng(92), vcs = [];
+  for (let i = 0; i < 6; i++) { const x0 = (vr() - .5) * 2.4, pts = []; for (let j = 0; j <= 8; j++) { const z = -2.5 + j * 0.6, x = x0 + Math.sin(j * 1.3 + i) * 0.25; pts.push(V(x, roofY(x, z) - 0.04, z)); } vcs.push(new THREE.CatmullRomCurve3(pts)); }
+  const vMat = glossy('#b0101c', { rough: 0.2, em: '#600010', ei: 0.4 }); const vs = vcs.map((c) => { const m = new THREE.Mesh(new THREE.TubeGeometry(c, 48, 0.05, 10), vMat); s.add(m); return m; });
+  let lastR = 0.05; const setR = (r) => { if (Math.abs(r - lastR) < 0.002) return; lastR = r; vs.forEach((m, i) => { m.geometry.dispose(); m.geometry = new THREE.TubeGeometry(vcs[i], 48, r, 10); }); };
+  const nc = new THREE.CatmullRomCurve3([V(0.2, 1.5, 0.4), V(0.35, 1.9, -0.4), V(0.3, 2.8, -1.4), V(0.1, 4.2, -2.0), V(0, 5.8, -2.4)]);
+  const nerve = new THREE.Mesh(new THREE.TubeGeometry(nc, 80, 0.05, 10), glossy('#ffd84a', { rough: 0.3, em: '#c09010', ei: 0.6 })); s.add(nerve);
+  const np = particles(6, '#fff6a0', 1, { em: '#ffe040', ei: 6 }); s.add(np);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(2.2, 64, 48), new THREE.MeshPhysicalMaterial({ color: '#ffd0c0', transparent: true, opacity: 0.12, roughness: 0.2, depthWrite: false, side: THREE.BackSide, emissive: '#ff2020', emissiveIntensity: 0 })); head.position.set(0, 5.6, -2.6); s.add(head);
+  const ice = blob('#ffc2d8', { amp: 0.1, seed: 93, rough: 0.6 }); ice.scale.setScalar(0.55); s.add(ice);
+  const tongue = blob('#e06a7a', { amp: 0.05, seed: 94, stretch: [1.5, 0.55, 2.0], rough: 0.3 }); s.add(tongue);
+  const pain = new THREE.PointLight('#ff2020', 0, 8, 1.5); pain.position.set(0, 5.6, -2.2); s.add(pain);
+  const L = new THREE.PointLight('#fff0e4', 12, 14, 1.2); L.position.set(1.5, -0.8, 3); s.add(L); s.add(new THREE.AmbientLight('#ff7080', 0.4));
+  const ph = p.phase, top = roofY(0, 0.4);
+  return { s, cam, update(k, t) {
+    const u = roofM.userData.u; u.fPos.value.set(0, top, 0.4); let frost = 0, vR = 0.05, hot = 0, fire = 0, tg = -3, iceY = top - 0.5;
+    if (ph === 'touch') { iceY = lerp(-0.8, top - 0.5, ease(seg(k, 0, 0.45))); frost = ease(seg(k, 0.45, 1)); u.fR.value = lerp(0.2, 2.4, frost); }
+    if (ph === 'clamp') { frost = 1; u.fR.value = 2.4; const c = seg(k, 0, 0.4), d = seg(k, 0.55, 0.8); vR = d > 0 ? lerp(0.02, 0.1, ease(d)) : lerp(0.05, 0.02, ease(c)); hot = ease(d); }
+    if (ph === 'fire') { frost = 0.8; u.fR.value = 2.4; vR = 0.1 + 0.012 * Math.sin(t * 8); hot = 1; fire = 1; }
+    if (ph === 'fix') { iceY = -4; tg = lerp(-1.6, top - 0.45, ease(seg(k, 0, 0.45))); frost = 1 - ease(seg(k, 0.4, 1)); u.fR.value = 2.4; vR = lerp(0.1, 0.05, ease(seg(k, 0.4, 1))); hot = 1 - ease(seg(k, 0.4, 1)); }
+    setR(vR); vMat.color.set(hot > 0.01 ? '#ff2a3a' : frost > 0.5 && ph === 'clamp' ? '#6a2a7a' : '#b0101c'); vMat.emissive.copy(vMat.color); vMat.emissiveIntensity = 0.3 + hot * 0.9;
+    u.frost.value = frost; ice.position.set(0, iceY, 0.4); ice.rotation.y = t * 0.2; tongue.position.set(0, tg, 0.2);
+    u.gPos.value.set(0, top, 0.2); u.gAmt.value = hot * 0.35;
+    for (let i = 0; i < 6; i++) { const life = (t * 0.9 + i / 6) % 1; setInst(np, i, nc.getPointAt(life), fire * 0.11, 0); } np.instanceMatrix.needsUpdate = true;
+    nerve.material.emissiveIntensity = fire ? 1.5 + Math.sin(t * 12) : 0.4; nerve.visible = ph === 'fire' || ph === 'clamp';
+    const pk = ease(seg(k, 0.3, 0.8)); pain.intensity = fire * 40 * (0.6 + 0.4 * Math.sin(t * 6)) * pk; head.material.opacity = 0.05 + fire * 0.15 * pk; head.material.emissiveIntensity = fire * pk * (0.3 + 0.2 * Math.sin(t * 6));
+    if (ph === 'fire') { const up = ease(seg(k, 0.1, 0.8)); cam.position.set(2.2, lerp(0.0, 3.6, up), lerp(3.4, 3.8, up)); cam.lookAt(0.2, lerp(1.5, 4.8, up), lerp(0, -1.8, up)); }
+    else { const ang = 0.3 + k * 0.25; cam.position.set(Math.sin(ang) * 3.2, ph === 'fix' ? -0.7 : -0.5, Math.cos(ang) * 3.2 + 0.4); cam.lookAt(0, 1.0, 0.2); }
+  } };
+};
+
+// ================= renderer =================
+let P = null, cur = null, curKey = '', comp = null, bloom = null;
+const cache = {};
+function getShot(sh) { const key = sh.scene + JSON.stringify(sh.p || {}); if (!cache[key]) cache[key] = SC[sh.scene](sh.p || {}); return cache[key]; }
+// soft vignette + warm grade + light grain
+const Grade = { uniforms: { tDiffuse: { value: null }, time: { value: 0 } }, vertexShader: 'varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float time; varying vec2 vUv; float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+  void main(){ vec4 c=texture2D(tDiffuse,vUv); vec2 d=vUv-.5; d.y*=1.3; float v=smoothstep(.85,.25,length(d)); c.rgb*=mix(.35,1.,v); c.rgb+= (h(vUv*1000.+time)-.5)*.035; gl_FragColor=c; }` };
+let gradeP = null;
+function setup() { comp = new EffectComposer(R); comp.setSize(W, H); }
+function wrapText(t, maxW, size) { X.font = `900 ${size}px "Inter", "DejaVu Sans", sans-serif`; const words = t.split(' '), lines = []; let l = '';
+  for (const w of words) { const tt = l ? l + ' ' + w : w; if (X.measureText(tt).width > maxW && l) { lines.push(l); l = w; } else l = tt; } if (l) lines.push(l); return lines; }
+function caption(text, kind, a) {
+  const size = kind === 'q' ? 64 : kind === 'a' ? 66 : 50, y0 = kind === 'q' ? H * 0.16 : kind === 'a' ? H * 0.42 : H * 0.70;
+  const lines = wrapText(text, W * 0.84, size); X.save(); X.globalAlpha = a; X.textAlign = 'center'; X.textBaseline = 'middle'; X.lineJoin = 'round';
+  lines.forEach((l, i) => { const y = y0 + (i - (lines.length - 1) / 2) * size * 1.12; X.lineWidth = size * 0.22; X.strokeStyle = '#000'; X.strokeText(l, W / 2, y);
+    X.fillStyle = kind === 'a' ? '#ffe14a' : '#fff'; X.fillText(l, W / 2, y); });
+  X.restore();
+}
+function render(f) {
+  const t = f / P.fps, sh = P.shots.find((s) => f >= s.from && f < s.to) || P.shots.at(-1), k = (f - sh.from) / Math.max(1, sh.to - sh.from);
+  const S = getShot(sh); S.update(k, t + (sh.tOff || 0));
+  if (curKey !== sh.from) { curKey = sh.from; comp.passes.length = 0; comp.addPass(new RenderPass(S.s, S.cam)); bloom = new UnrealBloomPass(new THREE.Vector2(W, H), sh.bloom ?? 0.35, 0.45, 0.85); comp.addPass(bloom);
+    gradeP = new ShaderPass(Grade); comp.addPass(gradeP); comp.addPass(new OutputPass()); }
+  gradeP.uniforms.time.value = t; comp.render();
+  X.drawImage(GC, 0, 0, W, H);
+  // fade from/to black at the very start / end of a shot when asked
+  const fin = sh.fadeIn ? clamp((f - sh.from) / sh.fadeIn) : 1; if (fin < 1) { X.fillStyle = `rgba(0,0,0,${1 - fin})`; X.fillRect(0, 0, W, H); }
+  for (const c of P.caps) if (f >= c.from && f < c.to) { const a = c.kind === 'a' ? clamp((f - c.from) / 4) : 1; if (c.kind === 'a') { X.fillStyle = `rgba(0,0,0,${0.35 * a})`; X.fillRect(0, 0, W, H); } caption(c.text, c.kind, a); }
+}
+window.init = (plan) => { P = plan; setup(); return true; };
+window.render = render; window.ready = true;
+</script></body></html>

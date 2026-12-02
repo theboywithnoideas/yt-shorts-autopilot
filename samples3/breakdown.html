@@ -1,0 +1,95 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}#g{display:none}</style></head>
+<body><canvas id="g"></canvas><canvas id="c"></canvas>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+// Breakdown engine: product turns in a dark studio, then explodes upward part by part; thin leader lines to one label column on the right.
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const W = 720, H = 1280, GC = document.getElementById('g'), C = document.getElementById('c'); C.width = W; C.height = H; const X = C.getContext('2d');
+const R = new THREE.WebGLRenderer({ canvas: GC, antialias: true, preserveDrawingBuffer: true, alpha: true }); R.setSize(W, H, false); R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.0; R.setClearColor(0, 0);
+const ENV = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), 0.04).texture;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), lerp = (a, b, k) => a + (b - a) * k, ease = (k) => { k = clamp(k); return k * k * (3 - 2 * k); }, seg = (t, a, b) => clamp((t - a) / (b - a));
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+function cv(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+function texFrom(w, h, draw) { const c = cv(w, h); draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
+const mat = (o) => new THREE.MeshPhysicalMaterial({ color: o.color || '#888', roughness: o.rough ?? 0.4, metalness: o.metal ?? 0, clearcoat: o.clearcoat ?? 0, clearcoatRoughness: 0.15, transmission: o.transmission ?? 0, thickness: 2, map: o.map || null, emissive: o.em || '#000', emissiveIntensity: o.ei ?? 1, side: THREE.DoubleSide, transparent: !!o.opacity, opacity: o.opacity ?? 1 });
+// profile helpers (radius, y) -> lathe
+function lathe(profile, o, seg = 96) { return new THREE.Mesh(new THREE.LatheGeometry(profile.map(([r, y]) => new THREE.Vector2(r, y)), seg), mat(o)); }
+function tubeP(ro, ri, h, bevel = 0.2) { return [[ri, 0], [ro - bevel, 0], [ro, bevel], [ro, h - bevel], [ro - bevel, h], [ri, h], [ri, 0]]; }
+function cylP(r, h, b = 0.3) { return [[0, 0], [r - b, 0], [r, b], [r, h - b], [r - b, h], [0, h]]; }
+const SHAPES = {
+  lathe: (p) => lathe(p.profile, p),
+  tube: (p) => lathe(tubeP(p.ro, p.ri, p.h, p.bevel ?? 0.2), p),
+  cyl: (p) => lathe(cylP(p.r, p.h, p.bevel ?? 0.3), p),
+  can: (p) => { const g = new THREE.Group(); const body = lathe([[p.r - 0.3, 0], [p.r, 0.3], [p.r, p.h], [p.r - 0.3, p.h]], { ...p, map: p.label ? texFrom(1024, 512, (x, w, h) => { const gr = x.createLinearGradient(0, 0, 0, h); p.label.forEach((c, i) => gr.addColorStop(i / (p.label.length - 1), c)); x.fillStyle = gr; x.fillRect(0, 0, w, h);
+      x.save(); x.translate(w * 0.3, h / 2); x.rotate(-Math.PI / 2); x.fillStyle = '#fff'; x.font = '900 150px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(p.text || '', 0, 0); x.restore();
+      x.fillStyle = '#fff'; x.font = '800 80px sans-serif'; x.save(); x.translate(w * 0.78, h / 2); x.rotate(-Math.PI / 2); x.textAlign = 'center'; x.fillText(p.text2 || '', 0, 0); x.restore(); }) : null }); g.add(body);
+    const inner = lathe([[p.r - 0.35, 0], [p.r - 0.35, p.h]], { color: '#9aa0a8', metal: 1, rough: 0.35 }); g.add(inner); return g; },
+  pcb: (p) => { const g = new THREE.Group(); const t = texFrom(1024, 1024, (x, w, h) => { x.fillStyle = '#0d5a2c'; x.fillRect(0, 0, w, h); x.strokeStyle = '#c8a040'; x.lineWidth = 5; let s = 7;
+      const r = () => (s = (s * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 90; i++) { let px = r() * w, py = r() * h; x.beginPath(); x.moveTo(px, py); for (let j = 0; j < 4; j++) { r() < .5 ? (px += (r() - .5) * 300) : (py += (r() - .5) * 300); x.lineTo(px, py); } x.stroke(); x.fillStyle = '#d8b050'; x.beginPath(); x.arc(px, py, 9, 0, 7); x.fill(); } });
+    const board = new THREE.Mesh(new THREE.CylinderGeometry(p.r, p.r, 1.6, 96), [mat({ color: '#0d4a24', rough: 0.6 }), mat({ map: t, rough: 0.5, clearcoat: 0.6 }), mat({ map: t, rough: 0.5 })]); g.add(board);
+    const rr = (() => { let s = 11; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
+    for (const [w, d, h, col] of p.chips || []) { const a = rr() * 6.28, rad = rr() * p.r * 0.6; const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat({ color: col, rough: 0.4, metal: col === '#c0c4c8' ? 1 : 0 })); m.position.set(Math.cos(a) * rad, 0.8 + h / 2, Math.sin(a) * rad); m.rotation.y = rr() * 3; g.add(m); }
+    return g; },
+  grilleDome: (p) => { const t = texFrom(1024, 256, (x, w, h) => { x.fillStyle = p.color; x.fillRect(0, 0, w, h); x.fillStyle = '#1a1c20'; for (let i = 0; i < 48; i++) x.fillRect(i * w / 48 + 4, h * 0.35, w / 48 * 0.45, h * 0.4); });
+    const pr = []; for (let i = 0; i <= 30; i++) { const a = i / 30 * Math.PI / 2; pr.push([p.r * Math.cos(a) * (i === 30 ? 0.001 : 1), p.h * Math.sin(a)]); } const m = lathe(pr, { ...p, map: t }); m.material.map.wrapS = THREE.RepeatWrapping; return m; },
+  driver: (p) => { const g = new THREE.Group(); g.add(lathe(cylP(p.r, 0.5, 0.1), { color: '#c9a24a', metal: 1, rough: 0.3 })); const c2 = lathe(cylP(p.r * 0.7, 0.9, 0.1), { color: '#e8e4da', rough: 0.5 }); g.add(c2); const c3 = lathe(cylP(p.r * 0.55, 1.1, 0.1), { color: '#d0d4d8', metal: 1, rough: 0.25 }); g.add(c3);
+    for (const sd of [-1, 1]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, p.r * 0.9, 8), mat({ color: sd > 0 ? '#c02020' : '#202020' })); w.rotation.z = Math.PI / 2; w.position.set(p.r * 0.9, 0.6, sd * 2); g.add(w); } return g; },
+  box: (p) => { const g = new THREE.Group(); const t = p.text ? texFrom(512, 512, (x, w, h) => { x.fillStyle = p.color; x.fillRect(0, 0, w, h); x.fillStyle = p.band || '#f0c020'; x.fillRect(0, h * 0.62, w, h * 0.18); x.fillStyle = '#fff'; x.font = '900 150px sans-serif'; x.textAlign = 'center'; x.fillText(p.text, w / 2, h * 0.45); }) : null;
+    const m = new THREE.Mesh(new THREE.BoxGeometry(p.w, p.h, p.d, 1, 1, 1), mat({ ...p, map: t })); m.position.y = p.h / 2; g.add(m);
+    for (const [dx, hex] of p.snaps || []) { const s = lathe(hex ? [[0, 0], [2.6, 0], [2.6, 2.5], [0, 2.5]] : [[0, 0], [1.6, 0], [1.6, 2.5], [2.4, 2.8], [1.6, 3.2], [0, 3.2]], { color: '#c8ccd2', metal: 1, rough: 0.25 }, hex ? 6 : 32); s.position.set(dx, p.h, 0); g.add(s); }
+    return g; },
+  nail: (p) => { const g = new THREE.Group(); g.add(lathe([[0.001, 0], [p.r * 0.2, 0], [p.r, p.r * 2], [p.r, p.h], [p.head, p.h], [p.head, p.h + 0.6], [0.001, p.h + 0.6]], { color: '#d8b050', metal: 1, rough: 0.22 })); return g; },
+  bumpyCyl: (p) => { const m = lathe(cylP(p.r, p.h, 0.6), p); const t = texFrom(512, 512, (x, w, h) => { x.fillStyle = p.color; x.fillRect(0, 0, w, h); for (let i = 0; i < 4000; i++) { x.fillStyle = Math.random() < .5 ? '#ffffff22' : '#00000033'; x.beginPath(); x.arc(Math.random() * w, Math.random() * h, 1 + Math.random() * 4, 0, 7); x.fill(); } });
+    m.material.map = t; m.material.bumpMap = t; m.material.bumpScale = 2; m.material.needsUpdate = true; return m; },
+};
+let P, scene, cam, comp, root, parts = [];
+function init(plan) {
+  P = plan; scene = new THREE.Scene(); scene.environment = ENV; scene.environmentIntensity = 0.5;
+  cam = new THREE.PerspectiveCamera(30, W / H, 1, 5000);
+  const key = new THREE.DirectionalLight('#fff4e8', 2.4); key.position.set(-120, 200, 160); scene.add(key);
+  const rim = new THREE.DirectionalLight('#7fb0ff', 2.0); rim.position.set(150, 60, -200); scene.add(rim);
+  const rim2 = new THREE.DirectionalLight('#ffd0a0', 0.9); rim2.position.set(-200, -40, -100); scene.add(rim2);
+  scene.add(new THREE.AmbientLight('#404860', 0.6));
+  root = new THREE.Group(); scene.add(root);
+  const axis = P.axis === 'x' ? 1 : 0;
+  for (const sp of P.parts) { const g = new THREE.Group(); const m = SHAPES[sp.shape](sp); if (axis) m.rotation.z = -Math.PI / 2; if (sp.rot) m.rotation.set(...sp.rot); g.add(m); m.position.set(...(sp.off || [0, 0, 0])); root.add(g);
+    parts.push({ sp, g }); }
+  comp = new EffectComposer(R); comp.addPass(new RenderPass(scene, cam)); comp.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 0.25, 0.4, 0.9)); comp.addPass(new OutputPass());
+  return true;
+}
+function bg() { const g = X.createRadialGradient(W / 2, H * 0.42, 50, W / 2, H * 0.5, H * 0.75); g.addColorStop(0, '#2a3140'); g.addColorStop(0.55, '#12161e'); g.addColorStop(1, '#05070a'); X.fillStyle = g; X.fillRect(0, 0, W, H);
+  const fl = X.createRadialGradient(W * 0.38, H * 0.88, 10, W * 0.38, H * 0.88, W * 0.5); fl.addColorStop(0, 'rgba(120,150,200,0.10)'); fl.addColorStop(1, 'rgba(0,0,0,0)'); X.fillStyle = fl; X.fillRect(0, 0, W, H); }
+function txt(s, x, y, size, col, weight = 800, align = 'left') { X.font = `${weight} ${size}px "DejaVu Sans", sans-serif`; X.textAlign = align; X.textBaseline = 'middle'; X.fillStyle = col; X.fillText(s, x, y); }
+function wrap(s, maxW, size, weight) { X.font = `${weight} ${size}px "DejaVu Sans", sans-serif`; const out = []; let l = ''; for (const w of s.split(' ')) { const t = l ? l + ' ' + w : w; if (X.measureText(t).width > maxW && l) { out.push(l); l = w; } else l = t; } if (l) out.push(l); return out; }
+function render(f) {
+  const t = f / P.fps, ex = P.explodeAt, n = parts.length;
+  // explode: each part rises to its stacked slot, staggered top part first
+  parts.forEach(({ sp, g }, i) => { const k = ease(seg(t, ex + i * 0.07, ex + 1.3 + i * 0.07)); g.position.set(lerp(0, sp.ex ?? 0, k), lerp(sp.y0, sp.y1, k), 0); g.visible = !(sp.hide0 && t < ex); g.rotation.y = (sp.spin ?? 0) * k * Math.PI * 2; });
+  const pre = clamp(t / ex); const spinA = t < ex ? lerp(P.rest - 1.4, P.rest, ease(pre)) : P.rest + Math.sin((t - ex) * 0.7) * 0.14 * ease(seg(t, ex + 1, ex + 3));
+  root.rotation.y = spinA;
+  const zk = ease(seg(t, ex, ex + 1.4)); const tgt = V(lerp(P.cam.tx0 ?? P.cam.tx, P.cam.tx, zk), lerp(P.cam.ty0, P.cam.ty1, zk), 0), dist = lerp(P.cam.d0, P.cam.d1, zk) - t * P.cam.creep;
+  const el = P.cam.el; cam.position.set(tgt.x, tgt.y + Math.sin(el) * dist, Math.cos(el) * dist); cam.lookAt(tgt);
+  X.clearRect(0, 0, W, H); bg(); comp.render(); X.drawImage(GC, 0, 0, W, H);
+  // title
+  const ta = clamp(t / 0.3); X.globalAlpha = ta; const tl = wrap(P.title, W * 0.88, 54, 900); tl.forEach((l, i) => { X.lineWidth = 10; X.strokeStyle = '#000'; X.font = '900 54px "DejaVu Sans", sans-serif'; X.textAlign = 'center'; X.strokeText(l, W / 2, 120 + i * 62); txt(l, W / 2, 120 + i * 62, 54, '#fff', 900, 'center'); });
+  X.fillStyle = '#ffcf3a'; X.fillRect(W / 2 - 60, 120 + tl.length * 62 - 18, 120, 6); X.globalAlpha = 1;
+  // labels: fixed column on the right, ordered top to bottom
+  const colX = W * 0.62, top = P.labelTop * H, bot = P.labelBot * H;
+  parts.forEach(({ sp, g }, i) => { const la = seg(t, sp.at, sp.at + 0.25); if (la <= 0) return;
+    const ly = lerp(top, bot, n === 1 ? 0 : i / (n - 1)); const anc = V(...(sp.anchor || [0, 0, 0])); anc.applyMatrix4(g.matrixWorld); anc.project(cam);
+    const ax = (anc.x * 0.5 + 0.5) * W, ay = (-anc.y * 0.5 + 0.5) * H; const hi = t >= sp.at && t < (sp.hiTo ?? sp.at + 2.2);
+    X.globalAlpha = la; X.strokeStyle = hi ? '#ffcf3a' : 'rgba(255,255,255,0.85)'; X.lineWidth = 2; X.beginPath(); X.moveTo(ax, ay); const midX = colX - 26; X.lineTo(lerp(ax, midX, la), lerp(ay, ly, la)); if (la >= 1) X.lineTo(colX - 8, ly); X.stroke();
+    X.fillStyle = hi ? '#ffcf3a' : '#fff'; X.beginPath(); X.arc(ax, ay, 4.5, 0, 7); X.fill();
+    const nm = wrap(sp.name, W * 0.36, 25, 800); nm.forEach((l, j) => { X.lineWidth = 5; X.strokeStyle = 'rgba(0,0,0,0.8)'; X.font = '800 25px "DejaVu Sans", sans-serif'; X.textAlign = 'left'; X.strokeText(l, colX, ly - (nm.length - 1) * 14 + j * 28 + (sp.sub ? -10 : 0)); txt(l, colX, ly - (nm.length - 1) * 14 + j * 28 + (sp.sub ? -10 : 0), 25, hi ? '#ffcf3a' : '#fff'); });
+    if (sp.sub) wrap(sp.sub, W * 0.36, 18, 600).forEach((l, j) => txt(l, colX, ly + (nm.length - 1) * 14 + 16 + j * 21, 18, '#aab4c4', 600)); X.globalAlpha = 1; });
+  // closing number card
+  if (P.end && t > P.end.at) { const a = seg(t, P.end.at, P.end.at + 0.2); X.globalAlpha = a; X.font = '900 64px "DejaVu Sans", sans-serif'; X.textAlign = 'center'; X.lineWidth = 12; X.strokeStyle = '#000'; X.strokeText(P.end.text, W / 2, H * 0.935); txt(P.end.text, W / 2, H * 0.935, 64, '#ffcf3a', 900, 'center'); X.globalAlpha = 1; }
+}
+window.init = init; window.render = render; window.ready = true;
+</script></body></html>
