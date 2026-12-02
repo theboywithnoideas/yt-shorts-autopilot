@@ -6,6 +6,8 @@ on:
         required: false
       args:
         required: false
+      branch:
+        required: false
 permissions:
   contents: write
 jobs:
@@ -24,7 +26,7 @@ jobs:
       - name: Push samples
         if: always()
         env:
-          B: ${{ inputs.script == 'ref_study.py' && 'ref-study' || 'fish-samples' }}
+          B: ${{ inputs.branch || (inputs.script == 'ref_study.py' && 'ref-study' || 'fish-samples') }}
         run: |
           ls samples/* || exit 0
           cd samples && git init -q -b $B && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm samples

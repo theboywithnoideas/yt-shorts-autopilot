@@ -1,0 +1,55 @@
+{"voices": {"narrator": "bf322df2096a46f18c579d0baa36f41d", "gaul": "536d3a5e000945adb7038665781a4aca", "roman": "274434b3256f4e4cb35f8fc9fd54c1b8"},
+ "speed": {"narrator": 1.1, "gaul": 1.05, "roman": 1.0},
+ "lines": [
+  ["narrator", "curious", "This is what happens when you swallow gum."],
+  ["narrator", "calm", "First, your throat squeezes it down in a wave, like toothpaste out of a tube."],
+  ["narrator", "intrigued", "In your stomach, acid strips off the sugar and flavor in minutes. But the rubbery gum base? Your body can't break it down at all."],
+  ["narrator", "calm", "So it just keeps moving, pushed through about twenty feet of intestine."],
+  ["narrator", "confident", "And no, it doesn't stay for seven years. It's out in a few days."],
+
+  ["narrator", "curious", "Can a watermelon seed really grow inside your stomach?"],
+  ["narrator", "calm", "When you swallow one, it slides down your throat in one smooth squeeze."],
+  ["narrator", "intrigued", "But your stomach is a pit of acid stronger than lemon juice. No light. No soil."],
+  ["narrator", "calm", "A seed needs both to sprout, so it just rides along through your gut."],
+  ["narrator", "amused", "Chew it, and you'll even get protein out of it. No vines growing in your belly."],
+
+  ["narrator", "curious", "This is what really happens when a mosquito bites you."],
+  ["narrator", "intrigued", "Only the females bite. And that pointy mouth isn't one needle. It's six."],
+  ["narrator", "serious", "Two of them saw through your skin, while another one hunts for a blood vessel."],
+  ["narrator", "intrigued", "Then she spits saliva into you, so your blood won't clot, and she can drink up to three times her own weight."],
+  ["narrator", "amused", "The itch? That's your own immune system freaking out over her spit."],
+
+  ["narrator", "curious", "Here's what actually happens when you crack your knuckles."],
+  ["narrator", "calm", "Every knuckle joint is sealed in a capsule full of slippery fluid."],
+  ["narrator", "excited", "Pull the joint apart, and the pressure drops so fast that a gas bubble pops into existence. That's the crack."],
+  ["narrator", "calm", "It takes about twenty minutes for that gas to dissolve back, which is why you can't crack it again right away."],
+  ["narrator", "amused", "And arthritis? One doctor cracked only one hand for sixty years. Neither hand got it."],
+
+  ["narrator", "curious", "This is what happens inside your head during a brain freeze."],
+  ["narrator", "calm", "Ice cream hits the roof of your mouth and chills the blood vessels there."],
+  ["narrator", "intrigued", "They clamp down tight, then suddenly swell back open to warm up."],
+  ["narrator", "excited", "A huge nerve right there panics and fires a pain signal, and your brain blames your forehead."],
+  ["narrator", "confident", "The fix? Press your tongue to the roof of your mouth and warm it back up."],
+
+  ["narrator", "curious", "This is everything inside a double A battery."],
+  ["narrator", "intrigued", "Peel off the steel can, and the first layer is a ring of manganese dioxide and graphite. That's the positive side."],
+  ["narrator", "calm", "Inside that, a thin paper separator keeps the two halves from touching."],
+  ["narrator", "intrigued", "The core is a gel of zinc powder soaked in potassium hydroxide. That's the negative side."],
+  ["narrator", "confident", "A brass nail down the middle collects the electrons, and a plastic seal locks it all in. One and a half volts."],
+
+  ["narrator", "curious", "This is everything inside a smoke detector. And one part is radioactive."],
+  ["narrator", "intrigued", "Under the cover sits a small metal chamber, and inside it, a tiny speck of americium."],
+  ["narrator", "calm", "It gives off a steady trickle of radiation that lets a small current flow through the air."],
+  ["narrator", "serious", "When smoke drifts in, it blocks that current, and the circuit board notices instantly."],
+  ["narrator", "excited", "It fires the horn at eighty-five decibels, loud enough to wake you up. All from one nine volt battery."],
+
+  ["narrator", "excited", "This Roman is about to throw a spear that's designed to bend."],
+  ["narrator", "serious", "Fifty-eight BC. Thousands of Helvetian warriors lock their wooden shields into a wall and march uphill."],
+  ["gaul", "mocking", "Throw your little sticks, Roman! We'll throw them right back!"],
+  ["narrator", "excited", "The Romans throw. The spears punch straight through the shields. And bend."],
+  ["gaul", "confused", "Wait. Why won't it come out?"],
+  ["narrator", "confident", "You see, the spear's neck is soft iron. Once it hits, it folds, so nobody can throw it back."],
+  ["narrator", "amused", "And a shield with a bent spear hanging off it is too heavy to hold up."],
+  ["narrator", "excited", "So the warriors do the only thing left. They drop their shields. Right as the Romans charge."],
+  ["roman", "smug", "Thanks for catching."]
+ ]}
