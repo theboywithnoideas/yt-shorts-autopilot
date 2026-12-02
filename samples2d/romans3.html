@@ -421,12 +421,12 @@ function camForShot(s, f, st) {
 }
 let SHAKE = 0;
 const SCENE = canvas(W, H);
-function render(f) {
-  g = SCENE.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'none';
-  const s = shotAt(f), st = state(f), L = LIGHT[lightAt(s)], t = f / FPS, type = s.camera.type, tgt = s.camera.target || '';
+function scene(cv, s, f) {
+  g = cv.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'none';
+  const st = state(f), L = LIGHT[lightAt(s)], t = f / FPS, type = s.camera.type, tgt = s.camera.target || '';
   // smooth decaying shake from fx
-  let sh = 0; for (const e of s.fx || []) if (e.kind === 'shake' || e.kind === 'bang') { const a = (f - e.at) / FPS; if (a >= 0 && a < 0.6) sh += 22 * Math.exp(-a * 6); }
-  if (st.fire && /battle|marine/.test(tgt)) sh += 2.5;
+  let sh = 0; for (const e of s.fx || []) if (e.kind === 'shake' || e.kind === 'bang') { const a = (f - e.at) / FPS; if (a >= 0 && a < 0.2) sh += 0; }
+  
   GLOWS = []; TRACERS = []; SPARKS = []; TIP = null; HEAD = null;
   g.save(); g.translate(Math.sin(t * 53) * sh, Math.cos(t * 41) * sh);
   if (tgt.startsWith('cast:')) castShot(s, f, L, st);
@@ -446,14 +446,23 @@ function render(f) {
   if (L !== LIGHT.day) { g.save(); g.globalAlpha = 0.09; g.globalCompositeOperation = 'overlay'; g.drawImage(GRAIN, 0, 0); g.restore();
     const v = g.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.78); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, L === LIGHT.night ? 'rgba(5,5,30,0.45)' : 'rgba(60,25,10,0.3)'); g.fillStyle = v; g.fillRect(0, 0, W, H); }
   else { g.save(); g.globalAlpha = 0.04; g.globalCompositeOperation = 'overlay'; g.drawImage(GRAIN, 0, 0); g.restore(); }
+  return { type, tgt };
+}
+const SCENE2 = canvas(W, H), DISS = 8;
+function render(f) {
+  const s = shotAt(f), I = P.shots.indexOf(s), prev = I > 0 ? P.shots[I - 1] : null;
+  const { type, tgt } = scene(SCENE, s, f);
+  // dissolve: the outgoing shot keeps moving under the incoming one for DISS frames (no hard cuts)
+  const age0 = f - s.from, dk = prev && !s.cut && age0 < DISS ? ease(age0 / DISS) : 1;
+  if (dk < 1) scene(SCENE2, prev, f);
   // camera post: steady push-in through the shot, punch zoom on hit words, slight roll, whoosh-in on the cut
-  const age = f - s.from, push = 1 + Math.min(0.12, age * 0.0028);
+  const age = f - s.from + 12, push = 1 + Math.min(0.25, age * 0.0026);
   let punch = 0; for (const pf of P.punch || []) { const a = f - pf; if (a >= -2 && a < 14) punch += 0.06 * (a < 0 ? (a + 2) / 2 : Math.exp(-a / 5)); }
-  let kick = 0; for (const pf of P.punch || []) { const a = f - pf; if (a >= 0 && a < 7) kick += 9 * (1 - a / 7) * (a % 2 ? -1 : 1); }
-  const whoosh = age < 5 ? (1 - age / 5) : 0, z = (!tgt.startsWith('cast:') && type !== 'top' ? 1.32 : 1) * (push + punch + whoosh * 0.14), roll = (s.roll || 0) * Math.PI / 180 * (0.5 + 0.5 * Math.min(1, age / 30));
+  let kick = 0; for (const sh of [prev, s]) for (const e of (sh && sh.fx) || []) if (/bang|shake|flash|ring/.test(e.kind)) { const a = f - e.at; if (a >= 0 && a < 6) kick += 5 * (1 - a / 6) * (a % 2 ? -1 : 1); }
+  const whoosh = 0, z = (!tgt.startsWith('cast:') && type !== 'top' ? 1.32 : 1) * (push + punch + whoosh * 0.14), roll = (s.roll || 0) * Math.PI / 180 * (0.5 + 0.5 * Math.min(1, age / 30));
   g = MAIN; g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
-  const draw = (zz, a) => { g.save(); g.globalAlpha = a; g.translate(W / 2 + kick, H / 2 - kick * 0.6); g.rotate(roll); g.scale(zz, zz); g.translate(-W / 2, -H / 2 + (zz > 1.2 ? 60 : 0)); g.drawImage(SCENE, 0, 0); g.restore(); };
-  draw(z, 1); if (whoosh > 0) { draw(z * 1.04, 0.35 * whoosh); draw(z * 1.09, 0.25 * whoosh); }
+  const draw = (zz, a, src = SCENE) => { g.save(); g.globalAlpha = a; g.translate(W / 2 + kick, H / 2 - kick * 0.6); g.rotate(roll + kick * 0.0009); g.scale(zz, zz); g.translate(-W / 2, -H / 2 + (zz > 1.2 ? 60 : 0)); g.drawImage(src, 0, 0); g.restore(); };
+  if (dk < 1) { const pa = f - prev.from + 12, pz = (!(prev.camera.target || '').startsWith('cast:') && prev.camera.type !== 'top' ? 1.32 : 1) * (1 + Math.min(0.25, pa * 0.0026)); draw(pz, 1, SCENE2); draw(z, dk); } else draw(z, 1);
   hook(f); captions(f);
 }
 // atmosphere: sun rays, drifting dust, gun smoke, foreground grass. Gives depth and life to every hold.
@@ -481,6 +490,10 @@ function atmos(s, f, L, st, type, tgt) {
 function fxLayer(s, f) {
   const t = f / FPS; const hx = HEAD ? HEAD[0] : 540, hy = HEAD ? HEAD[1] : 600;
   for (const e of s.fx || []) { const a = (f - e.at) / FPS; if (a < 0) continue;
+    if (e.kind === 'ring' && a < 0.9) { const k = easeOut(a / 0.9); g.save(); g.globalAlpha = 1 - k; g.strokeStyle = '#fff6d0'; g.lineWidth = 60 * (1 - k) + 6;
+      g.beginPath(); g.ellipse(540, 900, 80 + k * 900, (80 + k * 900) * 0.55, 0, 0, 7); g.stroke(); g.lineWidth = 8; g.strokeStyle = '#1b1420'; g.beginPath(); g.ellipse(540, 900, 50 + k * 820, (50 + k * 820) * 0.55, 0, 0, 7); g.stroke(); g.restore(); }
+    if (e.kind === 'rays' && a < 1.6) { const k = a / 1.6, al = Math.sin(Math.PI * Math.min(1, k * 1.4)); g.save(); g.globalCompositeOperation = 'lighter'; g.translate(hx, hy); g.rotate(t * 0.6);
+      for (let i = 0; i < 14; i++) { g.rotate(Math.PI * 2 / 14); g.fillStyle = `rgba(255,214,120,${0.22 * al})`; g.beginPath(); g.moveTo(0, 0); g.lineTo(1400, -90); g.lineTo(1400, 90); g.fill(); } g.restore(); }
     if (e.kind === 'flash' && a < 0.35) { g.fillStyle = `rgba(255,250,230,${0.85 * (1 - a / 0.35)})`; g.fillRect(0, 0, W, H); }
     if (e.kind === 'question' && a < 2) label('?', hx + 120, hy - 140 - easeOut(a / 0.3) * 40, 200 * (0.6 + 0.4 * easeOut(a / 0.25)), '#ffd23f', Math.sin(t * 6) * 0.1);
     if (e.kind === 'exclaim' && a < 1.6) label('!', hx + 120, hy - 150, 220 * (0.5 + 0.5 * easeOut(a / 0.2)), '#ff5a3c', -0.1);
@@ -490,16 +503,16 @@ function fxLayer(s, f) {
   }
 }
 function hook(f) {
-  if (f > 128) return; const tIn = easeOut(seg(f, 6, 18)), out = 1 - seg(f, 112, 128);
+  return; const tIn = easeOut(seg(f, 6, 18)), out = 1 - seg(f, 112, 128);
   g.globalAlpha = out; label('10,000 ROMANS', 540, 250 - (1 - tIn) * 140, 128, '#ffffff'); label('VS', 540, 390, 100, '#ffd23f'); label('40 MARINES', 540, 530 + (1 - tIn) * 140, 128, '#ffffff'); g.globalAlpha = 1;
 }
 function captions(f) {
   const c = (P.captions || []).find((x) => f >= x.from && f < x.to); if (!c) return;
-  const age = f - c.from, pop = age < 3 ? 0.7 + (age / 3) * 0.42 : age < 6 ? 1.12 - ((age - 3) / 3) * 0.12 : 1, px = 118;
-  g.save(); g.translate(540, 1130); g.scale(pop, pop); g.rotate(-0.02); g.font = `900 ${px}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  const pop = 1, px = 124;
+  g.save(); g.translate(540, 1250); g.font = `900 ${px}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
   const words = c.w; let total = 0; const ws = words.map((w) => { const m = g.measureText(w[0].toUpperCase()).width; total += m; return m; }); total += (words.length - 1) * px * 0.28;
   let sc = Math.min(1, (W * 0.9) / total); g.scale(sc, sc); let x = -total / 2;
-  words.forEach((w, i) => { const tx = w[0].toUpperCase(), cx = x + ws[i] / 2; g.lineWidth = px * 0.24; g.strokeStyle = '#000'; g.strokeText(tx, cx, 6); g.strokeText(tx, cx, 0);
+  words.forEach((w, i) => { const tx = w[0].toUpperCase(), cx = x + ws[i] / 2; g.lineWidth = px * 0.13; g.strokeStyle = '#000'; g.strokeText(tx, cx, 0);
     g.fillStyle = w[1] ? '#ffd21f' : '#ffffff'; g.fillText(tx, cx, 0); x += ws[i] + px * 0.28; });
   g.restore();
 }

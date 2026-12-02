@@ -4,29 +4,31 @@ picks.json = ["t1_00.mp3", ...] (one take per line). Writes out_dir/voice.wav + 
 import json, sys, pathlib, re, subprocess, difflib
 import numpy as np, soundfile as sf
 
-SR, FPS, LEAD, GAP, TAIL = 48000, 30, 0.25, 0.18, 1.2
+SR, FPS, LEAD, GAP, TAIL = 48000, 30, 0.08, 0.1, 0.6
+WPS = 3.8  # target narration pace (words per second)
 
 # Per line: shots in order. (type, target, extras)
 C, S = "cast:cent", "cast:sarge"
 SHOTS = [
-    [("top", "army:roman", {"open": 1}), ("aerial", "army:roman", {}), ("low", "army:marine", {"fx": "flash@Unlimited"})],
+    [("low", C, {"pose": {"arm": 1}, "roll": -3}), ("medium", "army:marine", {"fx": "flash@Unlimited;ring@Unlimited", "roll": 3})],
     [("close", C, {}), ("medium", C, {"pose": {"arm": 1}, "roll": -4})],
     [("low", S, {"roll": 4}), ("aerial", "battle", {})],
     [("medium", C, {"pose": {"arm": 2, "pilum": 1}, "fx": "question@javelin|spear"}), ("wide", "army:roman", {})],
     [("aerial", "battle", {}), ("medium", "battle", {"roll": -3})],
-    [("low", C, {"pose": {"shieldUp": 1, "brow": 1}, "fx": "exclaim@Testudo", "roll": 5})],
+    [("low", C, {"pose": {"shieldUp": 1, "brow": 1}, "fx": "exclaim@Testudo;rays@Testudo", "roll": 5})],
     [("wide", "army:roman", {}), ("top", "army:roman", {}), ("medium", "army:roman", {"fx": "bang@wood"})],
     [("close", S, {"fx": "sweat@still", "roll": 3})],
     [("aerial", "army:roman", {}), ("medium", "battle", {}), ("top", "army:roman", {})],
     [("medium", S, {}), ("close", S, {"fx": "zzz@not", "light": "dusk"})],
     [("aerial", "battle", {"light": "night"}), ("medium", "battle", {"light": "night", "roll": -3}), ("low", "army:marine", {"light": "night", "fx": "shake@coming"})],
     [("wide", "prop", {"light": "night"}), ("medium", "prop", {"light": "night", "fx": "dust@wall"})],
-    [("low", "army:marine", {"light": "night", "fx": "shake@Rifles", "roll": 4}), ("medium", "army:marine", {"light": "night"})],
-    [("top", "battle", {"light": "golden"}), ("aerial", "battle", {"light": "golden"})],
+    [("low", "army:marine", {"light": "night", "fx": "shake@Rifles;ring@Rifles", "roll": 4}), ("medium", "army:marine", {"light": "night"})],
+    [("top", "battle", {"light": "golden"}), ("aerial", "battle", {"light": "golden", "fx": "rays@home"})],
     [("close", C, {"light": "golden", "pose": {"worried": 1}}), ("medium", C, {"light": "golden", "pose": {"arm": 2}, "fx": "question@join"})],
     [("close", S, {"light": "golden"}), ("medium", S, {"light": "golden", "pose": {"crayon": 1}})],
 ]
-KEY = re.compile(r"^([\d,]+|ten|thousand|forty|unlimited|ammo|who|wins|five|minutes|half|kilometre|thirty|spear|hundred|gunfire|testudo|shields|turtle|wood|leather|still|machines|armour|twist|not|keep|night|wall|rifles|walls|sunrise|home|win|crayons)$", re.I)
+KEY = re.compile(r"^([\d,]+|testudo|unlimited|twist|crayons)$", re.I)
+KEY_OLD = re.compile(r"^([\d,]+|ten|thousand|forty|unlimited|ammo|who|wins|five|minutes|half|kilometre|thirty|spear|hundred|gunfire|testudo|shields|turtle|wood|leather|still|machines|armour|twist|not|keep|night|wall|rifles|walls|sunrise|home|win|crayons)$", re.I)
 
 
 def decode(p):
@@ -34,6 +36,44 @@ def decode(p):
     a = np.frombuffer(raw, np.float32); nz = np.where(np.abs(a) > 0.01)[0]
     s0 = max(0, nz[0] - 480) if len(nz) else 0
     return a[s0: nz[-1] + 2400] if len(nz) else a, s0 / SR
+
+
+def squeeze(a, max_gap=0.12):
+    """Shorten every pause longer than max_gap to max_gap. Returns audio and a time map old->new (seconds)."""
+    hop = int(0.01 * SR); n = len(a) // hop
+    rms = np.array([np.sqrt(np.mean(a[i * hop:(i + 1) * hop] ** 2)) for i in range(n)])
+    quiet = rms < max(0.006, 0.06 * np.percentile(rms, 95))
+    keep, i, src, dst = np.ones(len(a), bool), 0, [0.0], [0.0]
+    while i < n:
+        if quiet[i]:
+            j = i
+            while j < n and quiet[j]: j += 1
+            if (j - i) * hop > max_gap * SR and i > 0 and j < n:
+                c0, c1 = (i * hop) + int(max_gap * SR / 2), (j * hop) - int(max_gap * SR / 2)
+                keep[c0:c1] = False; src += [c0 / SR, c1 / SR]
+            i = j
+        else: i += 1
+    R, pts_s, pts_d = 0.0, [0.0], [0.0]
+    for k in range(1, len(src), 2):
+        c0, c1 = src[k], src[k + 1]; pts_s += [c0, c1]; pts_d += [c0 - R, c0 - R]; R += c1 - c0
+    pts_s.append(len(a) / SR); pts_d.append(len(a) / SR - R)
+    return a[keep], (lambda x: float(np.interp(x, pts_s, pts_d)))
+
+
+def tempo(a, r):
+    if abs(r - 1) < 0.01: return a
+    p = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", f"atempo={r:.4f}", "-f", "f32le", "-"], input=a.tobytes(), capture_output=True, check=True)
+    return np.frombuffer(p.stdout, np.float32)
+
+
+def calm(shots):  # RickClips pace: at most 2 shots (1 dissolve) per line; a dropped shot's effects move to the one before
+    out = []
+    for line in shots:
+        keep = [list(x) for x in line[:2]]
+        for typ, tgt, ex in line[2:]:
+            if "fx" in ex: keep[-1][2] = {**keep[-1][2], "fx": ";".join(filter(None, [keep[-1][2].get("fx"), ex["fx"]]))}
+        out.append([tuple(x) for x in keep])
+    return out
 
 
 def main(lines_p, takes, picks_p, words_p, out):
@@ -45,10 +85,16 @@ def main(lines_p, takes, picks_p, words_p, out):
             else: m.append(list(w))
         W[k] = m
     out = pathlib.Path(out); out.mkdir(parents=True, exist_ok=True)
+    pre = []  # tighten pauses, then speed every line by one global factor to hit the target pace
+    for i in range(len(spec["lines"])):
+        a, trim = decode(pathlib.Path(takes) / picks[i]); a, mp = squeeze(a)
+        pre.append((a, [[w, mp(max(0.0, s0 - trim)), mp(max(0.0, e0 - trim))] for w, s0, e0 in W[picks[i]]]))
+    nw = sum(len(spec["lines"][i][2].split()) for i in range(len(pre))); dur = sum(len(a) / SR + GAP for a, _ in pre)
+    r = min(1.4, max(1.0, WPS * dur / nw)); print(f"pace {nw / dur:.2f} w/s -> x{r:.2f}")
     pieces, t, L = [np.zeros(int(LEAD * SR), np.float32)], LEAD, []
     for i, (who, emo, text) in enumerate(spec["lines"]):
-        a, trim = decode(pathlib.Path(takes) / picks[i])
-        ws = [[w, max(0.0, s - trim) + t, max(0.0, e - trim) + t] for w, s, e in W[picks[i]]]
+        a, rel = pre[i]; a = tempo(a, r)
+        ws = [[w, s0 / r + t, e0 / r + t] for w, s0, e0 in rel]
         toks, pos = re.findall(r"[\w'’-]+[,.?!…]*", text), 0  # spell-check whisper against the script, keep its digits
         for w in ws:
             if re.search(r"\d", w[0]): continue
@@ -73,29 +119,32 @@ def main(lines_p, takes, picks_p, words_p, out):
     sf.write(out / "voice.wav", voice, SR)
     F = lambda x: int(round(x * FPS))
     shots, captions, punch, talk = [], [], [], []
+    SH = calm(SHOTS)
     for i, ln in enumerate(L):
         a = 0 if i == 0 else F(ln["start"] - 0.06); b = F(L[i + 1]["start"] - 0.06) if i + 1 < len(L) else F(total)
-        n = len(SHOTS[i]); cuts = [a]
+        n = len(SH[i]); cuts = [a]
         for k in range(1, n):  # cut at the word boundary nearest an even split
             target = ln["start"] + (ln["end"] - ln["start"]) * k / n
             w = min(ln["words"], key=lambda w: abs(w[1] - target)) if ln["words"] else None
             cuts.append(F(w[1] - 0.03) if w else F(target))
         cuts.append(b)
-        for k, (typ, tgt, ex) in enumerate(SHOTS[i]):
+        for k, (typ, tgt, ex) in enumerate(SH[i]):
             s = {"from": cuts[k], "to": cuts[k + 1], "camera": {"type": typ, "target": tgt}, "fx": [], "line": i}
             for key in ("pose", "roll", "light", "open"):
                 if key in ex: s[key] = ex[key]
-            if "fx" in ex:
-                kind, word = ex["fx"].split("@")
+            for fx in ex.get("fx", "").split(";") if ex.get("fx") else []:
+                kind, word = fx.split("@")
                 hit = next((w for w in ln["words"] if re.search(word, w[0], re.I)), None)
-                s["fx"].append({"kind": kind, "at": F(hit[1]) if hit else cuts[k] + 6, "target": tgt})
+                s["fx"].append({"kind": kind, "at": F(hit[1]) - 2 if hit else cuts[k] + 6, "target": tgt})
             shots.append(s)
         # Ricks captions: 1-3 words, break on punctuation, keywords yellow
         grp = []
         for j, (w, s0, e0) in enumerate(ln["words"]):
             if not grp: gs = s0
             grp.append([w.strip(",.?!…"), bool(KEY.match(re.sub(r"'?s?$", "", w.strip(",.?!…")) ) or KEY.match(w.strip(",.?!…")))])
-            end = len(grp) >= 3 or re.search(r"[,.?!…]$", w) or j == len(ln["words"]) - 1
+            nxt_w = ln["words"][j + 1][0] if j + 1 < len(ln["words"]) else ""
+            short = len(w.strip(",.?!…")) <= 3 and len(nxt_w.strip(",.?!…")) <= 4
+            end = len(grp) >= 3 or not short or re.search(r"[,.?!…]$", w) or j == len(ln["words"]) - 1
             if end:
                 nxt = ln["words"][j + 1][1] if j + 1 < len(ln["words"]) else ln["end"] + 0.15
                 captions.append({"from": F(gs), "to": F(nxt), "w": grp}); grp = []

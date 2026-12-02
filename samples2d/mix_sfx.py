@@ -52,7 +52,7 @@ def main(plan_p, voice_p, out_p):
         t0, t1 = s["from"] / fps, s["to"] / fps; tgt = s["camera"].get("target") or ""; typ = s["camera"]["type"]
         close = tgt.startswith("cast:")
         # a soft swish on every cut
-        if si: add(f"whoosh/swish-{1 + si % 8}", t0 - 0.12, 0.22, r=0.9)
+        if si: add(f"whoosh/swish-{1 + si % 8}", t0 - 0.05, 0.16, r=0.8)  # soft swish under each dissolve
         # marching: many feet on grass, slightly out of step, louder when the Romans fill the shot
         f = s["from"]
         moving = abs(path(f + 15) - path(f)) > 0.01
@@ -93,19 +93,21 @@ def main(plan_p, voice_p, out_p):
             elif k == "dust": add("break/rock-falling-01", ta, 0.5)
             elif k == "zzz": add("misc/spring-01", ta, 0.15, r=0.6)
             elif k == "shake": add("impact/hit-05", ta, 0.5)
+            elif k in ("ring", "rays"):  # power moment: rising whoosh into a heavy hit on the frame
+                add("whoosh/air-01", ta - 0.55, 0.5, r=0.8); add("impact/punch-heavy-000", ta, 0.9); add("explosion/cannon-01", ta, 0.35 if k == "ring" else 0.0)
             elif k == "sweat": add("pop/plop-01", ta, 0.25, r=1.4)
     # testudo: shields slam into place, a ripple of wooden hits
     for a, b in R.get("testudo", []):
         ta = (a + 25) / fps
         for k in range(14): add(f"impact/plank-medium-00{k % 2}", ta + k * 0.045 + rng.uniform(0, 0.02), 0.35 * rng.uniform(0.6, 1), r=rng.uniform(0.85, 1.15))
     # opening slam with the title
-    add("impact/punch-heavy-000", 0.2, 0.7); add("impact/gong-01", 0.22, 0.25)
+    add("impact/punch-heavy-000", 0.05, 0.5)
     # duck the bed under the voice
     v, vsr = sf.read(voice_p, dtype="float32", always_2d=True); v = v.mean(1)
     if vsr != SR: v = np.interp(np.arange(int(len(v) * SR / vsr)) * vsr / SR, np.arange(len(v)), v).astype(np.float32)
     v = np.pad(v, (0, max(0, N - len(v))))[:N]
-    env = np.convolve(np.abs(v), np.ones(4800) / 4800, "same"); duck = 1 - 0.45 * np.clip(env / (env.max() * 0.25 + 1e-9), 0, 1)
-    mix = v * 1.0 + bed * duck * 0.9
+    env = np.convolve(np.abs(v), np.ones(4800) / 4800, "same"); duck = 1 - 0.3 * np.clip(env / (env.max() * 0.25 + 1e-9), 0, 1)
+    mix = v * 1.0 + bed * duck * 1.3
     mix /= max(1.0, np.abs(mix).max() / 0.95)
     sf.write(out_p, np.stack([mix, mix], 1), SR)
 
