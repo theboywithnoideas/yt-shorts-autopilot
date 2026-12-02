@@ -1,0 +1,254 @@
+{
+ "Rick": [
+  {
+   "_id": "e15fe59a9c8040fd89538acf75d93702",
+   "title": "Rick",
+   "visibility": "public",
+   "like_count": 199,
+   "task_count": 78242,
+   "tags": [
+    "male",
+    "middle-aged",
+    "character-voice",
+    "entertainment",
+    "raspy",
+    "energetic",
+    "fast",
+    "expressive",
+    "Spanish"
+   ],
+   "languages": [
+    "es"
+   ],
+   "train_mode": "fast",
+   "author": "Jes\u00fas Ram\u00edrez",
+   "desc": "A distinctive older male voice in Spanish with a notably raspy and gravelly texture. It features high energy, rapid delivery, and an expressive, cynical tone we"
+  },
+  {
+   "_id": "0e6c90199fd64dfdbc499583672dc3fb",
+   "title": "Rick",
+   "visibility": "public",
+   "like_count": 124,
+   "task_count": 62620,
+   "tags": [
+    "male",
+    "middle-aged",
+    "character-voice",
+    "energetic",
+    "dramatic",
+    "authoritative",
+    "Villainous",
+    "Cynical"
+   ],
+   "languages": [
+    "pt"
+   ],
+   "train_mode": "fast",
+   "author": "GUIZINHO rs",
+   "desc": "Vamos l\u00e1 caralho quero ver qual desses voc\u00ea prefere      \r\nVoc\u00ea prefere congelar no tempo 30 segundos ou voltar no tempo 30 segundos \r\nVoc\u00ea prefere passar uma n"
+  },
+  {
+   "_id": "d66ff3b436674d9987b71743365ba79b",
+   "title": "Rick",
+   "visibility": "public",
+   "like_count": 158,
+   "task_count": 51270,
+   "tags": [
+    "male",
+    "middle-aged",
+    "character-voice",
+    "entertainment",
+    "raspy",
+    "energetic",
+    "fast",
+    "authoritative",
+    "dramatic",
+    "Eccentric",
+    "Cynical"
+   ],
+   "languages": [
+    "en"
+   ],
+   "train_mode": "fast",
+   "author": "Marcel",
+   "desc": "A raspy and energetic male voice with an eccentric, fast-paced delivery. It features a cynical and authoritative tone, reminiscent of a mad scientist or a drama"
+  },
+  {
+   "_id": "d2e75a3e3fd6419893057c02a375a113",
+   "title": "Rick Sanchez",
+   "visibility": "public",
+   "like_count": 456,
+   "task_count": 175942,
+   "tags": [
+    "male",
+    "middle-aged",
+    "Rick and Morty",
+    "Rick Sanchez",
+    "character-voice",
+    "entertainment",
+    "raspy",
+    "energetic",
+    "confident",
+    "expressive",
+    "animated",
+    "Impression"
+   ],
+   "languages": [
+    "en"
+   ],
+   "train_mode": "fast",
+   "author": "JiminP",
+   "desc": "A middle-aged male voice with a gravelly, energetic tone, delivering dialogue with a confident and slightly cynical character flair. This voice is highly expres"
+  },
+  {
+   "_id": "18a909f443c643a5b49c7b39f77fb201",
+   "title": "Rick",
+   "visibility": "public",
+   "like_count": 67,
+   "task_count": 15260,
+   "tags": [
+    "male",
+    "middle-aged",
+    "social-media",
+    "entertainment",
+    "energetic",
+    "fast",
+    "dynamic",
+    "expressive",
+    "Brazilian Portuguese"
+   ],
+   "languages": [
+    "pt"
+   ],
+   "train_mode": "fast",
+   "author": "GUIZINHO rs",
+   "desc": "A high-energy and intense male voice with a Brazilian Portuguese accent, characterized by a fast-paced and highly expressive conversational style."
+  },
+  {
+   "_id": "912af4479158491aaf9a386d5ebb9685",
+   "title": "Rick",
+   "visibility": "public",
+   "like_count": 42,
+   "task_count": 11424,
+   "tags": [
+    "male",
+    "middle-aged",
+    "character-voice",
+    "entertainment",
+    "raspy",
+    "energetic",
+    "authoritative",
+    "Spanish",
+    "Scientist"
+   ],
+   "languages": [
+    "es"
+   ],
+   "train_mode": "fast",
+   "author": "Josue Mollinedo Rodriguez",
+   "desc": "Rick IA"
+  },
+  {
+   "_id": "e1e7f4fc727f4561a0863086b72b74af",
+   "title": "rick",
+   "visibility": "public",
+   "like_count": 22,
+   "task_count": 11151,
+   "tags": [
+    "male",
+    "old",
+    "character-voice",
+    "entertainment",
+    "raspy",
+    "confident",
+    "energetic",
+    "dramatic",
+    "French"
+   ],
+   "languages": [
+    "fr"
+   ],
+   "train_mode": "fast",
+   "author": "Cl\u00e9ment Legal",
+   "desc": "A middle-aged male voice in French with a raspy, cynical, and authoritative tone, well-suited for a scientist or anti-hero character. It is highly expressive an"
+  },
+  {
+   "_id": "cac3f602a5cd4b8fa07132b467002b6a",
+   "title": "Rick",
+   "visibility": "public",
+   "like_count": 35,
+   "task_count": 7135,
+   "tags": [
+    "male",
+    "middle-aged",
+    "character-voice",
+    "entertainment",
+    "energetic",
+    "animated",
+    "expressive",
+    "dynamic",
+    "husky",
+    "raspy",
+    "playful",
+    "enthusiastic",
+    "confident",
+    "storytelling",
+    "character",
+    "high"
+   ],
+   "languages": [
+    "en"
+   ],
+   "train_mode": "fast",
+   "author": "Kire kacev",
+   "desc": "An energetic and highly animated voice, perfect for bringing quirky characters to life with a mix of sarcasm and enthusiasm."
+  },
+  {
+   "_id": "f75ae6efbe9945c19be01e233e045d0e",
+   "title": "Rick sanchez",
+   "visibility": "public",
+   "like_count": 199,
+   "task_count": 59429,
+   "tags": [
+    "male",
+    "middle-aged",
+    "character-voice",
+    "entertainment",
+    "raspy",
+    "energetic",
+    "animated",
+    "Spanish",
+    "Sarcastic"
+   ],
+   "languages": [
+    "es"
+   ],
+   "train_mode": "fast",
+   "author": "tomto caca",
+   "desc": "cientifico mas inteligente de toda la galaxia "
+  },
+  {
+   "_id": "1b159b4885d6433eb6a8e97217f23856",
+   "title": "Rick",
+   "visibility": "public",
+   "like_count": 24,
+   "task_count": 8344,
+   "tags": [
+    "male",
+    "middle-aged",
+    "character-voice",
+    "entertainment",
+    "energetic",
+    "enthusiastic",
+    "animated",
+    "Russian"
+   ],
+   "languages": [
+    "ru"
+   ],
+   "train_mode": "fast",
+   "author": "\u0427\u0415\u0421\u0422\u0418\u041d",
+   "desc": "1234"
+  }
+ ]
+}
