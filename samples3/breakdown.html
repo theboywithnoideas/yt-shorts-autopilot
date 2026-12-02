@@ -60,36 +60,53 @@ function init(plan) {
   const axis = P.axis === 'x' ? 1 : 0;
   for (const sp of P.parts) { const g = new THREE.Group(); const m = SHAPES[sp.shape](sp); if (axis) m.rotation.z = -Math.PI / 2; if (sp.rot) m.rotation.set(...sp.rot); g.add(m); m.position.set(...(sp.off || [0, 0, 0])); root.add(g);
     parts.push({ sp, g }); }
-  comp = new EffectComposer(R); comp.addPass(new RenderPass(scene, cam)); comp.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 0.25, 0.4, 0.9)); comp.addPass(new OutputPass());
+  comp = new EffectComposer(R); comp.addPass(new RenderPass(scene, cam)); comp.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 0.12, 0.3, 0.96)); comp.addPass(new OutputPass());
   return true;
 }
 function bg() { const g = X.createRadialGradient(W / 2, H * 0.42, 50, W / 2, H * 0.5, H * 0.75); g.addColorStop(0, '#2a3140'); g.addColorStop(0.55, '#12161e'); g.addColorStop(1, '#05070a'); X.fillStyle = g; X.fillRect(0, 0, W, H);
   const fl = X.createRadialGradient(W * 0.38, H * 0.88, 10, W * 0.38, H * 0.88, W * 0.5); fl.addColorStop(0, 'rgba(120,150,200,0.10)'); fl.addColorStop(1, 'rgba(0,0,0,0)'); X.fillStyle = fl; X.fillRect(0, 0, W, H); }
 function txt(s, x, y, size, col, weight = 800, align = 'left') { X.font = `${weight} ${size}px "DejaVu Sans", sans-serif`; X.textAlign = align; X.textBaseline = 'middle'; X.fillStyle = col; X.fillText(s, x, y); }
 function wrap(s, maxW, size, weight) { X.font = `${weight} ${size}px "DejaVu Sans", sans-serif`; const out = []; let l = ''; for (const w of s.split(' ')) { const t = l ? l + ' ' + w : w; if (X.measureText(t).width > maxW && l) { out.push(l); l = w; } else l = t; } if (l) out.push(l); return out; }
+function overviewCam(t, zk) { const tgt = V(lerp(P.cam.tx0 ?? P.cam.tx, P.cam.tx, zk), lerp(P.cam.ty0, P.cam.ty1, zk), 0); return { tgt, dist: lerp(P.cam.d0, P.cam.d1, zk) - t * P.cam.creep, el: P.cam.el }; }
+function focusCam(i, lk) { const { sp, g } = parts[i]; const tgt = V(...(sp.c || [0, 0, 0])).applyMatrix4(g.matrixWorld); const dist = sp.size * P.focusK * (1 - 0.08 * lk); tgt.y -= dist * 0.07; return { tgt, dist, el: P.cam.el + 0.12 - 0.1 * lk }; }
+function camAt(t) { // segments: intro/explode overview -> focus on each named part -> final overview
+  const segs = [{ from: 0, cam: (tt) => overviewCam(tt, ease(seg(tt, P.explodeAt, P.explodeAt + 1.0))) }];
+  for (const fo of P.focus) segs.push({ from: fo.from, cam: (tt) => focusCam(fo.i, seg(tt, fo.from, fo.to)), i: fo.i, fo });
+  segs.push({ from: P.overviewAt, cam: (tt) => overviewCam(tt, 1), over: 1 });
+  let k = 0; while (k + 1 < segs.length && t >= segs[k + 1].from) k++;
+  const cur = segs[k], c = cur.cam(t), gk = k > 0 ? ease(seg(t, cur.from, cur.from + 0.45)) : 1;
+  if (gk < 1) { const p = segs[k - 1].cam(t); c.tgt.lerpVectors(p.tgt, c.tgt, gk); c.dist = lerp(p.dist, c.dist, gk); c.el = lerp(p.el, c.el, gk); }
+  return { ...c, seg: cur, gk };
+}
 function render(f) {
   const t = f / P.fps, ex = P.explodeAt, n = parts.length;
-  // explode: each part rises to its stacked slot, staggered top part first
-  parts.forEach(({ sp, g }, i) => { const k = ease(seg(t, ex + i * 0.07, ex + 1.3 + i * 0.07)); g.position.set(lerp(0, sp.ex ?? 0, k), lerp(sp.y0, sp.y1, k), 0); g.visible = !(sp.hide0 && t < ex); g.rotation.y = (sp.spin ?? 0) * k * Math.PI * 2; });
-  const pre = clamp(t / ex); const spinA = t < ex ? lerp(P.rest - 1.4, P.rest, ease(pre)) : P.rest + Math.sin((t - ex) * 0.7) * 0.14 * ease(seg(t, ex + 1, ex + 3));
-  root.rotation.y = spinA;
-  const zk = ease(seg(t, ex, ex + 1.4)); const tgt = V(lerp(P.cam.tx0 ?? P.cam.tx, P.cam.tx, zk), lerp(P.cam.ty0, P.cam.ty1, zk), 0), dist = lerp(P.cam.d0, P.cam.d1, zk) - t * P.cam.creep;
-  const el = P.cam.el; cam.position.set(tgt.x, tgt.y + Math.sin(el) * dist, Math.cos(el) * dist); cam.lookAt(tgt);
+  parts.forEach(({ sp, g }, i) => { const k = ease(seg(t, ex + i * 0.05, ex + 0.9 + i * 0.05)); g.position.set(lerp(0, sp.ex ?? 0, k), lerp(sp.y0, sp.y1, k), 0); g.visible = !(sp.hide0 && t < ex); g.rotation.y = 0; g.scale.setScalar(1); });
+  const spinA = t < ex ? lerp(P.rest - 1.2, P.rest, ease(t / ex)) : P.rest + Math.sin((t - ex) * 0.7) * 0.1;
+  root.rotation.y = spinA; scene.updateMatrixWorld();
+  let C = camAt(t); const fi = C.seg.i;
+  if (fi != null) { const fo = C.seg.fo; const lk = (t - fo.from); const g = parts[fi].g; g.rotation.y = lk * (parts[fi].sp.spinRate ?? 0.9); g.scale.setScalar(1 + 0.08 * Math.exp(-lk * 6) * Math.sin(lk * 30)); scene.updateMatrixWorld(); C = camAt(t); }
+  const el = C.el; cam.position.set(C.tgt.x, C.tgt.y + Math.sin(el) * C.dist, C.tgt.z + Math.cos(el) * C.dist); cam.lookAt(C.tgt);
   X.clearRect(0, 0, W, H); bg(); comp.render(); X.drawImage(GC, 0, 0, W, H);
-  // title
-  const ta = clamp(t / 0.3); X.globalAlpha = ta; const tl = wrap(P.title, W * 0.88, 54, 900); tl.forEach((l, i) => { X.lineWidth = 10; X.strokeStyle = '#000'; X.font = '900 54px "DejaVu Sans", sans-serif'; X.textAlign = 'center'; X.strokeText(l, W / 2, 120 + i * 62); txt(l, W / 2, 120 + i * 62, 54, '#fff', 900, 'center'); });
-  X.fillStyle = '#ffcf3a'; X.fillRect(W / 2 - 60, 120 + tl.length * 62 - 18, 120, 6); X.globalAlpha = 1;
-  // labels: fixed column on the right, ordered top to bottom
-  const colX = W * 0.62, top = P.labelTop * H, bot = P.labelBot * H;
-  parts.forEach(({ sp, g }, i) => { const la = seg(t, sp.at, sp.at + 0.25); if (la <= 0) return;
-    const ly = lerp(top, bot, n === 1 ? 0 : i / (n - 1)); const anc = V(...(sp.anchor || [0, 0, 0])); anc.applyMatrix4(g.matrixWorld); anc.project(cam);
-    const ax = (anc.x * 0.5 + 0.5) * W, ay = (-anc.y * 0.5 + 0.5) * H; const hi = t >= sp.at && t < (sp.hiTo ?? sp.at + 2.2);
-    X.globalAlpha = la; X.strokeStyle = hi ? '#ffcf3a' : 'rgba(255,255,255,0.85)'; X.lineWidth = 2; X.beginPath(); X.moveTo(ax, ay); const midX = colX - 26; X.lineTo(lerp(ax, midX, la), lerp(ay, ly, la)); if (la >= 1) X.lineTo(colX - 8, ly); X.stroke();
-    X.fillStyle = hi ? '#ffcf3a' : '#fff'; X.beginPath(); X.arc(ax, ay, 4.5, 0, 7); X.fill();
-    const nm = wrap(sp.name, W * 0.36, 25, 800); nm.forEach((l, j) => { X.lineWidth = 5; X.strokeStyle = 'rgba(0,0,0,0.8)'; X.font = '800 25px "DejaVu Sans", sans-serif'; X.textAlign = 'left'; X.strokeText(l, colX, ly - (nm.length - 1) * 14 + j * 28 + (sp.sub ? -10 : 0)); txt(l, colX, ly - (nm.length - 1) * 14 + j * 28 + (sp.sub ? -10 : 0), 25, hi ? '#ffcf3a' : '#fff'); });
-    if (sp.sub) wrap(sp.sub, W * 0.36, 18, 600).forEach((l, j) => txt(l, colX, ly + (nm.length - 1) * 14 + 16 + j * 21, 18, '#aab4c4', 600)); X.globalAlpha = 1; });
-  // closing number card
+  const proj2 = (sp, g, v) => { const a = V(...v).applyMatrix4(g.matrixWorld).project(cam); return [(a.x * 0.5 + 0.5) * W, (-a.y * 0.5 + 0.5) * H]; };
+  // title: intro + final overview
+  const ta = fi == null ? 1 : C.seg.fo === P.focus[0] ? 1 - C.gk : 0; if (ta > 0.01) { X.globalAlpha = ta; const tl = wrap(P.title, W * 0.88, 54, 900); tl.forEach((l, i) => { X.lineWidth = 10; X.strokeStyle = '#000'; X.font = '900 54px "DejaVu Sans", sans-serif'; X.textAlign = 'center'; X.strokeText(l, W / 2, 120 + i * 62); txt(l, W / 2, 120 + i * 62, 54, '#fff', 900, 'center'); });
+    X.fillStyle = '#ffcf3a'; X.fillRect(W / 2 - 60, 120 + tl.length * 62 - 18, 120, 6); X.globalAlpha = 1; }
+  // focus label: big, centred under the part, with a leader line
+  if (fi != null) { const { sp, g } = parts[fi], fo = C.seg.fo, la = easeO(seg(t, fo.from + 0.15, fo.from + 0.45)); const [ax, ay] = proj2(sp, g, sp.anchor || [0, 0, 0]);
+    const nm = wrap(sp.name, W * 0.86, 50, 900), ly = H * 0.75; X.globalAlpha = la; const bd = X.createLinearGradient(0, H * 0.64, 0, H * 0.74); bd.addColorStop(0, 'rgba(5,7,10,0)'); bd.addColorStop(1, 'rgba(5,7,10,0.82)'); X.fillStyle = bd; X.fillRect(0, H * 0.64, W, H * 0.36);
+    X.strokeStyle = '#ffcf3a'; X.lineWidth = 3; X.beginPath(); X.moveTo(ax, ay); X.lineTo(lerp(ax, W / 2, la), lerp(ay, ly - 60, la)); X.stroke(); X.fillStyle = '#ffcf3a'; X.beginPath(); X.arc(ax, ay, 7, 0, 7); X.fill();
+    nm.forEach((l, j) => { const y = ly + j * 58 + (1 - la) * 30; X.lineWidth = 10; X.strokeStyle = '#000'; X.font = '900 50px "DejaVu Sans", sans-serif'; X.textAlign = 'center'; X.strokeText(l, W / 2, y); txt(l, W / 2, y, 50, '#fff', 900, 'center'); });
+    if (sp.sub) wrap(sp.sub, W * 0.84, 30, 700).forEach((l, j) => { const y = ly + nm.length * 58 + 6 + j * 36; X.lineWidth = 7; X.strokeStyle = '#000'; X.font = '700 30px "DejaVu Sans", sans-serif'; X.strokeText(l, W / 2, y); txt(l, W / 2, y, 30, '#ffcf3a', 700, 'center'); });
+    X.globalAlpha = 1; }
+  // final overview: the full column of labels
+  if (C.seg.over) { const colX = W * 0.62, top = P.labelTop * H, bot = P.labelBot * H;
+    parts.forEach(({ sp, g }, i) => { const la = easeO(seg(t, P.overviewAt + 0.3 + i * 0.06, P.overviewAt + 0.6 + i * 0.06)); if (la <= 0) return;
+      const ly = lerp(top, bot, n === 1 ? 0 : i / (n - 1)); const [ax, ay] = proj2(sp, g, sp.anchor || [0, 0, 0]);
+      X.globalAlpha = la; X.strokeStyle = 'rgba(255,255,255,0.85)'; X.lineWidth = 2; X.beginPath(); X.moveTo(ax, ay); X.lineTo(colX - 26, ly); X.lineTo(colX - 8, ly); X.stroke(); X.fillStyle = '#fff'; X.beginPath(); X.arc(ax, ay, 4.5, 0, 7); X.fill();
+      const nm = wrap(sp.name, W * 0.34, 25, 800); nm.forEach((l, j) => { const y = ly - (nm.length - 1) * 14 + j * 28; X.lineWidth = 5; X.strokeStyle = 'rgba(0,0,0,0.8)'; X.font = '800 25px "DejaVu Sans", sans-serif'; X.textAlign = 'left'; X.strokeText(l, colX, y); txt(l, colX, y, 25, '#fff'); });
+      X.globalAlpha = 1; }); }
   if (P.end && t > P.end.at) { const a = seg(t, P.end.at, P.end.at + 0.2); X.globalAlpha = a; X.font = '900 64px "DejaVu Sans", sans-serif'; X.textAlign = 'center'; X.lineWidth = 12; X.strokeStyle = '#000'; X.strokeText(P.end.text, W / 2, H * 0.935); txt(P.end.text, W / 2, H * 0.935, 64, '#ffcf3a', 900, 'center'); X.globalAlpha = 1; }
 }
+const easeO = (k) => 1 - Math.pow(1 - clamp(k), 3);
 window.init = init; window.render = render; window.ready = true;
 </script></body></html>
