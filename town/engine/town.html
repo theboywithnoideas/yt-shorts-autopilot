@@ -1,0 +1,108 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000}canvas{display:block}#gl{position:absolute;left:-9999px}</style>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=block" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body><canvas id="c"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { makeChar, pose, CAST } from './chars.js';
+import { buildWorld, marble } from './world.js';
+import { SHOTS } from './shots.js';
+
+const VW = innerWidth, VH = innerHeight;
+const out = document.getElementById('c'); out.width = VW; out.height = VH; const og = out.getContext('2d');
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); renderer.setSize(VW, VH); renderer.domElement.id = 'gl'; document.body.appendChild(renderer.domElement);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.35;
+const camera = new THREE.PerspectiveCamera(40, VW / VH, 0.1, 200);
+const hemi = new THREE.HemisphereLight('#bfe3ff', '#9a7a5a', 0.9); scene.add(hemi);
+const sun = new THREE.DirectionalLight('#ffd49a', 3.2); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
+Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 60 }); scene.add(sun); scene.add(sun.target);
+const fill = new THREE.DirectionalLight('#9ec8ff', 0.6); fill.position.set(-6, 5, 8); scene.add(fill);
+// sky gradient
+const skyC = document.createElement('canvas'); skyC.width = 4; skyC.height = 256; const skyT = new THREE.CanvasTexture(skyC); skyT.colorSpace = THREE.SRGBColorSpace; scene.background = skyT;
+function sky(top, bot) { const g = skyC.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, top); gr.addColorStop(1, bot); g.fillStyle = gr; g.fillRect(0, 0, 4, 256); skyT.needsUpdate = true; }
+const LIGHT = {
+  golden: { sky: ['#5aa8f5', '#ffd39a'], sun: '#ffcf8f', si: 2.4, sp: [8, 9, 6], hemi: 0.65, fog: '#f2c897', exp: 0.95, lamp: 0 },
+  day: { sky: ['#4fa6ff', '#cfe9ff'], sun: '#fff4e0', si: 2.3, sp: [5, 12, 7], hemi: 0.7, fog: '#cfe4f5', exp: 0.95, lamp: 0 },
+  dusk: { sky: ['#3b3f86', '#ff8f6b'], sun: '#ff9a62', si: 2.0, sp: [10, 4, 4], hemi: 0.55, fog: '#c27a77', exp: 1.0, lamp: 1.5 },
+  night: { sky: ['#0e1636', '#2d3f7a'], sun: '#9db6ff', si: 0.7, sp: [-6, 10, 6], hemi: 0.35, fog: '#1d2850', exp: 1.15, lamp: 3 },
+  dawn: { sky: ['#8fb3e8', '#ffc9b0'], sun: '#ffc2a0', si: 2.2, sp: [-9, 5, 6], hemi: 0.8, fog: '#e8c7bd', exp: 1.05, lamp: 0.4 },
+};
+scene.fog = new THREE.Fog('#f6d3a2', 18, 45);
+function setLight(name) {
+  const L = LIGHT[name]; if (setLight.cur === name) return; setLight.cur = name;
+  sky(L.sky[0], L.sky[1]); sun.color.set(L.sun); sun.intensity = L.si; sun.position.set(...L.sp); hemi.intensity = L.hemi; scene.fog.color.set(L.fog); renderer.toneMappingExposure = L.exp;
+  for (const lm of W.lamps) lm.emissiveIntensity = L.lamp;
+}
+const W = buildWorld(scene);
+const C = {}; for (const k of Object.keys(CAST)) { C[k] = makeChar(CAST[k]); scene.add(C[k].root); C[k].root.visible = false; }
+// floating marbles pool
+const FM = []; for (let i = 0; i < 6; i++) { const mb = marble(0.1); mb.visible = false; scene.add(mb); FM.push(mb); }
+// props held
+const breadM = new THREE.MeshPhysicalMaterial({ color: '#d9963f', roughness: 0.6, clearcoat: 0.2 });
+const bread = new THREE.Mesh(new THREE.CapsuleGeometry(0.2, 0.55, 6, 14), breadM); bread.castShadow = true; scene.add(bread); bread.visible = false;
+const milk = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.17, 0.5, 16), new THREE.MeshPhysicalMaterial({ color: '#fbfbf6', clearcoat: 1, roughness: 0.2 })); milk.castShadow = true; scene.add(milk); milk.visible = false;
+const composer = new EffectComposer(renderer); composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(VW / 2, VH / 2), 0.45, 0.45, 1.25); composer.addPass(bloom); composer.addPass(new OutputPass());
+
+const studio = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.MeshStandardMaterial({ color: '#f4efe6', roughness: 0.9 })); studio.rotation.x = -Math.PI / 2; studio.receiveShadow = true; scene.add(studio); studio.visible = false;
+const ctx = { THREE, studio, sky, scene, camera, C, W, FM, bread, milk, pose, setLight, sun, bloom };
+function resetAll() {
+  for (const k in C) { C[k].root.visible = false; pose(C[k], {}); C[k].setFace({}); C[k].root.position.set(0, 0, 0); C[k].root.rotation.set(0, 0, 0); }
+  for (const mb of FM) mb.visible = false; bread.visible = milk.visible = false;
+  W.beam.rotation.z = 0; for (const p of W.pans) p.hang.rotation.z = 0;
+  W.flash = 0; W.root.visible = true; studio.visible = false; scene.fog.near = 18; scene.fog.far = 45;
+}
+let PLAN = null;
+window.init = (plan) => { PLAN = plan; };
+// caption drawing
+function drawCaps(f) {
+  if (!PLAN || !PLAN.caps) return;
+  const c = PLAN.caps.find((c) => f >= c.from && f < c.to); if (!c) return;
+  const t = f / PLAN.fps; const words = c.words;
+  og.save(); og.textAlign = 'center'; og.textBaseline = 'middle';
+  const fs = Math.round(VW * 0.095); og.font = `${fs}px "Lilita One"`; og.lineJoin = 'round';
+  const age = (f - c.from) / PLAN.fps, pop = 1 + 0.18 * Math.max(0, 1 - age / 0.12);
+  const y = VH * (c.y || 0.7);
+  // layout words on one or two lines
+  const txt = words.map((w) => w[0].toUpperCase()); const widths = txt.map((w) => og.measureText(w + ' ').width);
+  const total = widths.reduce((a, b) => a + b, 0); let lines = [[0, txt.length]];
+  if (total > VW * 0.86) { let acc = 0, cut = 0; for (let i = 0; i < txt.length; i++) { acc += widths[i]; if (acc > total / 2) { cut = i + 1; break; } } lines = [[0, cut], [cut, txt.length]]; }
+  og.translate(VW / 2, y); og.scale(pop, pop);
+  lines.forEach(([a, b], li) => {
+    const lw = widths.slice(a, b).reduce((p, q) => p + q, 0); let x = -lw / 2; const ly = (li - (lines.length - 1) / 2) * fs * 1.08;
+    for (let i = a; i < b; i++) {
+      const on = t >= words[i][1] - 0.05; const cur = on && (i === words.length - 1 || t < words[i + 1][1] - 0.05);
+      og.textAlign = 'left'; og.lineWidth = fs * 0.2; og.strokeStyle = '#111'; og.strokeText(txt[i], x, ly);
+      og.fillStyle = cur ? (c.hl || '#ffd83a') : '#ffffff'; if (!on) og.globalAlpha = 1; og.fillText(txt[i], x, ly); og.globalAlpha = 1; x += widths[i];
+    }
+  });
+  og.restore();
+}
+window.render = (f) => {
+  resetAll();
+  const fps = PLAN ? PLAN.fps : 30;
+  if (PLAN) {
+    const sh = PLAN.shots.find((s) => f >= s.from && f < s.to) || PLAN.shots[PLAN.shots.length - 1];
+    const lt = (f - sh.from) / fps, dur = (sh.to - sh.from) / fps;
+    ctx.plan = PLAN; SHOTS[sh.scene](ctx, lt, dur, sh.p || {}, f / fps, PLAN);
+  }
+  camera.updateProjectionMatrix();
+  composer.render();
+  og.drawImage(renderer.domElement, 0, 0);
+  if (PLAN) {
+    const sh = PLAN.shots.find((s) => f >= s.from && f < s.to); if (sh && sh.fadeIn && f - sh.from < sh.fadeIn) { og.fillStyle = `rgba(0,0,0,${1 - (f - sh.from) / sh.fadeIn})`; og.fillRect(0, 0, VW, VH); }
+    if (W.flash) { og.fillStyle = `rgba(255,236,200,${W.flash})`; og.fillRect(0, 0, VW, VH); }
+    drawCaps(f);
+  }
+};
+window.ctx = ctx;
+document.fonts.load('40px "Lilita One"').then(() => { window.ready = true; });
+</script></body></html>
