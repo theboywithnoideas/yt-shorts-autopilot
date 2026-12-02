@@ -19,7 +19,7 @@ jobs:
         with: { python-version: "3.11" }
       - run: pip install -q google-api-python-client google-auth
       - name: Fetch the preview
-        run: git fetch -q origin ${{ github.event.inputs.branch }} && mkdir -p pv && git --work-tree=pv checkout FETCH_HEAD -- . && ls pv
+        run: git fetch -q origin ${{ github.event.inputs.branch }} && mkdir -p pv && git archive FETCH_HEAD | tar -x -C pv && ls pv
       - name: Check approval
         run: '[ "${{ github.event.inputs.approved }}" = "ichi approved" ] || { echo "Not approved, nothing uploaded"; exit 1; }'
       - name: Upload to YouTube
