@@ -4,7 +4,8 @@ OUT = pathlib.Path("samples"); OUT.mkdir(exist_ok=True)
 KEY = os.environ["FISH_API_KEY"]; H = {"Authorization": f"Bearer {KEY}"}
 TEXT = "Ten thousand Romans. Forty Marines. And nobody told the Romans about rifles."
 found = {}
-for name in os.environ.get("NAMES", "Adrian,Ethan,Caleb").split(","):
+import sys
+for name in (sys.argv[1] if len(sys.argv) > 1 else os.environ.get("NAMES", "Adrian,Ethan,Caleb")).split(","):
     url = "https://api.fish.audio/model?" + urllib.parse.urlencode({"title": name, "page_size": 10, "sort_by": "score"})
     d = json.load(urllib.request.urlopen(urllib.request.Request(url, headers=H), timeout=60))
     print(f"== {name}: {d.get('total')} results")
