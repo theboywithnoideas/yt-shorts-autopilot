@@ -6,8 +6,10 @@ for slug in sys.argv[1:]:
     lic = re.findall(r'licenses/([a-z0-9\-.]+)', html); print(slug, "licence", sorted(set(lic))[:4])
     files = sorted(set(re.findall(r'https://opengameart\.org/sites/default/files/[^"\']+\.(?:zip|ogg|wav|mp3)', html))); print(slug, files[:10])
     d = OUT / slug; d.mkdir(parents=True, exist_ok=True)
-    for f in files[:12]:
-        b = urllib.request.urlopen(urllib.request.Request(f, headers=UA), timeout=120).read()
+    zips = [f for f in files if f.endswith('.zip')]
+    for f in (zips or [f for f in files if 'preview' not in f])[:12]:
+        try: b = urllib.request.urlopen(urllib.request.Request(f, headers=UA), timeout=120).read()
+        except Exception as e: print('skip', f, e); continue
         if f.endswith(".zip"):
             z = zipfile.ZipFile(io.BytesIO(b))
             for n in z.namelist():
