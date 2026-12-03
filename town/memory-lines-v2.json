@@ -1,0 +1,79 @@
+{
+ "voices": {
+  "narrator": "897a278278bb4c6eb9219efee2a0fd59",
+  "max": "e59577d4780e4e2ea0b737a60270f180",
+  "grocer": "43b74ad4ec3e4f8f91f202384a03b4ec"
+ },
+ "speed": {
+  "narrator": 1.15,
+  "max": 1.1,
+  "grocer": 1.05
+ },
+ "lines": [
+  [
+   "narrator",
+   "excited",
+   "In this town, groceries don't cost money. They cost memories."
+  ],
+  [
+   "narrator",
+   "playful",
+   "A boring Tuesday? That buys you milk."
+  ],
+  [
+   "narrator",
+   "impressed",
+   "Your tenth birthday? A whole loaf of bread."
+  ],
+  [
+   "narrator",
+   "curious",
+   "This is Max. And Max is hungry."
+  ],
+  [
+   "grocer",
+   "smug",
+   "One loaf. That'll be one memory, please."
+  ],
+  [
+   "max",
+   "hesitant",
+   "Okay... take my first day of school."
+  ],
+  [
+   "narrator",
+   "playful",
+   "Pop. Gone. Never happened."
+  ],
+  [
+   "narrator",
+   "serious",
+   "But Max gets hungry every single day."
+  ],
+  [
+   "narrator",
+   "sad",
+   "His birthdays. His first bike. His best friend's name."
+  ],
+  [
+   "narrator",
+   "sad",
+   "Until the only memory he has left is buying bread yesterday."
+  ],
+  [
+   "narrator",
+   "dramatic",
+   "So every morning, Max buys bread... with the memory of buying bread."
+  ],
+  [
+   "grocer",
+   "warm",
+   "See you tomorrow, Max!"
+  ],
+  [
+   "max",
+   "confused",
+   "Have we... met?"
+  ]
+ ]
+}
