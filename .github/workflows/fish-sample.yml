@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q faster-whisper && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-        if: inputs.script == 'voice_takes.py'
+        if: inputs.script == 'voice_takes.py' || inputs.script == 'transcribe.py'
       - run: pip install -q yt-dlp opencv-python-headless numpy && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
         if: inputs.script == 'ref_study.py'
       - run: python tools/${{ inputs.script || 'fish_sample.py' }} ${{ inputs.args }}
