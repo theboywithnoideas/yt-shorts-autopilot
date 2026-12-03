@@ -32,13 +32,13 @@ const LIGHT = {
   golden: { sky: ['#5aa8f5', '#ffd39a'], sun: '#ffcf8f', si: 2.4, sp: [8, 9, 6], hemi: 0.65, fog: '#f2c897', exp: 0.95, lamp: 0 },
   day: { sky: ['#4fa6ff', '#cfe9ff'], sun: '#fff4e0', si: 2.3, sp: [5, 12, 7], hemi: 0.7, fog: '#cfe4f5', exp: 0.95, lamp: 0 },
   dusk: { sky: ['#3b3f86', '#ff8f6b'], sun: '#ff9a62', si: 2.0, sp: [10, 4, 4], hemi: 0.55, fog: '#c27a77', exp: 1.0, lamp: 1.5 },
-  night: { sky: ['#0e1636', '#2d3f7a'], sun: '#9db6ff', si: 0.7, sp: [-6, 10, 6], hemi: 0.35, fog: '#1d2850', exp: 1.15, lamp: 3 },
+  night: { sky: ['#0b1230', '#26346a'], sun: '#8fa8ff', si: 0.9, sp: [-6, 10, 6], hemi: 0.18, fog: '#1d2850', exp: 0.9, lamp: 3, env: 0.08 },
   dawn: { sky: ['#8fb3e8', '#ffc9b0'], sun: '#ffc2a0', si: 2.2, sp: [-9, 5, 6], hemi: 0.8, fog: '#e8c7bd', exp: 1.05, lamp: 0.4 },
 };
 scene.fog = new THREE.Fog('#f6d3a2', 18, 45);
 function setLight(name) {
   const L = LIGHT[name]; if (setLight.cur === name) return; setLight.cur = name;
-  sky(L.sky[0], L.sky[1]); sun.color.set(L.sun); sun.intensity = L.si; sun.position.set(...L.sp); hemi.intensity = L.hemi; scene.fog.color.set(L.fog); renderer.toneMappingExposure = L.exp;
+  sky(L.sky[0], L.sky[1]); sun.color.set(L.sun); sun.intensity = L.si; sun.position.set(...L.sp); hemi.intensity = L.hemi; scene.fog.color.set(L.fog); renderer.toneMappingExposure = L.exp; scene.environmentIntensity = L.env ?? 0.35;
   for (const lm of W.lamps) lm.emissiveIntensity = L.lamp;
 }
 const W = buildWorld(scene);
