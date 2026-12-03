@@ -1,0 +1,247 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Mont; src: url(fonts/Montserrat.ttf); font-weight: 100 900; }
+html, body { margin: 0; background: #000; }
+body { width: 1080px; height: 1920px; overflow: hidden; position: relative; }
+canvas { position: absolute; left: 0; top: 0; }
+</style>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+</head><body>
+<canvas id="gl" width="1080" height="1920"></canvas>
+<canvas id="hud" width="1080" height="1920"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { makeChar, pose, CAST, plastic } from './chars.js';
+
+const TL = await (await fetch('timeline.json')).json();
+const W = 1080, H = 1920;
+// ---------- seeded random ----------
+let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const lerp = (a, b, k) => a + (b - a) * k;
+
+// ---------- renderer ----------
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95;
+const scene = new THREE.Scene();
+const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.55;
+const cam = new THREE.PerspectiveCamera(32, W / H, 0.05, 200);
+const sun = new THREE.DirectionalLight(0xfff1dc, 2.6); sun.position.set(-6, 11, 7); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -7, right: 7, top: 9, bottom: -6, near: 1, far: 40 }); sun.shadow.bias = -0.0004; sun.shadow.radius = 4;
+scene.add(sun, new THREE.HemisphereLight(0xcfe6ff, 0x6a5a3a, 0.9));
+
+// ---------- blurred backyard backdrop (depth of field is baked into the painting) ----------
+function backdrop(blur) {
+  const c = document.createElement('canvas'); c.width = 1400; c.height = 1000; const g = c.getContext('2d');
+  const sky = g.createLinearGradient(0, 0, 0, 420); sky.addColorStop(0, '#8fc3ea'); sky.addColorStop(1, '#cfe6f5'); g.fillStyle = sky; g.fillRect(0, 0, 1400, 520);
+  g.filter = `blur(${blur}px)`;
+  // trees
+  for (const [x, r, col] of [[90, 150, '#4f7f3a'], [1310, 170, '#4a7836'], [1180, 120, '#5c8c42']]) { g.fillStyle = col; g.beginPath(); g.arc(x, 330, r, 0, 7); g.fill(); }
+  // house
+  g.fillStyle = '#e3d3a6'; g.fillRect(230, 250, 940, 330);
+  g.fillStyle = '#7d828a'; g.beginPath(); g.moveTo(190, 260); g.lineTo(500, 70); g.lineTo(900, 70); g.lineTo(1210, 260); g.fill();
+  g.fillStyle = '#e3d3a6'; g.beginPath(); g.moveTo(560, 250); g.lineTo(700, 120); g.lineTo(840, 250); g.fill();
+  g.fillStyle = '#6f747c'; g.beginPath(); g.moveTo(540, 255); g.lineTo(700, 108); g.lineTo(860, 255); g.lineTo(840, 262); g.lineTo(700, 135); g.lineTo(560, 262); g.fill();
+  for (const [x, y, w, h] of [[300, 330, 120, 150], [470, 330, 120, 150], [810, 330, 120, 150], [980, 330, 120, 150], [650, 160, 100, 80]]) {
+    g.fillStyle = '#2f5d4a'; g.fillRect(x - 10, y - 10, w + 20, h + 20); g.fillStyle = '#9cc3d8'; g.fillRect(x, y, w, h);
+    g.fillStyle = '#2f5d4a'; g.fillRect(x + w / 2 - 4, y, 8, h); g.fillRect(x, y + h / 2 - 4, w, 8);
+  }
+  g.fillStyle = '#5a3f2b'; g.fillRect(645, 360, 110, 220);
+  // deck + string lights
+  g.fillStyle = '#8b6a4b'; g.fillRect(200, 560, 1000, 40); g.fillStyle = '#f2eee6'; for (let x = 210; x < 1200; x += 36) g.fillRect(x, 500, 10, 62); g.fillRect(200, 496, 1000, 12);
+  g.fillStyle = '#fff4c4'; for (let x = 240; x < 1170; x += 46) { g.beginPath(); g.arc(x, 250 + 18 * Math.sin((x - 240) / 930 * Math.PI), 7, 0, 7); g.fill(); }
+  // lawn
+  const lawn = g.createLinearGradient(0, 590, 0, 1000); lawn.addColorStop(0, '#5d9a3c'); lawn.addColorStop(1, '#3f7a2a'); g.fillStyle = lawn; g.fillRect(0, 590, 1400, 410);
+  g.fillStyle = 'rgba(255,255,255,0.06)'; for (let i = 0; i < 400; i++) { g.fillRect(rnd() * 1400, 600 + rnd() * 400, 30, 6); }
+  g.filter = 'none';
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const BG = { soft: backdrop(5), blur: backdrop(16) };
+const bgMat = new THREE.MeshBasicMaterial({ map: BG.soft, toneMapped: false });
+const bg = new THREE.Mesh(new THREE.PlaneGeometry(56, 40), bgMat); bg.position.set(0, 9, -24); scene.add(bg);
+
+// ---------- workbench ----------
+function woodTex() {
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const g = c.getContext('2d');
+  g.fillStyle = '#b98a5e'; g.fillRect(0, 0, 1024, 512);
+  for (let i = 0; i < 6; i++) { g.fillStyle = i % 2 ? '#b4845a' : '#bd8f62'; g.fillRect(0, i * 85, 1024, 83); g.fillStyle = 'rgba(80,50,25,0.35)'; g.fillRect(0, i * 85 + 83, 1024, 2); }
+  g.globalAlpha = 0.07; for (let i = 0; i < 160; i++) { g.fillStyle = rnd() > 0.5 ? '#6b4426' : '#e2b98a'; g.fillRect(0, rnd() * 512, 1024, 1 + rnd() * 2); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+const table = new THREE.Mesh(new THREE.BoxGeometry(9, 0.3, 4.4), new THREE.MeshStandardMaterial({ map: woodTex(), roughness: 0.75 }));
+table.position.y = -0.15; table.receiveShadow = true; scene.add(table);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(80, 60), new THREE.MeshStandardMaterial({ color: 0x4f8a33, roughness: 1 }));
+ground.rotation.x = -Math.PI / 2; ground.position.y = -3.1; ground.receiveShadow = true; scene.add(ground);
+// props from the original's vocabulary: steel pipe, glass jar, green dish
+const steel = new THREE.MeshPhysicalMaterial({ color: 0xc9ced6, metalness: 1, roughness: 0.18 });
+const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 3.2, 40), steel); pipe.rotation.z = Math.PI / 2; pipe.position.set(-1.6, 0.32, -1.5); pipe.castShadow = true; scene.add(pipe);
+const jar = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 1.1, 40), new THREE.MeshPhysicalMaterial({ color: 0x9fb4d8, metalness: 0.2, roughness: 0.12, transparent: true, opacity: 0.75 }));
+jar.position.set(2.1, 0.55, -1.3); jar.castShadow = true; scene.add(jar);
+const dish = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.5, 0.16, 40), plastic('#9ccf7a')); dish.position.set(2.5, 0.08, 0.6); dish.castShadow = true; scene.add(dish);
+
+// ---------- sand pile ----------
+const sandMat = new THREE.MeshStandardMaterial({ color: 0xe2c48c, roughness: 1, flatShading: true });
+const sandGeo = new THREE.ConeGeometry(0.75, 0.55, 14, 4); { const p = sandGeo.attributes.position; for (let i = 0; i < p.count; i++) { if (p.getY(i) < 0.27 && p.getY(i) > -0.27) { p.setX(i, p.getX(i) * (0.92 + rnd() * 0.16)); p.setZ(i, p.getZ(i) * (0.92 + rnd() * 0.16)); } } sandGeo.computeVertexNormals(); }
+const sand = new THREE.Mesh(sandGeo, sandMat); sand.position.set(-0.9, 0.27, 0.6); sand.castShadow = sand.receiveShadow = true; scene.add(sand);
+
+// ---------- crucible (clay cup) ----------
+const cupPts = []; for (let i = 0; i <= 12; i++) { const y = i / 12 * 1.0; cupPts.push(new THREE.Vector2(0.44 + y * 0.22, y)); }
+for (let i = 12; i >= 0; i--) { const y = i / 12 * 0.94 + 0.08; cupPts.push(new THREE.Vector2(0.36 + (y - 0.08) * 0.22, y)); }
+const cupMat = new THREE.MeshStandardMaterial({ color: 0xd9a48c, roughness: 0.8 });
+const cup = new THREE.Mesh(new THREE.LatheGeometry(cupPts, 48), cupMat); cup.castShadow = cup.receiveShadow = true;
+const cupBase = new THREE.Mesh(new THREE.CircleGeometry(0.44, 48), cupMat); cupBase.rotation.x = -Math.PI / 2; cupBase.position.y = 0.081;
+const cupG = new THREE.Group(); cupG.add(cup, cupBase); cupG.position.set(0.4, 0, 0.5); scene.add(cupG);
+// sand inside the cup (fill level animates) and the molten blob
+const fillMat = new THREE.MeshStandardMaterial({ color: 0xe2c48c, roughness: 1, flatShading: true, emissive: 0xff3000, emissiveIntensity: 0 });
+const fill = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.38, 0.1, 32), fillMat); fill.castShadow = false; cupG.add(fill);
+const blobMat = new THREE.MeshStandardMaterial({ color: 0xff8a30, emissive: 0xff4400, emissiveIntensity: 1.3, roughness: 0.3 });
+const blob = new THREE.Mesh(new THREE.SphereGeometry(0.28, 40, 24), blobMat); blob.scale.y = 0.75; cupG.add(blob);
+// pouring stream
+const grains = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.03, 0), sandMat, 260); scene.add(grains);
+
+// ---------- torch on a stand ----------
+const torch = new THREE.Group(); scene.add(torch);
+const standMat = new THREE.MeshStandardMaterial({ color: 0x2b2d31, roughness: 0.5, metalness: 0.4 });
+const base = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.12, 1.0), standMat); base.position.set(0, 0.06, -0.3);
+const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 3.6, 16), steel); rod.position.set(0.55, 1.8, -0.6);
+const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.9, 16), steel); arm.rotation.z = Math.PI / 2; arm.position.set(0.15, 3.2, -0.6);
+const body = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.26, 0.7, 32), steel); body.position.set(0, 3.1, -0.6);
+const nozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.12, 0.35, 24), steel); nozzle.position.set(0, 2.6, -0.6);
+const hose = new THREE.Mesh(new THREE.TorusGeometry(0.7, 0.05, 10, 40, Math.PI), new THREE.MeshStandardMaterial({ color: 0x1d1d1d, roughness: 0.6 })); hose.position.set(-0.7, 3.2, -0.6);
+for (const m of [base, rod, arm, body, nozzle, hose]) { m.castShadow = true; torch.add(m); }
+const flameOuter = new THREE.Mesh(new THREE.ConeGeometry(0.24, 1.2, 32, 1, true), new THREE.MeshBasicMaterial({ color: 0x7fb6ff, transparent: true, opacity: 0.7, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+flameOuter.rotation.x = Math.PI; flameOuter.position.set(0, 1.85, -0.6);
+const flameInner = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.55, 24), new THREE.MeshBasicMaterial({ color: 0xeaf4ff, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false }));
+flameInner.rotation.x = Math.PI; flameInner.position.set(0, 2.18, -0.6);
+torch.add(flameOuter, flameInner);
+const flameLight = new THREE.PointLight(0x9cc8ff, 0, 6, 1.5); flameLight.position.set(0, 1.4, -0.6); torch.add(flameLight);
+torch.position.set(0.4, 0, 1.1);
+const glowLight = new THREE.PointLight(0xff7a1a, 0, 5, 1.6); scene.add(glowLight);
+
+// ---------- steel plate + glass marble ----------
+const plate = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.08, 1.2), new THREE.MeshPhysicalMaterial({ color: 0xb9bec6, metalness: 1, roughness: 0.35 }));
+plate.position.set(-1.2, 0.04, 0.4); plate.castShadow = plate.receiveShadow = true; scene.add(plate);
+const glassMat = new THREE.MeshPhysicalMaterial({ color: 0xd6ecd9, roughness: 0.05, metalness: 0, transmission: 0.85, thickness: 0.6, ior: 1.5, clearcoat: 1, emissive: 0xff6a00, emissiveIntensity: 0, transparent: true });
+const marble = new THREE.Mesh(new THREE.SphereGeometry(0.26, 48, 32), glassMat); marble.castShadow = true; scene.add(marble);
+const crackMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0 });
+const sparkG = new THREE.Group(); scene.add(sparkG);
+const sparkTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(64, 0); g.quadraticCurveTo(70, 58, 128, 64); g.quadraticCurveTo(70, 70, 64, 128); g.quadraticCurveTo(58, 70, 0, 64); g.quadraticCurveTo(58, 58, 64, 0); g.fill(); const t = new THREE.CanvasTexture(c); return t; })();
+const sparks = []; for (let i = 0; i < 6; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: sparkTex, transparent: true, depthWrite: false, toneMapped: false })); sparkG.add(s); sparks.push(s); }
+
+// ---------- Max ----------
+const max = makeChar(CAST.max); max.root.scale.setScalar(2.4); max.root.position.set(-0.2, -3.1, -2.9); scene.add(max.root);
+// Max stands on the lawn behind the table: table top (y=0) reaches his waist
+
+// ---------- post ----------
+const composer = new EffectComposer(renderer); composer.setSize(W, H);
+composer.addPass(new RenderPass(scene, cam));
+const bloom = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.28, 0.4, 0.92); composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+// ---------- HUD: word-by-word caption + keyword title ----------
+const hud = document.getElementById('hud').getContext('2d');
+function outlined(text, x, y, size, weight, fill, stroke, sw, shadow) {
+  hud.font = `${weight} ${size}px Mont`; hud.textAlign = 'center'; hud.textBaseline = 'middle'; hud.lineJoin = 'round';
+  if (shadow) { hud.save(); hud.shadowColor = 'rgba(0,0,0,0.55)'; hud.shadowBlur = 18; hud.shadowOffsetY = 4; hud.lineWidth = sw; hud.strokeStyle = stroke; hud.strokeText(text, x, y); hud.restore(); }
+  hud.lineWidth = sw; hud.strokeStyle = stroke; hud.strokeText(text, x, y); hud.fillStyle = fill; hud.fillText(text, x, y);
+}
+function drawHud(t, shot) {
+  hud.clearRect(0, 0, W, H);
+  const w = TL.words.filter(w => w[1] <= t + 0.02).pop();
+  if (w && t < w[2] + 0.35) {
+    const pop = 1 + 0.12 * (1 - ease((t - w[1]) / 0.08));
+    hud.save(); hud.translate(W / 2, 1050); hud.scale(pop, pop); outlined(w[0], 0, 0, 68, 650, '#ffffff', '#111111', 9, true); hud.restore();
+  }
+  if (shot.title && t >= shot.t0 + (shot.titleAt || 0.15)) {
+    const k = ease((t - shot.t0 - (shot.titleAt || 0.15)) / 0.12), sc = shot.titleSize || 104;
+    hud.save(); hud.translate(W / 2, shot.titleY || 470); hud.scale(0.6 + 0.4 * k, 0.6 + 0.4 * k); hud.globalAlpha = k;
+    outlined(shot.title, 0, 0, sc, 900, shot.titleColor || '#ffffff', shot.titleStroke || '#0b0b0b', sc * 0.16, true); hud.restore();
+  }
+}
+
+// ---------- shots ----------
+function setCam(p, l, fov) { cam.position.set(...p); cam.fov = fov || 32; cam.updateProjectionMatrix(); cam.lookAt(...l); }
+const v = (a, b, k) => a.map((x, i) => lerp(x, b[i], k));
+const SHOTS = {
+  hook(k, t, lt) { // Max behind the table, sand pile in front, push in
+    bgMat.map = BG.soft; setCam(v([0.4, 4.0, 15.5], [0.2, 3.8, 13.5], ease(k)), [-0.3, 3.3, -1], 34);
+    max.setFace({ expr: lt < 1.1 ? 'confused' : 'smug' }); pose(max, { armR: 0.4, armRz: 0.1, tilt: lt < 1.1 ? 0.12 : -0.05, turn: 0.15 });
+  },
+  pour(k, t, lt) { // sand streams into the clay cup
+    bgMat.map = BG.blur; setCam(v([1.4, 2.9, 4.4], [1.25, 2.7, 3.8], ease(k)), [0.4, 0.5, 0.5], 32);
+    pose(max, { armR: 1.3, turn: -0.2 });
+  },
+  torch(k, t, lt) { // torch lights over the cup
+    bgMat.map = BG.soft; setCam(v([2.9, 3.4, 9.4], [2.6, 3.3, 8.4], ease(k)), [0.3, 2.7, -0.2], 34);
+    max.setFace({ expr: 'shock' }); pose(max, { armL: 0.2, lean: -0.05 });
+  },
+  melt(k, t, lt) { // close-up into the cup, grains melt into a glowing blob
+    bgMat.map = BG.blur; setCam(v([1.0, 3.9, 2.7], [0.95, 3.5, 2.4], ease(k)), [0.4, 0.3, 0.5], 30);
+  },
+  cool(k, t, lt) { // blob on the steel plate, orange fades to clear
+    bgMat.map = BG.blur; setCam(v([-0.3, 1.7, 3.6], [-0.45, 1.5, 3.1], ease(k)), [-1.2, 0.3, 0.4], 30);
+  },
+  reveal(k, t, lt) { // Max holds up the marble, sparkles
+    bgMat.map = BG.soft; setCam(v([1.7, 5.0, 14.5], [1.6, 5.0, 13.0], ease(k)), [1.35, 4.9, -2.4], 32);
+    max.setFace({ expr: 'happy' }); pose(max, { armR: 2.5, armRz: 0.25, hop: Math.max(0, Math.sin(clamp(lt / 0.5) * Math.PI)) * 0.12 });
+  },
+};
+// story state by absolute time (objects keep state across cuts)
+function story(t) {
+  const S = Object.fromEntries(TL.shots.map(s => [s.kind, s]));
+  const pourK = clamp((t - S.pour.t0 - 0.15) / (S.pour.t1 - S.pour.t0 - 0.4));
+  sand.scale.setScalar(t < S.pour.t0 ? 1 : lerp(1, 0.35, pourK)); sand.visible = t < S.cool.t0;
+  fill.visible = t >= S.pour.t0 && t < S.cool.t0;
+  const meltF = clamp((t - S.melt.t0) / (S.melt.t1 - S.melt.t0)); const fh = lerp(lerp(0.02, 0.5, pourK), 0.04, ease(meltF * 1.3)); fill.scale.set(1, fh / 0.1, 1); fill.position.y = 0.08 + fh / 2;
+  // pouring grains (seeded per index, time-driven)
+  const m4 = new THREE.Matrix4(); const pouring = t >= S.pour.t0 && t < S.pour.t1 - 0.2;
+  for (let i = 0; i < 260; i++) {
+    const ph = ((i * 0.6180339) % 1), fall = ((t * 1.6 + ph) % 1), x = 0.4 + Math.sin(i * 12.9898) * 0.05, z = 0.5 + Math.cos(i * 78.233) * 0.05;
+    m4.makeTranslation(x, lerp(2.2, 0.1 + fh, fall), z); if (!pouring) m4.makeScale(0, 0, 0); grains.setMatrixAt(i, m4);
+  }
+  grains.instanceMatrix.needsUpdate = true;
+  // torch flame + heat
+  const flameOn = t >= S.torch.t0 + 0.35 && t < S.melt.t0;
+  const fl = flameOn ? 1 + 0.06 * Math.sin(t * 41) : 0; flameOuter.visible = flameInner.visible = flameOn; flameOuter.scale.set(fl, fl, fl); flameLight.intensity = flameOn ? 1.2 : 0;
+  const heat = (t >= S.torch.t0 + 0.35 && t < S.cool.t0) ? clamp((t - S.torch.t0 - 0.35) / ((S.melt.t1 - S.torch.t0) * 0.8)) : 0;
+  fillMat.emissiveIntensity = heat * 0.9; fillMat.color.setHSL(lerp(0.1, 0.04, heat), 0.7, lerp(0.72, 0.3, heat));
+  const meltK = clamp((t - S.melt.t0) / (S.melt.t1 - S.melt.t0));
+  blob.visible = t >= S.melt.t0 && t < S.cool.t0; blob.position.y = 0.08 + 0.22; blob.scale.set(ease(meltK * 1.4), ease(meltK * 1.4) * 0.75, ease(meltK * 1.4));
+  glowLight.position.set(0.4, 0.9, 0.6); glowLight.intensity = blob.visible ? 1.0 * ease(meltK * 2) : 0;
+  torch.visible = t >= S.torch.t0 && t < S.cool.t0;
+  // cooling on the plate
+  const coolK = clamp((t - S.cool.t0 - 0.2) / (S.cool.t1 - S.cool.t0 - 0.2));
+  if (t >= S.cool.t0 && t < S.reveal.t0) { marble.visible = true; marble.position.set(-1.2, 0.08 + 0.24, 0.4); marble.scale.set(1, lerp(0.8, 0.92, coolK), 1); glassMat.emissiveIntensity = lerp(1.6, 0, ease(coolK)); glassMat.color.setHSL(0.36, 0.25, lerp(0.55, 0.86, coolK)); glowLight.position.set(-1.2, 0.8, 0.6); glowLight.intensity = 3 * (1 - ease(coolK)); }
+  else if (t >= S.reveal.t0) { marble.visible = true; glassMat.emissiveIntensity = 0; glassMat.color.setHSL(0.36, 0.25, 0.86); marble.scale.setScalar(2.6);
+  }
+  else marble.visible = false;
+  plate.visible = t >= S.cool.t0 - 0.001 || true;
+  // sparkles on reveal
+  const rk = t - S.reveal.t0; sparkG.visible = rk > 0.2;
+  sparks.forEach((s, i) => { const a = i / 6 * Math.PI * 2 + 0.4, r = 0.36 + 0.05 * Math.sin(i * 3); const life = ((rk * 1.3 + i * 0.37) % 1); s.position.set(marble.position.x + Math.cos(a) * r, marble.position.y + Math.sin(a) * r, marble.position.z + 0.15); s.scale.setScalar(0.22 * Math.sin(life * Math.PI)); });
+}
+
+function draw(t) {
+  const shot = TL.shots.find(s => t >= s.t0 && t < s.t1) || TL.shots[TL.shots.length - 1];
+  pose(max, {}); max.setFace({ expr: 'smile' });
+  story(t);
+  SHOTS[shot.kind]((t - shot.t0) / (shot.t1 - shot.t0), t, t - shot.t0);
+  if (shot.kind === 'reveal') { max.root.updateMatrixWorld(true); const hp = new THREE.Vector3(0, -1.95, 0.1); max.arms[1].localToWorld(hp); marble.position.copy(hp);
+    sparks.forEach((sp, i) => { const a = i / 6 * Math.PI * 2 + 0.4, life = (((t - shot.t0) * 1.3 + i * 0.37) % 1); sp.position.set(hp.x + Math.cos(a) * 0.95, hp.y + Math.sin(a) * 0.95, hp.z + 0.5); sp.scale.setScalar(0.5 * Math.sin(life * Math.PI)); }); }
+  composer.render();
+  drawHud(t, shot);
+}
+await document.fonts.load('650 68px Mont'); await document.fonts.load('900 104px Mont');
+draw(0);
+window.renderFrame = async (t) => { draw(t); renderer.getContext().finish(); };
+window.READY = true;
+</script></body></html>

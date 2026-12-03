@@ -38,7 +38,7 @@ async function launch(gpu) {
   const args = ['--no-sandbox', '--disable-dev-shm-usage', '--force-color-profile=srgb', '--ignore-gpu-blocklist'];
   if (!gpu) args.push('--use-angle=swiftshader', '--enable-unsafe-swiftshader');
   for (let k = 0; ; k++) {
-    try { return await puppeteer.launch({ executablePath: process.env.CHROME || undefined, headless: true, args }); }
+    try { return await puppeteer.launch({ executablePath: process.env.CHROME || undefined, headless: true, args, protocolTimeout: 900000 }); }
     catch (e) { if (k >= 4) throw e; console.log('browser launch retry', k + 1, e.message.split('\n')[0]); await new Promise(r => setTimeout(r, 3000)); }
   }
 }

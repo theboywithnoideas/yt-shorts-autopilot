@@ -11,6 +11,9 @@ Left out: `examples/*/preview.mp4` (37 MB). `node_modules/`, `.venv/`, `work/` a
 the page could not import three, and every 3D render (and `doctor.sh`'s test frame) hung until a CDP timeout.
 Now resolved from `require.resolve('three')`.
 
+`scripts/render.cjs`: `protocolTimeout: 900000` on launch. On CPU WebGL with 3+ workers, a heavy page can take over
+Puppeteer's default 180 s to become READY, which killed the first full render.
+
 ## Setup (once per machine or cloud session)
 
     cd .claude/skills/reverse-engineer-video
