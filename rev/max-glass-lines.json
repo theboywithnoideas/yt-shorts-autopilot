@@ -1,0 +1,10 @@
+{"voices": {"narrator": "897a278278bb4c6eb9219efee2a0fd59"},
+ "speed": {"narrator": 1.15},
+ "lines": [
+  ["narrator", "excited", "Max's friend bet him you can't turn sand into glass."],
+  ["narrator", "curious", "So Max poured beach sand into a clay cup."],
+  ["narrator", "excited", "Then blasted it with an oxy torch. Seventeen hundred degrees."],
+  ["narrator", "amazed", "The grains melt into one glowing blob."],
+  ["narrator", "serious", "Cool it slowly, or it cracks."],
+  ["narrator", "proud", "A little cloudy, but real glass. Max wins."]
+ ]}

@@ -4,6 +4,10 @@ on:
     inputs:
       script:
         required: false
+      args:
+        required: false
+      branch:
+        required: false
 permissions:
   contents: write
 jobs:
@@ -11,12 +15,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python tools/${{ inputs.script || 'fish_sample.py' }}
+      - run: pip install -q faster-whisper && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+        if: inputs.script == 'voice_takes.py' || inputs.script == 'transcribe.py'
+      - run: pip install -q yt-dlp opencv-python-headless numpy && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+        if: inputs.script == 'ref_study.py'
+      - run: python tools/${{ inputs.script || 'fish_sample.py' }} ${{ inputs.args }}
         env:
           FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
           DIGITAL_MAKER_API_KEY: ${{ secrets.DIGITAL_MAKER_API_KEY }}
       - name: Push samples
+        if: always()
+        env:
+          B: ${{ inputs.branch || (inputs.script == 'ref_study.py' && 'ref-study' || 'fish-samples') }}
         run: |
           ls samples/* || exit 0
-          cd samples && git init -q -b fish-samples && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm samples
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" fish-samples
+          cd samples && git init -q -b $B && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm samples
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" $B
