@@ -1,11 +1,11 @@
 """Searches fish.audio for named voices, prints details, writes a short sample of the top hits."""
-import json, os, pathlib, urllib.request, urllib.parse, urllib.error
+import json, os, sys, pathlib, urllib.request, urllib.parse, urllib.error
 OUT = pathlib.Path("samples"); OUT.mkdir(exist_ok=True)
 KEY = os.environ["FISH_API_KEY"]; H = {"Authorization": f"Bearer {KEY}"}
-TEXT = "Ten thousand Romans. Forty Marines. And nobody told the Romans about rifles."
+TEXT = "In this town, groceries don't cost money. They cost memories. A boring Tuesday? That buys you milk."
 found = {}
-for name in os.environ.get("NAMES", "Adrian,Ethan,Caleb").split(","):
-    url = "https://api.fish.audio/model?" + urllib.parse.urlencode({"title": name, "page_size": 10, "sort_by": "score"})
+for name in (sys.argv[1] if len(sys.argv) > 1 else "Adrian,Ethan,Caleb").split(","):
+    url = "https://api.fish.audio/model?" + urllib.parse.urlencode({"title": name, "page_size": 6, "language": "en", "sort_by": "score"})
     d = json.load(urllib.request.urlopen(urllib.request.Request(url, headers=H), timeout=60))
     print(f"== {name}: {d.get('total')} results")
     hits = []
