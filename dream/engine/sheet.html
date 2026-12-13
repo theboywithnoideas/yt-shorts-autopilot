@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>@font-face{font-family:M;src:url(Montserrat.ttf);font-weight:100 900}
+body{margin:0;width:2000px;height:1200px;background:linear-gradient(#20184a,#5a3f8f 60%,#f08a5d);font-family:M;overflow:hidden}
+#c{position:absolute;left:0;top:0}
+.col{position:absolute;top:0;width:400px;height:1200px;box-sizing:border-box;border-right:3px solid rgba(255,255,255,.12)}
+.nm{position:absolute;top:20px;width:400px;text-align:center;font-weight:900;font-size:42px;color:#fff;-webkit-text-stroke:2px #16100e;paint-order:stroke;text-shadow:0 4px 0 #16100e}
+.role{position:absolute;top:74px;width:400px;text-align:center;font-weight:700;font-size:20px;color:#ffe27a}
+.ex{position:absolute;top:1160px;width:400px;text-align:center;font-weight:700;font-size:17px;color:#fff;opacity:.85}
+.title{position:absolute;left:0;bottom:0;}
+</style></head><body><canvas id="c"></canvas><div id="lab"></div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { makeChar, pose, CAST, plastic } from './chars.js';
+await document.fonts.load('900 40px M');
+const W=2000,H=1200; const r=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,alpha:true,preserveDrawingBuffer:true});
+r.setSize(W,H); r.setPixelRatio(1); r.shadowMap.enabled=true; r.outputColorSpace=THREE.SRGBColorSpace; r.toneMapping=THREE.ACESFilmicToneMapping; r.toneMappingExposure=1.0; r.setScissorTest(true); r.autoClear=false;
+function scene(){ const s=new THREE.Scene(); s.add(new THREE.HemisphereLight(0xdfe8ff,0x6a4a5a,1.3));
+  const d=new THREE.DirectionalLight(0xfff1dd,2.6); d.position.set(4,8,6); d.castShadow=true; d.shadow.mapSize.set(1024,1024); Object.assign(d.shadow.camera,{left:-4,right:4,top:6,bottom:-2}); s.add(d);
+  const rim=new THREE.DirectionalLight(0xb48cff,1.6); rim.position.set(-5,4,-5); s.add(rim);
+  const g=new THREE.Mesh(new THREE.CircleGeometry(2.2,40),new THREE.ShadowMaterial({opacity:0.35})); g.rotation.x=-Math.PI/2; g.receiveShadow=true; s.add(g); return s; }
+const cols=[
+ {k:'max',role:'Hero · narrator',ex:['smile','shock','sad'],pose:{armR:0.3,turn:0.1}},
+ {k:'lucid',role:'Ruler of the town',ex:['smug','angry','worried'],pose:{armL:1.1,armLz:0.3,turn:-0.15}},
+ {k:'bruno',role:'The baker',ex:['happy','shock','worried'],pose:{armR:1.4,armL:1.4,armRz:0.2,armLz:0.2},prop:'bread'},
+ {k:'leo',role:'Max’s best friend',ex:['smile','confused','sad'],pose:{armR:2.6,armRz:0.3,tilt:0.1}},
+ {k:'leo',inv:true,name:'Leo (invisible)',role:'After his nightmare',pose:{armR:2.6,armRz:0.3},prop:'pill'},
+];
+function bread(){ const g=new THREE.Group(); const m=plastic('#d98a3a',{rough:0.6}); const b=new THREE.Mesh(new THREE.CapsuleGeometry(0.28,0.9,6,12),m); b.rotation.z=Math.PI/2; g.add(b);
+ for(let i=-1;i<=1;i++){const c=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.12,0.4),plastic('#f6d39a'));c.position.set(i*0.3,0.26,0);c.rotation.y=0.5;g.add(c);} const o=new THREE.Mesh(b.geometry,new THREE.MeshBasicMaterial({color:0x1a1210,side:THREE.BackSide}));o.rotation.copy(b.rotation);o.scale.setScalar(1.08);g.add(o); return g; }
+function pill(){ const g=new THREE.Group(); const a=new THREE.Mesh(new THREE.CapsuleGeometry(0.22,0.4,6,16,),plastic('#ffffff',{cc:1})); const geoH=new THREE.CapsuleGeometry(0.225,0.2,6,16); 
+ const top=new THREE.Mesh(new THREE.CylinderGeometry(0.226,0.226,0.2,16),plastic('#7fb4ff',{cc:1})); top.position.y=0.1; const cap=new THREE.Mesh(new THREE.SphereGeometry(0.226,16,10,0,Math.PI*2,0,Math.PI/2),plastic('#7fb4ff',{cc:1})); cap.position.y=0.2;
+ g.add(a,top,cap); const o=new THREE.Mesh(a.geometry,new THREE.MeshBasicMaterial({color:0x1a1210,side:THREE.BackSide})); o.scale.setScalar(1.1); g.add(o); g.rotation.z=0.9; return g; }
+const views=[];
+cols.forEach((c,i)=>{ const spec={...CAST[c.k]}; if(c.inv) spec.invisible=true;
+  const s=scene(); const ch=makeChar(spec); pose(ch,c.pose); ch.root.rotation.y=-0.35; ch.setFace({expr:c.ex?c.ex[0]:'smile'}); s.add(ch.root);
+  if(c.prop==='bread'){const b=bread(); b.position.set(0,2.05*(spec.scale||1),0.9); s.add(b);} 
+  if(c.prop==='pill'){const p=pill(); p.scale.setScalar(0.9); p.position.set(1.0,0.55,1.2); s.add(p);}
+  const cam=new THREE.PerspectiveCamera(30,400/760,0.1,100); const h=(spec.scale||1)*3.9; cam.position.set(1.2,h*0.55,10.5); cam.lookAt(0,h*0.47,0);
+  views.push({s,cam,x:i*400,y:110,w:400,h:760});
+  if(c.ex) c.ex.forEach((e,j)=>{ const s2=scene(); const c2=makeChar(spec); pose(c2,{}); c2.setFace({expr:e}); s2.add(c2.root); const hy=(2.5+0.6)*(spec.scale||1)+(spec.crown?0.25:0)+(spec.hat==='chef'?0.35:0);
+    const cm=new THREE.PerspectiveCamera(24,128/150,0.1,100); cm.position.set(0.5,hy+0.1,6.2); cm.lookAt(0,hy-0.05,0); views.push({s:s2,cam:cm,x:i*400+8+j*128,y:900,w:128,h:150,lab:e}); });
+  const L=document.getElementById('lab'); L.insertAdjacentHTML('beforeend',`<div class=col style="left:${i*400}px"><div class=nm>${c.name||spec.name}</div><div class=role>${c.role}</div>${c.ex?`<div class=ex style="top:1060px">${c.ex.join(' · ')}</div>`:`<div class=ex style="top:960px;font-size:22px;color:#bfe3ff">Prop: the Blank Pill<br>(stops your yearly dream)</div>`}</div>`);
+});
+r.setScissor(0,0,W,H); r.setViewport(0,0,W,H); r.setClearColor(0,0); r.clear(); for(const v of views){ const yy=H-v.y-v.h; r.setViewport(v.x,yy,v.w,v.h); r.setScissor(v.x,yy,v.w,v.h); r.render(v.s,v.cam); }
+document.body.insertAdjacentHTML('beforeend','<div style="position:absolute;left:0;bottom:12px;width:2000px;text-align:center;color:#fff;font-weight:800;font-size:24px;opacity:.8">DREAM TOWN — character sheet v1</div>');
+window.done=true;
+</script></body></html>
