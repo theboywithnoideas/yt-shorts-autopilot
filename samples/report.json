@@ -1,0 +1,14 @@
+{
+ "A_voicedesign": {
+  "model": "qwen_voice_design",
+  "audio_s": 24.2,
+  "wall_s": 212.1,
+  "x_realtime": 8.75
+ },
+ "B_customvoice": {
+  "model": "qwen-custom-voice-0.6B",
+  "audio_s": 30.6,
+  "wall_s": 199.6,
+  "x_realtime": 6.52
+ }
+}
