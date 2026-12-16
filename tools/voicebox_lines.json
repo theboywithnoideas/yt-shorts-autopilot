@@ -1,0 +1,20 @@
+{"voices": {"max": "e59577d4780e4e2ea0b737a60270f180", "bruno": "43b74ad4ec3e4f8f91f202384a03b4ec", "leo": "536d3a5e000945adb7038665781a4aca", "lucid": "bf322df2096a46f18c579d0baa36f41d"},
+ "speed": {"max": 1.1, "bruno": 1.05, "leo": 1.1, "lucid": 0.95},
+ "lines": [
+  ["max", "excited", "In my town, whatever you dream comes true."],
+  ["max", "mysterious", "But you only get one dream a year. New Year's Eve."],
+  ["max", "serious", "And nobody can control what they dream. So at midnight, everyone takes a Blank Pill. No dream, no disaster."],
+  ["max", "whispering", "Everyone except Lord Lucid. The only man who controls his dreams. That's why he rules."],
+  ["max", "amused", "Three years ago, Bruno the baker forgot his pill. He dreamt of unlimited bread."],
+  ["bruno", "panicked", "It won't stop! It won't stoooop!"],
+  ["max", "sarcastic", "It never stopped. Bread in the streets. Bread in the river."],
+  ["max", "sad", "Last year, my best friend Leo forgot his. He dreamt that nobody could see him."],
+  ["leo", "sad", "Max... I'm right here."],
+  ["max", "sad", "He's been invisible ever since."],
+  ["max", "determined", "So I climbed the tower and begged Lord Lucid to teach me."],
+  ["lucid", "tired", "Control? Kid, I can't control anything. Forty years ago I dreamt one thing. That everyone would believe I could."],
+  ["max", "determined", "So nobody has ever really tried. This year, I didn't take my pill."],
+  ["max", "soft", "I thought about Leo all night."],
+  ["leo", "excited", "Max! I can see me! ...Max? Where'd you go?"],
+  ["max", "nervous", "Oh no. Okay... next year, your turn."]
+ ]}
