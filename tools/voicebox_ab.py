@@ -8,10 +8,13 @@ wav per variant, and timings (realtime factor) to out/voicebox/.
 """
 import io, json, sys, time, wave
 from pathlib import Path
-import urllib.request
+import os, urllib.request
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8000"
 LINES = json.loads(Path(__file__).with_name("voicebox_lines.json").read_text())["lines"]
+PICK = os.environ.get("VB_LINES")  # e.g. "0,4,5,8,11" for a quick probe
+if PICK: LINES = [LINES[int(i)] for i in PICK.split(",")]
+SIZE = os.environ.get("VB_SIZE", "1.7")
 OUT = Path("out/voicebox"); OUT.mkdir(parents=True, exist_ok=True)
 
 DESIGNS = {
@@ -36,7 +39,8 @@ models = json.loads(call("GET", "/v1/models"))
 ids = [m["id"] for m in models["data"]]
 print("models:", ids)
 def pick(engine):
-    big = [i for i in ids if engine.replace("_", "-") in i.replace("_", "-") and "1.7" in i]
+    if engine == "qwen_voice_design": return [i for i in ids if "voice-design" in i.replace("_","-")][0] if any("voice-design" in i.replace("_","-") for i in ids) else engine
+    big = [i for i in ids if engine.replace("_", "-") in i.replace("_", "-") and SIZE in i]
     return big[0] if big else engine
 
 for who, prompt in DESIGNS.items():
