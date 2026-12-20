@@ -1,0 +1,44 @@
+name: Natural voice samples
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-stkssh]
+    paths: [".github/workflows/natural-voices.yml", "tools/natural_ab.py"]
+permissions:
+  contents: write
+jobs:
+  fish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - run: python tools/natural_ab.py fish
+        env: { FISH_API_KEY: "${{ secrets.FISH_API_KEY }}" }
+      - uses: actions/upload-artifact@v4
+        with: { name: natural-fish, path: out/natural }
+  voxcpm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - run: |
+          pip install -q --index-url https://download.pytorch.org/whl/cpu torch torchaudio
+          pip install -q voxcpm soundfile
+      - run: python tools/natural_ab.py voxcpm
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: natural-voxcpm, path: out/natural }
+  push:
+    needs: [fish, voxcpm]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: s }
+      - run: |
+          git init -q r && cd r && git config user.name "shorts-bot" && git config user.email "actions@users.noreply.github.com"
+          git checkout -q -b natural-voices-${{ github.run_id }} && mkdir samples && cp ../s/*/*_full.mp3 samples/ 2>/dev/null; cp ../s/*/*.mp3 ../s/*/*0?_*.wav samples/ 2>/dev/null; ls samples
+          git add -f samples && git commit -qm "Natural voice samples" && git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD
