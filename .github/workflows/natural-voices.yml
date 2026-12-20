@@ -8,6 +8,7 @@ permissions:
   contents: write
 jobs:
   fish:
+    if: ${{ !contains(github.event.head_commit.message, '[vox-only]') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -25,8 +26,9 @@ jobs:
         with: { python-version: "3.12" }
       - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
       - run: |
-          pip install -q --index-url https://download.pytorch.org/whl/cpu torch torchaudio
-          pip install -q voxcpm soundfile
+          pip install -q --index-url https://download.pytorch.org/whl/cpu torch==2.7.1 torchaudio==2.7.1
+          pip install -q --extra-index-url https://download.pytorch.org/whl/cpu voxcpm soundfile torch==2.7.1 torchaudio==2.7.1
+          python -c "import torch;print(torch.__version__, hasattr(torch.jit,'script'))"
       - run: python tools/natural_ab.py voxcpm
       - uses: actions/upload-artifact@v4
         if: always()
