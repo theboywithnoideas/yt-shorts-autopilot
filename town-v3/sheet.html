@@ -1,0 +1,12 @@
+<!doctype html><style>body{margin:0;background:#8cc8ee}</style><canvas id=c></canvas>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type=module>
+import * as THREE from 'three'; import {makeChar,pose,runCycle,CAST,mix} from './chars3.js';
+const W=1500,H=760,r=new THREE.WebGLRenderer({canvas:c,antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.NeutralToneMapping;
+const s=new THREE.Scene();s.background=new THREE.Color('#8cc8ee');s.add(new THREE.HemisphereLight('#e8f3ff','#c9a48a',1.7));
+const d=new THREE.DirectionalLight('#fff0d8',2.4);d.position.set(-5,9,9);d.castShadow=true;d.shadow.mapSize.set(2048,2048);Object.assign(d.shadow.camera,{left:-9,right:9,top:8,bottom:-4});d.shadow.bias=-.0004;d.shadow.normalBias=.02;d.shadow.radius=5;s.add(d);
+const g=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.MeshStandardMaterial({color:'#e9e4da'}));g.rotation.x=-Math.PI/2;g.receiveShadow=true;s.add(g);
+const L=[['max',{},'smile',0],['max',{armR:2.7,outR:.35,elR:.5,sway:-.05,tilt:.1},'joy',-.45],['max',{...runCycle(1.1)},'fear',-.7],['max',{},'smile',2.5],['lulu',{armL:1.2,elL:1.2},'joy',-.2],['bruno',{armR:1,elR:1.3,outL:.3},'smug',-.2]];
+L.forEach(([k,p,e,ry],i)=>{const ch=makeChar(CAST[k]);pose(ch,p);ch.setFace(mix(e,e,1));ch.root.position.x=-6.6+i*2.65;ch.root.rotation.y=ry;s.add(ch.root)});
+const cam=new THREE.PerspectiveCamera(20,W/H,.1,200);cam.position.set(0,3.2,23);cam.lookAt(0,1.9,0);r.render(s,cam);window.READY=true;
+</script>
