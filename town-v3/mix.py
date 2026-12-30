@@ -24,7 +24,7 @@ he=wd(4,'^he$'); add(he-.5,cloth,-14); ul=wd(4,'unlimited')+.05; add(ul,'kenney-
 def tumble(a,b,dens,gn):
     while a<b: add(a,random.choice(heavy+[med]),gn+random.uniform(-3,2)); a+=dens*random.uniform(.6,1.4)
 river=wd(6,'bread',1); tumble(ul+.2,LN[5],.09,-13); tumble(LN[5],LN[6],.15,-13); tumble(LN[6],river,.3,-19); add(wd(6,'streets'),med,-1); run(river,LN[7],.52,-9,low)
-see=wd(7,'see'); add(see-.02,'air-02.wav',-9); add(see+.05,'plop-01.wav',-6,low)
+see=wd(7,'nobody')+.42; add(see-.02,'air-02.wav',-9); add(see+.05,'plop-01.wav',-6,low)
 for j in range(2): add(LN[8]+.36+j*.48,cloth,-9)
 add(LN[9]+.2,cloth,-13)
 beg=wd(10,'^and'); run(LN[10],beg,.21,-7); add(beg+.12,cloth,-6); add(beg+.3,med,-7)
