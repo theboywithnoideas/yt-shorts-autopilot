@@ -4,14 +4,16 @@ import json, os, pathlib, sys, time, urllib.request, urllib.error
 spec = json.load(open(sys.argv[1])); TAKES = int(sys.argv[2]) if len(sys.argv) > 2 else 3
 OUT = pathlib.Path("samples"); OUT.mkdir(exist_ok=True)
 def tts(text, ref, speed, temp):
-    body = {"text": text, "reference_id": ref, "format": "mp3", "latency": "normal", "temperature": temp, "top_p": 0.9, "prosody": {"speed": speed, "volume": 0}}
+    body = {"text": text, "reference_id": ref, "format": "mp3", "latency": "normal", "temperature": temp, "top_p": 0.9, **({} if speed == 1 else {"prosody": {"speed": speed, "volume": 0}})}
     req = urllib.request.Request("https://api.fish.audio/v1/tts", data=json.dumps(body).encode(),
         headers={"Authorization": f"Bearer {os.environ['FISH_API_KEY']}", "Content-Type": "application/json", "model": os.environ.get("FISH_MODEL") or spec.get("model", "s2.1-pro-free")})
     for k in range(5):
         try:
             with urllib.request.urlopen(req, timeout=90) as r: return r.read()
         except urllib.error.HTTPError as e:
-            print("HTTP", e.code, e.read()[:200]); time.sleep(6 * (k + 1))
+            print("HTTP", e.code, e.read()[:200], flush=True)
+            if e.code == 400: return
+            time.sleep(6 * (k + 1))
 import subprocess
 if TAKES == 0:  # words only: reuse the takes already on the fish-samples branch
     subprocess.run(["git", "fetch", "-q", "origin", "fish-samples"], check=True)
