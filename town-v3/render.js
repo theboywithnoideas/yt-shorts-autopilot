@@ -1,0 +1,4 @@
+// node render.js outdir fps end worker nworkers : fills in missing frames only
+const {chromium}=require('/opt/node22/lib/node_modules/playwright'),fs=require('fs');(async()=>{const [out,fps,end,w,n]=process.argv.slice(2);fs.mkdirSync(out,{recursive:true});
+const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const p=await b.newPage({viewport:{width:720,height:1280},deviceScaleFactor:1.5});p.on('pageerror',e=>console.error('ERR',e.message));
+await p.goto('http://localhost:8131/film.html');await p.waitForFunction('window.READY',null,{timeout:120000});const N=Math.ceil(end*fps);for(let f=+w;f<N;f+=+n){const fn=`${out}/${String(f).padStart(5,'0')}.jpg`;if(fs.existsSync(fn))continue;await p.evaluate(t=>renderFrame(t),f/fps);await p.screenshot({path:fn+'.tmp',type:'jpeg',quality:93});fs.renameSync(fn+'.tmp',fn)}await b.close();console.log('done',w)})();

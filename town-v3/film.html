@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:Mont;src:url(Montserrat.ttf);font-weight:100 900}body{margin:0;background:#000}canvas{position:absolute;left:0;top:0;width:720px;height:1280px}</style></head>
-<body><canvas id="gl"></canvas><canvas id="hud" width="720" height="1280"></canvas>
+<body><canvas id="gl"></canvas><canvas id="hud" width="1080" height="1920"></canvas>
 <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -141,9 +141,9 @@ add(TLN(1), 0, (t, l, d) => { // calendar rips down to the 31st
   F(max, t, 'smile', 'joy', land / .2, {}, 'max'); camera(v([-2.0, 2.7, 17.2], [.5, 2.9, 15.6], sm(l / d)), [-.05, 3.0, 0], 34);
 });
 add(TLN(2), 0, (t, l, d) => { // the dream is out of control
-  light('day'); const q = l / d, z = lerp(-4.6, 6.5, q), x = Math.sin(l * 3.1) * .55, dz = z - 4.1 + l * .3, bn = Math.abs(Math.sin(l * 7.2)); donut.visible = true; donut.scale.set(.95, .95 * (1 - .09 * (1 - bn) ** 4), .95); donut.position.set(x * .7 + .5, 2.0 + bn * .5, dz); donut.rotation.set(0, Math.PI / 2 - .55 + Math.sin(l * 4) * .16, Math.sin(l * 5) * .07); dSpin.rotation.z = -dz / 2;
+  light('day'); const q = l / d, z = lerp(-4.6, 6.5, q), x = Math.sin(l * 3.1) * .55, dz = z - 4.1 + l * .3, bn = Math.abs(Math.sin(l * 7.2)); donut.visible = true; donut.scale.set(1.12, 1.12 * (1 - .09 * (1 - bn) ** 4), 1.12); donut.position.set(x * .7 + 1.15, 2.36 + bn * .8, dz); donut.rotation.set(0, Math.PI / 2 - .55 + Math.sin(l * 4) * .16, Math.sin(l * 5) * .07); dSpin.rotation.z = -dz / 2;
   put(max, x - .1, z, Math.cos(l * 3.1) * .12); const c = runCycle(l * 17); c.wob = Math.sin(l * 34) * .06; const a0 = d * .4, lk = l > a0 && l < a0 + .7 ? Math.sin((l - a0) / .7 * Math.PI) : 0; Object.assign(c, { turn: lk, armL: 2.7 + Math.sin(l * 26) * .3, armR: 2.7 + Math.cos(l * 26) * .3, elL: .4, elR: .4, outL: .3, outR: .3, nod: -.12 }); pose(max, c); F(max, t, 'fear', 'fear', 0, { lx: lk }, l > .1 ? 0 : 0); puff((l * 1.35) % .7, x, z - 1.2, 9, 1.1, 0);
-  camera([x * .35 - 1.6, 2.1, z + 13.6], [x * .5 + .1, 2.75, z - 1.4], 33, .025, t);
+  camera([x * .35 - 1.3, 2.3, z + 14.8], [x * .5 + .45, 2.95, z - 1.4], 33, .025, t);
 });
 add(A.so - .04, 0, (t, l, d) => { // midnight: everyone takes the pill, then drops asleep
   light('night'); const gulp = A.blank + .18, S = [[max, 0, 1.7, 0], [lulu, -1.75, 1.35, .1], [bruno, 1.9, 1.0, .2]], fall0 = A.dis - .05;
@@ -153,7 +153,7 @@ add(A.so - .04, 0, (t, l, d) => { // midnight: everyone takes the pill, then dro
     c.root.rotation.x = -(fk - b * .5) * 1.5; c.root.position.y = fk * .32 * k;
     if (thr < .3) c.setFace({ ...mix('smile', 'smile', 0), eye: blink(t, i), open: mouth > .1 ? .9 : (c === max ? say(c, t) : 0), ly: up * .25 }); else { const f = mix('smile', sl < 1 ? 'sleepy' : 'asleep', sl); f.open = c === max && dr < 0 ? say(c, t) : (dr > .5 ? .2 : 0); c.setFace(f); }
     c.root.updateMatrixWorld(true); const h = V(c.arms[1].hand, 0, -.36, .05), mp = V(c.head, 0, .26, .55), pk = cl(thr / .16), P = PILLS[i]; P.visible = up > .02 && thr < .17; P.scale.setScalar(k * 1.3); P.position.lerpVectors(h, mp, pk); P.position.y += Math.sin(pk * Math.PI) * .25; P.rotation.set(.3, 0, .6 + pk * 5); if (dr > .42) puff((dr - .42) * 1.1, x, z - 1.8, 11, 1.2, i * 11); });
-  const q = sm(l / 2.2), w = sm((t - fall0 + .1) / .7); camera(v(v([1.2, 3.2, 17.5], [-.2, 2.9, 16.2], q), [0, 6.2, 15.4], w), v([.1, 2.9, 0], [0, 1.9, 0], w), 34);
+  const q = sm(l / 2.2), w = sm((t - fall0 + .1) / .7); camera(v(v([1.2, 3.2, 19.4], [-.2, 2.9, 18.2], q), [0, 6.2, 15.4], w), v([.1, 2.9, 0], [0, 1.9, 0], w), 34);
 });
 add(TLN(3), TX, (t, l, d) => { // crane up to Lucid conducting his dreams
   light('night'); fill.intensity = 1.9; const y = TWH + .75, L0 = A.lord - TLN(3), c = sm(l / (L0 + .1)), b = sm((t - A.rules + .1) / .5), sw = Math.sin(t * 3.2); prac[0].position.set(TX, y + 4, 6); prac[0].intensity = 14;
@@ -184,7 +184,7 @@ add(A.river - .04, 0, (t, l, d) => { // sailing the bread river
 add(TLN(7), 0, (t, l, d) => { // Leo fades out of his own clothes
   light('night'); fill.intensity = 1.9; const f = t - A.see + .05, on = f > 0 && !(f < .5 && Math.floor(f * 16) % 2); put(max, -1.25, 1.2, .3); put(leo, 1.25, 1.2, -.3); leo.invisible(on); const g = 1 - sm((t - A.nobody) / .3), wv = g * sm(l / .3); pose(leo, { armL: .1 + 1.5 * (1 - g), armR: .1 + wv * 2.5 + 1.5 * (1 - g), outR: .1 + wv * .25, elR: .2 + wv * wave(t, 15) + (1 - g) * .6, elL: .2 + (1 - g) * .6, nod: .35 * (1 - g), y: .03 * Math.sin(l * 6) }); F(leo, t, 'joy', 'fear', 1 - g, { ly: (1 - g) * .8, open: g > .5 ? .5 : .6 });
   const lk = sm(f / .2); pose(max, { turn: .45 - .1 * lk, armL: .1 + lk * .9, armR: .1 + lk * .9, outL: .1 + lk * .3, outR: .1 + lk * .3, elL: .2 + lk * .9, elR: .2 + lk * .9, y: Math.sin(cl(f / .35) * Math.PI) * .25 * (f > 0), lean: -.1 * lk }); F(max, t, 'smile', 'shock', lk, { lx: .7 }, f < 0 ? 'max' : 0); if (f > .1) puff((f - .1) * 1.1, 1.25, .9, 10, 1.0);
-  camera(v([-.6, 3.1, 17], [.3, 2.9, 14.2], sm(l / d)), [.02, 2.8, 0], 33);
+  camera(v([-.6, 3.1, 18], [.3, 2.9, 16], sm(l / d)), [.02, 2.8, 0], 33);
 });
 add(TLN(8), 0, (t, l, d) => { // "I'm right here": tap on the shoulder
   light('night'); fill.intensity = 1.9; put(max, -.85, 1.6, -.35); put(leo, 1.15, .7, -.85); leo.invisible(true); const tap = Math.max(0, Math.sin(l * 13)) * (l > .25 && l < 1.0), tr = sm((l - 1.0) / .25); pose(leo, { armL: 1.35 + tap * .2, elL: .25, outL: -.1, armR: .1 + tr * 1.2, elR: .2 + tr * .5, sway: .03 * Math.sin(l * 4), lean: .05 }); pose(max, { turn: -.35 + tr * 1.25, nod: .1, armL: .08, armR: .08, squash: tap * .02, y: Math.sin(cl((l - 1) / .3) * Math.PI) * .12, wob: ring(l - 1.2) * .15 }); F(max, t, 'worry', 'shock', tr, { lx: lerp(-.5, .8, tr) });
@@ -234,7 +234,7 @@ add(TLN(15), 0, (t, l, d) => { // Max is the invisible one
 
 const hud = document.getElementById('hud').getContext('2d'), KEYW = new Set('true,one,dream,dreams,control,controls,blank,pill,disaster,eve,lucid,unlimited,bread,invisible,leo,anything,believe,tried,didn\'t,max,your,turn,forty'.split(','));
 const PH = []; { let c = []; WORDS.forEach((w, i) => { c.push(w); const n = WORDS[i + 1], len = c.reduce((a, x) => a + x[0].length + 1, 0); if (!n || n[4] !== w[4] || c.length === 3 || len > 13 || /[.,!?]$/.test(w[0]) || n[1] - w[2] > .25) { PH.push(c); c = []; } }); }
-const FS = 68; function caption(t) { hud.clearRect(0, 0, W, H); const i = PH.findIndex((p, i) => t >= p[0][1] - .03 && t < Math.min(p.at(-1)[2] + .28, (PH[i + 1] ? PH[i + 1][0][1] : 999) - .03)); if (i < 0) return; const p = PH[i], T = p.map(w => w[0].toUpperCase().replace(/[.,]/g, '')); let fs = FS; hud.font = `900 ${fs}px Mont`; const sp = 18, wid = () => T.reduce((a, s) => a + hud.measureText(s).width, 0) + sp * (T.length - 1); let w = wid(); if (w > 610) { fs *= 610 / w; hud.font = `900 ${fs}px Mont`; w = wid(); }
+const FS = 68; function caption(t) { hud.setTransform(1.5, 0, 0, 1.5, 0, 0); hud.clearRect(0, 0, W, H); const i = PH.findIndex((p, i) => t >= p[0][1] - .03 && t < Math.min(p.at(-1)[2] + .28, (PH[i + 1] ? PH[i + 1][0][1] : 999) - .03)); if (i < 0) return; const p = PH[i], T = p.map(w => w[0].toUpperCase().replace(/[.,]/g, '')); let fs = FS; hud.font = `900 ${fs}px Mont`; const sp = 18, wid = () => T.reduce((a, s) => a + hud.measureText(s).width, 0) + sp * (T.length - 1); let w = wid(); if (w > 610) { fs *= 610 / w; hud.font = `900 ${fs}px Mont`; w = wid(); }
   const k = back((t - p[0][1] + .03) / .16); hud.save(); hud.translate(W / 2, capY); hud.scale(.7 + .3 * k, .7 + .3 * k); hud.textBaseline = 'middle'; hud.lineJoin = 'round'; let x = -w / 2; T.forEach((s, j) => { hud.globalAlpha = t >= p[j][1] - .03 ? 1 : 0; hud.lineWidth = 15; hud.strokeStyle = '#1d1730'; hud.strokeText(s, x, 3); hud.fillStyle = KEYW.has(s.toLowerCase().replace(/[^a-z']/g, '')) ? '#ffd93b' : '#fff'; hud.fillText(s, x, 0); x += hud.measureText(s).width + sp; }); hud.restore(); }
 const HIDE = [donut, cal, bread, bed0, boat, oar, crown, bub, crate, ...loose, ...PILLS, ...dust, ...toys.flatMap(o => [o.g, o.st])];
 window.SHOTS = SHOTS.map((s, i) => [s.t0, SHOTS[i + 1]?.t0 || TL.end]);
