@@ -1,27 +1,129 @@
 {
  "model": "s3-pro-free",
- "voices": {"max":"e59577d4780e4e2ea0b737a60270f180","mom":"6cd5418c62514ee0ab370d4b2e2dcb28","dad":"923d883ad6584ecab4f02e18f9f9d580","lulu":"5f561c7c323147689715b29a6b52b4b2","gran":"0b6770770baf4db5b13c78c3091584a0"},
+ "voices": {
+  "max": "e59577d4780e4e2ea0b737a60270f180",
+  "mom": "6cd5418c62514ee0ab370d4b2e2dcb28",
+  "dad": "923d883ad6584ecab4f02e18f9f9d580",
+  "lulu": "5f561c7c323147689715b29a6b52b4b2",
+  "gran": "0b6770770baf4db5b13c78c3091584a0"
+ },
  "speed": {},
- "tempo": {"max":1.1,"mom":1.05,"dad":1.05,"lulu":1.05,"gran":1.08},
- "gap": {"1":0.12,"2":0.25,"3":0.1,"4":0.5,"5":0.35,"6":0.45,"7":0.35,"8":0.6,"9":0.9,"10":1.0,"11":0.5,"12":0.3,"13":0.35,"14":0.5,"15":0.3,"16":0.45,"17":0.7},
+ "tempo": {
+  "max": 1.1,
+  "mom": 1.05,
+  "dad": 1.05,
+  "lulu": 1.05,
+  "gran": 1.08
+ },
+ "gap": {
+  "1": 0.12,
+  "2": 0.25,
+  "3": 0.1,
+  "4": 1.72,
+  "5": 0.45,
+  "6": 0.45,
+  "7": 0.75,
+  "8": 0.5,
+  "9": 1.45,
+  "10": 1.35,
+  "11": 0.75,
+  "12": 0.35,
+  "13": 1.45,
+  "14": 0.3,
+  "15": 1.0,
+  "16": 0.5,
+  "17": 0.75
+ },
  "lines": [
-  ["max","screaming while running for his life, breathless","My mom's slipper has NEVER missed!"],
-  ["mom","furious mother shouting","Who broke my VASE?!"],
-  ["max","scared, pleading, high pitched","It wasn't me!"],
-  ["max","fast, guilty, deadpan","But I ran anyway."],
-  ["max","smug, catching his breath","I took the bus."],
-  ["max","horrified whisper","So did the slipper."],
-  ["max","panicking, fast","I took a plane."],
-  ["max","screaming","So did the SLIPPER!"],
-  ["max","proud, triumphant","So I moved to the Moon."],
-  ["max","whimpering, giving up","Okay. Just do it."],
-  ["max","confused, slowly","It... missed?"],
-  ["max","shocked, shouting","DAD?! How long have you been there?"],
-  ["dad","gentle, embarrassed, quiet","Since the bus."],
-  ["max","shocked realisation","YOU broke the vase!"],
-  ["dad","gentle, sad, innocent","I only hugged it."],
-  ["mom","calm, smug, victorious","I never miss."],
-  ["gran","delighted, cheerful old lady","Ooh! Is it my turn?"],
-  ["max","terrified, quick","Run."]
+  [
+   "max",
+   "screaming while running for his life, breathless",
+   "My mom's slipper has NEVER missed!"
+  ],
+  [
+   "mom",
+   "furious mother shouting",
+   "Who broke my VASE?!"
+  ],
+  [
+   "max",
+   "scared, pleading, high pitched",
+   "It wasn't me!"
+  ],
+  [
+   "max",
+   "fast, guilty, deadpan",
+   "But I ran anyway."
+  ],
+  [
+   "max",
+   "smug, catching his breath",
+   "I took the bus."
+  ],
+  [
+   "max",
+   "horrified whisper",
+   "So did the slipper."
+  ],
+  [
+   "max",
+   "panicking, fast",
+   "I took a plane."
+  ],
+  [
+   "max",
+   "screaming",
+   "So did the SLIPPER!"
+  ],
+  [
+   "max",
+   "proud, triumphant",
+   "So I moved to the Moon."
+  ],
+  [
+   "max",
+   "whimpering, giving up",
+   "Okay. Just do it."
+  ],
+  [
+   "max",
+   "confused, slowly",
+   "It... missed?"
+  ],
+  [
+   "max",
+   "shocked, shouting",
+   "DAD?! How long have you been there?"
+  ],
+  [
+   "dad",
+   "gentle, embarrassed, quiet",
+   "Since the bus."
+  ],
+  [
+   "max",
+   "shocked realisation",
+   "YOU broke the vase!"
+  ],
+  [
+   "dad",
+   "gentle, sad, innocent",
+   "I only hugged it."
+  ],
+  [
+   "mom",
+   "calm, smug, victorious",
+   "I never miss."
+  ],
+  [
+   "gran",
+   "delighted, cheerful old lady",
+   "Ooh! Is it my turn?"
+  ],
+  [
+   "max",
+   "terrified, quick",
+   "Run."
+  ]
  ]
 }

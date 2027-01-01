@@ -35,7 +35,9 @@ const LX = 520, pieces = []; { const g = new THREE.Group(); g.position.x = LX; s
   const base = new THREE.Group(); base.add(M(new THREE.SphereGeometry(.75, 30, 16, 0, 6.2832, 1.75, 1.0), vm, 0, .74, 0), M(new THREE.CylinderGeometry(.42, .48, .14, 28), matte('#3a62d8'), 0, .07, 0)); base.position.set(.1, .14, 3.15); base.rotation.y = .6; g.add(base); }
 const A = { never: wd(0, /never/i), miss: wd(0, /missed/i), who: wd(1, /who/i), vase: wd(1, /vase/i), me: wd(2, /me/i), ran: wd(3, /anyway/i) + .1 };
 const T1 = TLN(1) - .05, T2 = TLN(2) - .08;
-const BLUR = t => t < .55 ? [lerp(.07, .022, sm(t / .4)), 14] : t < T1 ? [.03, 6] : t < T1 + .18 ? [.045, 9] : t > A.ran - .3 && t < A.ran + 1.9 ? [.034, 8] : [0, 1];
+const WIN_ = []; // [from, to, shutter, samples]
+const BLUR = t => { if (t < .55) return [lerp(.07, .022, sm(t / .4)), 14]; if (t < T1) return [.022, 5]; if (t < T1 + .18) return [.045, 9]; if (t > A.ran - .3 && t < A.ran + 1.9) return [.034, 7]; const w = WIN_.find(w => t >= w[0] && t < w[1]); return w ? [w[2], w[3]] : [0, 1]; };
+let OVER = null; // drawn on top of the captions for one frame
 const expo = x => x >= 1 ? 1 : 1 - Math.pow(2, -9 * cl(x));
 
 add(0, SX, (t) => { // the camera rushes down the street and lands right in front of Max, slipper on his heels
@@ -48,7 +50,7 @@ add(0, SX, (t) => { // the camera rushes down the street and lands right in fron
 });
 add(T1, LX, (t, l, d) => { // low angle from the broken vase up to Mom
   light('day'); key.userData.z = 0; const up = back((l - .02) / .28), hit = ring(t - A.vase, 2.6, 5), k = out(l / .4); put(mom, LX + .1, .1, .02); mom.slip[1].visible = false;
-  pose(mom, { armR: .4 + 2.25 * up + .2 * hit, outR: .35, elR: .55 - .2 * up, armL: .35, outL: .75, elL: 1.5, lean: .1 + .12 * sm((t - A.vase + .1) / .15), nod: .18, twist: .08 * Math.sin(l * 9), squash: -.06 * hit, wob: .25 * hit }); F(mom, t, 'fear', 'fear', 0, { smile: -.8, browT: 1.25, browY: -.5, wide: .6, blush: 0, ly: .5 }, 'mom');
+  pose(mom, { armR: .4 + 2.25 * up + .2 * hit, outR: .35, elR: .55 - .2 * up, armL: .35, outL: .75, elL: 1.5, lean: .1 + .12 * sm((t - A.vase + .1) / .15), nod: .18, twist: .08 * Math.sin(l * 9), squash: -.06 * hit, wob: .25 * hit }); F(mom, t, 'fear', 'fear', 0, { smile: -.8, browT: 1.25, browY: -.5, wide: .6, blush: 0, ly: .5, eye: 1 }, 'mom'); mom.setFace({ ...mix('fear', 'fear', 0), smile: -.8, browT: 1.25, browY: -.5, wide: .6, blush: 0, ly: .5, open: say(mom, t, 'mom') });
   slip.visible = true; slip.scale.setScalar(1.25); mom.root.updateMatrixWorld(true); const hp = V(mom.arms[1].hand, 0, -.12, .12); slip.position.copy(hp); slip.quaternion.copy(mom.arms[1].hand.getWorldQuaternion(new THREE.Quaternion())); slip.rotateX(-1.35); slip.translateZ(.2);
   camera(v([LX - 1.0, .9, 11.8], [LX - .55, 1.05, 10.2 - .9 * sm((t - A.vase + .08) / .16)], k), [LX + .55, 3.15, 0], 40, .1 * Math.max(0, hit), t); capY = 175;
 });
