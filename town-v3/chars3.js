@@ -32,6 +32,7 @@ export function drawFace(g, S, spec, f) { // bold and simple: solid oval eyes, t
     const by = ey - 84 - f.browY * 17 + (1 - f.eye) * 14 + f.ly * 6, t = f.browT * 15;
     g.strokeStyle = spec.brow || ink; g.lineWidth = 19; g.beginPath(); g.moveTo(x - s * 33, by + t); g.quadraticCurveTo(x, by - 7, x + s * 33, by - t); g.stroke();
   }
+  if (f.choc) { g.fillStyle = '#6a3316'; for (const [x, y, rx, ry, a] of [[350, 372, 52, 30, .35], [392, 330, 20, 15, .2], [330, 424, 34, 20, -.3], [172, 402, 26, 20, -.4], [140, 372, 11, 9, 0], [262, 300, 21, 13, .1], [420, 378, 11, 9, 0]]) { g.beginPath(); g.ellipse(x, y, rx, ry, a, 0, 7); g.fill(); } }
   const my = 366 + f.ly * 10; g.strokeStyle = ink; g.lineWidth = 19; g.fillStyle = '#e4e0fb';
   if (f.open > 0.06) {
     const o = f.open; g.beginPath();
@@ -132,6 +133,11 @@ export function makeChar(spec) {
     [[-0.3, 0.33, 0.2, 0.62, 0.28, -0.1], [0.12, 0.42, 0.18, 0.86, 0.34, -0.2], [0.05, 0.36, -0.2, 0.8, 0.3, 0.1], [0.3, 0.16, 0.42, 0.5, 0.24, -0.3], [-0.24, 0.12, 0.43, 0.58, 0.2, 0.12]].forEach(([x, y, z, W, H, r]) => { const m = M(rbox(W, H, 0.4, 0.13), hm, x, y, z); m.rotation.z = r; hair.add(m); }); hair.userData.wob = w;
   }
   if (spec.glasses) { const gm = matte(spec.glasses, { rough: 0.4 }); for (const s of [-1, 1]) { const f = new THREE.Shape(); f.absellipse ? 0 : 0; const o = new THREE.Mesh(new THREE.TorusGeometry(0.155, 0.026, 10, 32), gm); o.position.set(s * 0.17, 0.52, HD / 2 + 0.04); o.castShadow = true; head.add(o); head.add(M(rbox(0.04, 0.04, 0.5, 0.015), gm, s * 0.53, 0.54, 0.25), M(rbox(0.22, 0.04, 0.04, 0.015), gm, s * 0.43, 0.54, HD / 2 + 0.03)); } head.add(M(rbox(0.09, 0.035, 0.04, 0.015), gm, 0, 0.54, HD / 2 + 0.04)); }
+  if (spec.style === 'mayor') { // top hat, grey sides, curled moustache, sash and medal
+    for (const s of [-1, 1]) { hair.add(M(rbox(0.16, 0.44, 0.6, 0.07), hm, s * 0.54, -0.1, -0.08)); const m = M(rbox(0.36, 0.13, 0.13, 0.06), hm, s * 0.165, 0.335, HD / 2 + 0.05); m.rotation.z = s * 0.2; head.add(m, M(new THREE.SphereGeometry(0.075, 14, 10), hm, s * 0.345, 0.385, HD / 2 + 0.05)); }
+    hair.add(M(rbox(HW + 0.06, 0.5, 0.18, 0.08), hm, 0, -0.1, -0.42)); const hat = new THREE.Group(), hk = matte(spec.hat, { rough: 0.6 }); hat.position.y = 0.17; hat.add(M(new THREE.CylinderGeometry(0.82, 0.82, 0.09, 40), hk), M(new THREE.CylinderGeometry(0.6, 0.55, 0.82, 40), hk, 0, 0.44, 0), M(new THREE.CylinderGeometry(0.568, 0.562, 0.18, 40), matte(spec.sash), 0, 0.14, 0)); hair.add(hat); hair.userData.wob = [hat];
+    const gold = matte('#ffc42e', { rough: 0.35 }), sh = M(rbox(0.24, 1.5, 0.05, 0.02), matte(spec.sash), 0, 0.6, TD / 2 + 0.015); sh.rotation.z = 0.72; body.add(sh); const md = M(new THREE.CylinderGeometry(0.15, 0.15, 0.06, 24), gold, 0.46, 0.2, TD / 2 + 0.06); md.rotation.x = Math.PI / 2; body.add(md, M(rbox(0.3, 0.16, 0.08, 0.03), matte('#fffaf0'), 0, TH - 0.1, TD / 2 + 0.02));
+  }
   let crown, beard; if (spec.style === 'king') {
     for (const s of [-1, 1]) hair.add(M(rbox(0.2, 0.52, 0.5, 0.09), hm, s * 0.55, -0.2, -0.1)); hair.add(M(rbox(HW + 0.1, 0.6, 0.2, 0.09), hm, 0, -0.18, -0.43));
     const b = beard = slab([[-0.52, 0.12], [0.52, 0.12], [0.44, -0.3], [0.2, -0.58, 0.1], [0, -0.86, 0.12], [-0.2, -0.58, 0.1], [-0.44, -0.3]], 0.1, hm); b.position.set(0, 0.13, HD / 2 + 0.03); head.add(b);
@@ -163,5 +169,6 @@ export const CAST = {
   lulu: { name: 'Lulu', skin: '#ffdcbc', shirt: '#ffc72b', pants: '#7a4ed0', shoes: '#ff6f91', hair: '#8a3d1c', style: 'pigtails', collar: '#fff6ea', scale: 0.8 },
   leo: { name: 'Leo', skin: '#b77a4e', shirt: '#8b57f0', hood: '#7443d6', long: true, pants: '#3f5a94', shoes: '#ff6a5a', hair: '#2a1b18', style: 'swoop', glasses: '#241a2e', scale: 0.96 },
   lucid: { name: 'Lucid', skin: '#f4cdb0', shirt: '#5637b8', robe: '#ffc42e', cuff: '#ffc42e', long: true, pants: '#5637b8', shoes: '#2a1c58', hair: '#f3f0fa', brow: '#a9a2c4', style: 'king', scale: 1.12 },
+  mayor: { name: 'Mayor', skin: '#f6c7a2', shirt: '#2f3a66', long: true, cuff: '#fffaf0', pants: '#232a4c', shoes: '#1d1a24', sole: '#121018', hair: '#b9bcc9', brow: '#6d7080', style: 'mayor', hat: '#232a4c', sash: '#e23b3b', belly: true, scale: 1.06 },
   bruno: { name: 'Bruno', skin: '#f7c598', shirt: '#63b3ee', pants: '#4a5080', shoes: '#5a3a26', sole: '#33241a', hair: '#5a3218', style: 'baker', apron: '#fffaf0', belly: true, scale: 1.08 },
 };

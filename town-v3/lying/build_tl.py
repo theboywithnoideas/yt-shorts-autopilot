@@ -21,6 +21,6 @@ for i,(who,emo,text) in enumerate(L):
     subprocess.run(['ffmpeg','-v','error','-y','-i',f'{V}/{f}','-filter_complex',fl,'-map','[o]','-ar','48000','-ac','1',out],check=True)
     t+=GAP.get(i,.12) if i else 0; parts.append((t,out)); lines.append({'t0':round(t if i else 0,3)})
     words+=[[w,round(t+x/tp,3),round(t+y/tp,3),who,i] for w,x,y in new]; t+=dur(out)
-END=round(t+.75,3); json.dump({'words':words,'lines':lines,'end':END},open('timeline.json','w'))
+END=round(t+D.get('tail',.75),3); json.dump({'words':words,'lines':lines,'end':END},open('timeline.json','w'))
 inp=sum([['-i',p] for _,p in parts],[]); fl=''.join(f'[{j}]adelay={int(s*1000)}[a{j}];' for j,(s,_) in enumerate(parts))+''.join(f'[a{j}]' for j in range(len(parts)))+f'amix=inputs={len(parts)}:normalize=0,apad=whole_dur={END}[o]'
 subprocess.run(['ffmpeg','-v','error','-y',*inp,'-filter_complex',fl,'-map','[o]','-ar','48000','voice.wav'],check=True); print('end',END,[x['t0'] for x in lines])
