@@ -24,7 +24,7 @@ t15=L[15]-.62; add(t15+.05,a1,-3); add(t15+.5,slap,-2,hi); add(t15+.5,cloth,-3)
 add(L[16]-.1,cloth,-6); add(L[16]+.1,P8,-10); add(wd(16,'turn')+.5,a2,-4,low)
 t17=L[17]-.5; add(t17,a1,-6,hi); add(t17+.3,heavy,1); add(t17+.32,S+'kenney-impact-sounds__impactSoft_heavy_001.ogg',0,low)
 tc=endof(17)+.16; steps(tc,E-.35,-9,.1); add(tc,a2,-4); add(E-.62,a1,-1); add(E-.5,a2,-3)
-inp=['-i','voice.wav','-ss','0','-i',Q+'music/final-level.mp3']
+inp=['-i','voice.wav','-ss','15','-i',Q+'music/final-level.mp3']
 f=[f'[0]aformat=channel_layouts=stereo,volume=2dB,apad=whole_dur={E},asplit[v][sc]',f'[1]atrim=0:{E},aformat=sample_rates=48000:channel_layouts=stereo,loudnorm=I=-27:TP=-8,aresample=48000,volume=\'if(between(t,{L[9]-.1:.2f},{hit:.2f}),0.25,if(between(t,{L[12]-.1:.2f},{tr:.2f}),0.3,1))\':eval=frame[mu]','[mu][sc]sidechaincompress=threshold=0.03:ratio=3:attack=15:release=250[m]']
 for j,(t,n,g,fx) in enumerate(ev,2): ms=int(t*1000); inp+=['-i',n]; f.append(f'[{j}]aformat=sample_rates=48000:channel_layouts=stereo,{fx+"," if fx else ""}volume={g-4}dB,adelay={ms}|{ms}[e{j}]')
 f.append('[v][m]'+''.join(f'[e{j}]' for j in range(2,len(ev)+2))+f'amix=inputs={len(ev)+2}:normalize=0,atrim=0:{E},loudnorm=I=-14:TP=-1.5:LRA=11[o]')

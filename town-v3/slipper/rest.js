@@ -63,10 +63,11 @@ add(T6, PL, (t, l, d) => { // plane window
   const a = out(l / .35); camera(v([PL + 1.6, 4.6, 19], [PL + .62, 3.8, lerp(12.2, 11.2, sm(l / d))], a), [PL + .6, 3.3, 0], 37, .09 * yell * Math.exp(-5 * Math.max(0, t - B_.p2)), t); capY = 185;
 });
 const RK = [2.65, -6.4], moonY = (x, z) => Math.sqrt(3600 - x * x - z * z) - 60, mPut = (c, x, z, ry) => { put(c, MO + x, z, ry); c.root.position.y = moonY(x, z); };
-const rockAt = () => { rock.visible = true; rock.position.set(MO + RK[0], moonY(...RK) - .05, RK[1] + 1.55); rock.scale.setScalar(1.0); };
+const rockAt = (k = 1) => { rock.visible = true; rock.position.set(MO + RK[0], moonY(...RK) - .05, RK[1] + 1.55); rock.scale.setScalar(k); };
 const dadRock = (t, o = {}) => { mPut(dad, RK[0], RK[1], -.18); dad.root.position.y -= .0; pose(dad, { legL: 1.9, legR: 1.9, knL: 2.35, knR: 2.35, y: -.82, lean: .42, nod: .1, armL: 1.5, armR: 1.5, elL: 1.1, elR: 1.1, outL: -.1, outR: -.1, sway: .025 * Math.sin(t * 3), ...o }); hDad.visible = true; dad.setFace(EYE('worry', { lx: -1 })); };
+const DUCK = t => ({ y: -1.75 + .05 * Math.sin(t * 2.4), lean: .3, nod: .1, armL: .9, armR: .9, outL: -.5, outR: -.5, elL: .5, elR: .5 }); // only his hair shows
 add(T8, MO, (t, l, d) => { // moonbase deckchair, then the slipper rises like the Earth
-  space(true); key.userData.z = -2; rockAt(); dadRock(t); hMax.visible = chair.visible = true; chair.position.set(MO - .75, moonY(-.75, .4), .2); const up = out((t - endOf(8) - .05) / .8), see = sm((t - endOf(8) - .5) / .16);
+  space(true); key.userData.z = -2; rockAt(1.5); dadRock(t, DUCK(t)); hMax.visible = chair.visible = true; chair.position.set(MO - .75, moonY(-.75, .4), .2); const up = out((t - endOf(8) - .05) / .8), see = sm((t - endOf(8) - .5) / .16);
   sit(max, MO - .75, .03, .3, .06, { lean: -.38 + .3 * see, legL: 1.35, legR: 1.55, knL: .5, knR: .85, armL: lerp(2.9, .9, see), armR: lerp(2.9, .9, see), outL: lerp(.55, .2, see), outR: lerp(.55, .2, see), elL: lerp(2.1, 1.3, see), elR: lerp(2.1, 1.3, see), nod: .22 - .12 * see, turn: -.55 * see });
   say_(max, t, 'max', see > .4 ? EYE('worry', { lx: -1, wide: .6, eye: 1 }) : EYE('smug', { eye: .85 }));
   const sw = inn((t - T9 + .42) / .42), ang = sw * Math.PI; slip.visible = up > 0; slip.scale.setScalar(lerp(4.4, 1.8, sw)); slip.position.set(MO + lerp(1.1, 4.5, Math.sin(ang * .5)) - 7 * Math.sin(ang) * .25, lerp(-4.2, 5.6, up) - 2 * sw, lerp(-17, 7, sw)); slip.rotation.set(.42, .1 * Math.sin(t * 3), .08 * Math.sin(t * 2));
@@ -74,12 +75,12 @@ add(T8, MO, (t, l, d) => { // moonbase deckchair, then the slipper rises like th
 });
 const HEADX = -.55;
 add(T9, MO, (t, l, d) => { // gives up. It flies straight past his ear
-  space(true); key.userData.z = -2; rockAt(); const fly = cl((t - FLY) / (HIT - FLY)), hit = t - HIT, ok = sm((t - B_.ok - .25) / .25), open = sm((hit - .5) / .15), chk = hit > .75 ? sm((hit - .75) / .15) : 0, ho = ring(hit, 2.5, 5);
-  if (hit < 0) dadRock(t); else dadRock(t, { lean: .42 - .9 * out(hit / .2), nod: -.5 * out(hit / .12), armL: 2.4, armR: 2.4, outL: .7, outR: .7 }); mPut(max, HEADX, .6, .05); hMax.visible = true; const br = ok * (1 - open);
+  space(true); key.userData.z = -2; rockAt(1.5); const fly = cl((t - FLY) / (HIT - FLY)), hit = t - HIT, ok = sm((t - B_.ok - .25) / .25), open = sm((hit - .5) / .15), chk = hit > .75 ? sm((hit - .75) / .15) : 0, ho = ring(hit, 2.5, 5);
+  if (hit < 0) dadRock(t, DUCK(t)); else dadRock(t, { y: lerp(-1.75, -.72, back(hit / .18)), lean: .42 - .9 * out(hit / .2), nod: -.5 * out(hit / .12), armL: 2.4, armR: 2.4, outL: .7, outR: .7 }); mPut(max, HEADX, .6, .05); hMax.visible = true; const br = ok * (1 - open);
   pose(max, { armL: lerp(1.3, .25, ok) + 1.1 * chk, armR: lerp(1.3, .25, ok) + 1.1 * chk, outL: lerp(.3, 1.15, br), outR: lerp(.3, 1.15, br), elL: lerp(1.2, .15, ok) + 1.2 * chk, elR: lerp(1.2, .15, ok) + 1.2 * chk, tilt: -.1 * br - .25 * (fly > 0 && hit < .3 ? 1 : 0), nod: .1 * br + .3 * chk, turn: -.1, squash: .05 * br + .02 * Math.sin(t * 50) * br, wob: .3 * ho });
   say_(max, t, 'max', open > .5 ? EYE('worry', { wide: .7, smile: -.1, browT: -.5, browY: .7, ly: chk * .8 }) : ok > .5 ? EYE('fear', { eye: 0, smile: -.8, wide: 0, browT: -1, browY: -.2 }) : EYE('worry', { ly: -.1 }));
   if (fly > 0 && fly < 1) max.setFace(EYE('fear', { eye: 0, open: .25, smile: -.9, wide: 0 }));
-  slip.visible = true; const p0 = [MO + 1.65, 3.1 + .12 * Math.sin(t * 5), 5.6 + .5 * sm((t - FLY + .3) / .25)], p1 = [MO + RK[0] - .05, 2.9, RK[1] + 1.3]; slip.scale.setScalar(1.65); slip.position.set(...v(p0, p1, fly ** 1.3)); slip.position.y += .5 * Math.sin(fly * Math.PI); slip.rotation.set(-.28 + .3 * fly, Math.PI + .22 + .06 * Math.sin(t * 5), .08 * Math.sin(t * 6)); if (hit > 0) { slip.rotation.set(-1.35, Math.PI, 0); slip.position.z -= .0; }
+  slip.visible = true; const p0 = [MO + 1.65, 3.1 + .12 * Math.sin(t * 5), 5.6 + .5 * sm((t - FLY + .3) / .25)], p1 = [MO + RK[0] - .05, 2.75, RK[1] + 1.3]; slip.scale.setScalar(1.65); slip.position.set(...v(p0, p1, fly ** 1.3)); slip.position.y += .5 * Math.sin(fly * Math.PI); slip.rotation.set(-.28 + .3 * fly, Math.PI + .22 + .06 * Math.sin(t * 5), .08 * Math.sin(t * 6)); if (hit > 0) { slip.rotation.set(-1.35, Math.PI, 0); slip.position.z -= .0; }
   if (hit > 0) { puff(hit * .8, MO + RK[0], RK[1] + 2.0, 24, 1.9); }
   camera([MO + .5, 3.1, lerp(13.4, 11.6, sm((t - B_.miss + .1) / .5))], [MO + lerp(.55, .1, sm((t - B_.miss + .1) / .5)), 3.0, 0], 38, .17 * (hit > 0 ? Math.exp(-7 * hit) : 0), t); capY = 185;
 });
