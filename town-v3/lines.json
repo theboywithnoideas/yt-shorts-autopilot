@@ -1,0 +1,103 @@
+{
+ "model": "s3-pro-free",
+ "voices": {
+  "max": "e59577d4780e4e2ea0b737a60270f180",
+  "bruno": "43b74ad4ec3e4f8f91f202384a03b4ec",
+  "leo": "536d3a5e000945adb7038665781a4aca",
+  "lucid": "bf322df2096a46f18c579d0baa36f41d"
+ },
+ "speed": {
+  "max": 1.0,
+  "bruno": 1.0,
+  "leo": 1.0,
+  "lucid": 1.0
+ },
+ "lines": [
+  [
+   "max",
+   "excited, grinning",
+   "In my town, whatever you dream comes true."
+  ],
+  [
+   "max",
+   "quick, sharing a secret",
+   "But you only get one dream a year. New Year's Eve."
+  ],
+  [
+   "max",
+   "matter-of-fact, a little worried",
+   "And nobody can control what they dream. So at midnight, everyone takes a Blank Pill. No dream, no disaster."
+  ],
+  [
+   "max",
+   "hushed, suspicious",
+   "Everyone except Lord Lucid. The only man who controls his dreams. That's why he rules."
+  ],
+  [
+   "max",
+   "amused, holding back a laugh",
+   "Three years ago, Bruno the baker forgot his pill. He dreamt of unlimited bread."
+  ],
+  [
+   "bruno",
+   "panicking, shouting",
+   "It won't stop! It won't stop!"
+  ],
+  [
+   "max",
+   "deadpan, dry",
+   "It never stopped. Bread in the streets. Bread in the river."
+  ],
+  [
+   "max",
+   "quiet, sad",
+   "Last year, my best friend Leo forgot his. He dreamt that nobody could see him."
+  ],
+  [
+   "leo",
+   "quiet, sad, close to tears",
+   "Max... I'm right here."
+  ],
+  [
+   "max",
+   "quiet, sad",
+   "He's been invisible ever since."
+  ],
+  [
+   "max",
+   "determined",
+   "So I climbed the tower and begged Lord Lucid to teach me."
+  ],
+  [
+   "lucid",
+   "tired, bitter old man, sighing",
+   "Control? Kid, I can't control anything. Forty years ago I dreamt one thing. That everyone would believe I could."
+  ],
+  [
+   "max",
+   "realising something, determined",
+   "So nobody has ever really tried. This year, I didn't take my pill."
+  ],
+  [
+   "max",
+   "soft, sleepy",
+   "I thought about Leo all night."
+  ],
+  [
+   "leo",
+   "overjoyed, then confused",
+   "Max! I can see me! ...Max? Where'd you go?"
+  ],
+  [
+   "max",
+   "nervous, gulping",
+   "Oh no. Okay... next year, your turn."
+  ]
+ ],
+ "tempo": {
+  "max": 1.1,
+  "bruno": 1.05,
+  "leo": 1.08,
+  "lucid": 1.0
+ }
+}

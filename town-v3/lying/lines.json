@@ -1,0 +1,23 @@
+{
+ "model": "s3-pro-free",
+ "voices": {"max": "e59577d4780e4e2ea0b737a60270f180", "bruno": "43b74ad4ec3e4f8f91f202384a03b4ec", "leo": "536d3a5e000945adb7038665781a4aca", "mayor": "bf322df2096a46f18c579d0baa36f41d"},
+ "speed": {},
+ "tempo": {"max": 1.1, "bruno": 1.05, "leo": 1.08, "mayor": 1.05},
+ "gap": {"1": 0.1, "2": 0.15, "3": 0.25, "6": 0.3, "7": 0.35, "9": 0.3, "10": 0.45, "12": 0.35, "13": 0.3},
+ "lines": [
+  ["max", "screaming in panic, high pitched", "I'm fine! I'm totally FINE!"],
+  ["max", "excited, telling a secret fast", "In my town, lying makes you float."],
+  ["bruno", "cheerful salesman, overconfident", "Fresh bread! Baked today!"],
+  ["max", "suspicious, quick", "But our mayor has never floated. Not once in twenty years."],
+  ["max", "shocked, whispering", "Then I drifted past his window."],
+  ["max", "stunned", "He's chained to his desk."],
+  ["max", "accusing, shouting", "Mister Mayor! What's the chain for?"],
+  ["mayor", "pompous, nervous, clearing his throat", "It's... decorative."],
+  ["max", "accusing, shouting", "And our playground money?"],
+  ["mayor", "grand politician speech, sweating", "I have never told a lie in my life!"],
+  ["max", "deadpan, dry", "There goes the town hall."],
+  ["max", "screaming, desperate confession", "Okay! I'm NOT fine! I'm scared of heights!"],
+  ["leo", "suspicious, slow", "Max... did you break the town hall?"],
+  ["max", "nervous, tiny voice", "No."]
+ ]
+}

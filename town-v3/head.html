@@ -1,0 +1,10 @@
+<!doctype html><style>body{margin:0}</style><canvas id=c></canvas>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type=module>
+import * as THREE from 'three'; import {makeChar,pose,runCycle,CAST,mix} from './chars3.js';
+const W=1500,H=1300,r=new THREE.WebGLRenderer({canvas:c,antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.NeutralToneMapping;
+const s=new THREE.Scene();s.background=new THREE.Color('#8cc8ee');s.add(new THREE.HemisphereLight('#dcedff','#e0bd9c',1.75));
+const d=new THREE.DirectionalLight('#ffeccb',2.7);d.position.set(-7,12,12);d.castShadow=true;d.shadow.mapSize.set(4096,4096);Object.assign(d.shadow.camera,{left:-6,right:6,top:6,bottom:-6});d.shadow.bias=-.0004;d.shadow.normalBias=.02;d.shadow.radius=5;s.add(d);
+[['smile',-.0],['shock',-.35],['joy',.5],['worry',-.9],['smug',2.6],['fear',.15]].forEach(([e,ry],i)=>{const ch=makeChar(CAST.max);pose(ch,{});ch.setFace(mix(e,e,1));ch.root.position.set(-1.95+(i%3)*1.95,i<3?-1.55:-4.0,i<3?0:0);ch.root.rotation.y=ry;s.add(ch.root);if(i<3){ch.legs.forEach(l=>l.p.visible=false);}});
+const cam=new THREE.PerspectiveCamera(16,W/H,.1,200);cam.position.set(0,.2,18);cam.lookAt(0,.1,0);r.render(s,cam);window.READY=true;
+</script>
