@@ -15,18 +15,18 @@ const jolt = t => [A.f1, A.f2].reduce((a, h) => a + (t > h ? Math.exp(-5.5 * (t 
 const flail = (t, k = 1) => ({ armL: 2.0 + Math.sin(t * 15) * .75 * k, armR: 2.0 + Math.sin(t * 15 + 2.2) * .75 * k, outL: .55 + .25 * Math.cos(t * 13), outR: .55 + .25 * Math.sin(t * 13), elL: .45 + .3 * Math.sin(t * 15 + 1), elR: .45 + .3 * Math.sin(t * 15 + 3), legL: .25 + Math.sin(t * 12) * .6 * k, legR: .25 - Math.sin(t * 12) * .6 * k, knL: .55 + .45 * Math.cos(t * 12), knR: .55 - .45 * Math.cos(t * 12), wob: .12 * Math.sin(t * 15) });
 const hang = (c, x, y, z, ry, t, o) => { put(c, x, z, ry); c.root.position.y = y + .18 * Math.sin(t * 2 + o); c.root.rotation.z = .1 * Math.sin(t * 1.7 + o); };
 const crowd = t => { // liars already tied to the lamp posts
-  hang(leo, -4.3, 7.2, -3.4, .25, t, 0); pose(leo, { armL: 1.15, armR: 1.15, elL: 1.5, elR: 1.5, outL: -.35, outR: -.35, legL: .15, legR: -.1, knL: .3, knR: .5, nod: .1 }); F(leo, t, 'smug', 'smug', 0, { smile: -.1 });
+  hang(leo, -3.7, 7.2, -3.4, .25, t, 0); pose(leo, { armL: .75, armR: .75, elL: 1.25, elR: 1.25, outL: -.3, outR: -.3, legL: .15, legR: -.1, knL: .3, knR: .5, nod: .1 }); F(leo, t, 'smug', 'smug', 0, { smile: -.1 });
   hang(lulu, 4.2, 6.6, -3.4, -.25, t, 2); pose(lulu, { armL: 2.7, armR: 2.7 + .3 * Math.sin(t * 9), outL: .5, outR: .5, legL: .4 * Math.sin(t * 6), legR: -.4 * Math.sin(t * 6), knL: .4, knR: .4, wob: .1 * Math.sin(t * 6) }); F(lulu, t, 'joy');
   [[leo, ropes[0], -5.4], [lulu, ropes[1], 5.4]].forEach(([c, m, x]) => { c.root.updateMatrixWorld(true); tie(m, new THREE.Vector3(x, 5.3, -4.6), V(c.legs[0].foot, 0, .1, 0)); }); };
 
 add(0, 0, (t) => { // already above the rooftops, seen from higher still
   light('day'); key.userData.y = 9; crowd(t); const y = lift(t), j = jolt(t); put(max, .1, 5, .12 + .1 * Math.sin(t * 3)); max.root.position.y = y; max.root.rotation.x = -.5; max.root.rotation.z = .1 * Math.sin(t * 4);
-  pose(max, { ...flail(t), nod: -.3 - .1 * j, squash: -.13 * j }); F(max, t, 'fear', 'fear', 0, { smile: -.5, wide: 1, eye: 1 }, 'max');
+  pose(max, { ...flail(t), nod: -.3 - .1 * j, squash: -.13 * j }); F(max, t, 'fear', 'fear', 0, { smile: -.5, wide: 1, eye: 1 }, 'max'); if (t < .1) max.setFace({ ...mix('fear', 'fear', 0), open: .7 });
   put(bruno, -2.9, -2.4, .25); pose(bruno, { armR: 2.5, elR: .1, outR: .1, nod: -.5, armL: .6, elL: 1.4 }); F(bruno, t, 'shock');
-  const a = out(t / 1.1), cy = 21.9 + .5 * (y - 13.2); camera(v([3.2, cy + 3.6, 11.2], [.5, cy, 12.4], a), [.05, lerp(y + .4, y + 2.35, a), lerp(4, 4.6, a)], lerp(42, 44, a), .03 + .12 * Math.max(0, j), t); capY = 185;
+  const a = out(t / 1.1), cy = 21.9 + .5 * (y - 13.2); camera(v([3.2, cy + 3.6, 11.2], [.5, cy, 12.4], a), [.05, lerp(y + .4, lift(t - .08) + 2.35, a), lerp(4, 4.6, a)], lerp(42, 44, a), .03 + .12 * Math.max(0, j), t); capY = 185;
 });
 add(TLN(1) - .03, 0, (t, l, d) => { // the whole town does it
-  light('day'); key.userData.y = 9; crowd(t); const k = out(l / (d * .75)), y = 11.3 + .5 * l + 1.0 * back((t - A.float) / .35) + .1 * Math.sin(t * 5), h = t > A.float ? ring(t - A.float, 2.2, 4) : 0; put(max, 0, 1, .05 + .25 * Math.sin(t * 1.6)); max.root.position.y = y; max.root.rotation.z = .16 * Math.sin(t * 2.6);
+  light('day'); key.userData.y = 9; crowd(t); const k = out(l / (d * .75)), y = 11.0 + .5 * l + 1.0 * back((t - A.float) / .35) + .1 * Math.sin(t * 5), h = t > A.float ? ring(t - A.float, 2.2, 4) : 0; put(max, 0, 1, .05 + .25 * Math.sin(t * 1.6)); max.root.position.y = y; max.root.rotation.z = .16 * Math.sin(t * 2.6);
   pose(max, { ...flail(t, .8), nod: .05, squash: -.1 * h }); F(max, t, 'fear', 'worry', .4, { smile: -.6 }, 'max');
   put(bruno, -1.2, -1.2, .1); pose(bruno, { armR: 2.5 + .2 * Math.sin(t * 9), elR: .2, nod: -.35 }); F(bruno, t, 'shock');
   camera(v([-3.5, 12.4, 16], [-1.5, 11.2, 27.5], k), v([0, y + 2.2, 0], [0, lerp(y - 1, 11.0, sm(l / d)), 0], k), 36); capY = 185;
