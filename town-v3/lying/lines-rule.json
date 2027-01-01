@@ -1,0 +1,44 @@
+{
+ "model": "s3-pro-free",
+ "voices": {
+  "max": "e59577d4780e4e2ea0b737a60270f180",
+  "bruno": "43b74ad4ec3e4f8f91f202384a03b4ec",
+  "leo": "536d3a5e000945adb7038665781a4aca",
+  "mayor": "bf322df2096a46f18c579d0baa36f41d"
+ },
+ "speed": {},
+ "tempo": {
+  "max": 1.1,
+  "bruno": 1.05,
+  "leo": 1.08,
+  "mayor": 1.05
+ },
+ "gap": {
+  "1": 0.1,
+  "2": 0.15,
+  "3": 0.25,
+  "6": 0.3,
+  "7": 0.35,
+  "9": 0.3,
+  "10": 0.45,
+  "12": 0.35,
+  "13": 0.3
+ },
+ "lines": [
+  [
+   "max",
+   "explaining a rule, quick and mischievous",
+   "The only way down is telling the truth."
+  ],
+  [
+   "bruno",
+   "panicking, guilty confession, blurting it out",
+   "Okay! It's from Tuesday!"
+  ],
+  [
+   "max",
+   "suspicious, quick",
+   "But our mayor has never floated."
+  ]
+ ]
+}
