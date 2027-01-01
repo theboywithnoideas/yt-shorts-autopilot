@@ -1,0 +1,14 @@
+<!doctype html><style>body{margin:0}</style><canvas id=c></canvas>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script>
+<script type=module>
+import * as THREE from 'three'; import {makeChar,pose,CAST,mix} from '../chars3.js'; import {makeFamily,makeSlipper} from './family.js';
+const W=1500,H=1000,r=new THREE.WebGLRenderer({canvas:c,antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.NeutralToneMapping;
+const s=new THREE.Scene();s.background=new THREE.Color('#9ed4f2');s.add(new THREE.HemisphereLight('#dcedff','#e0bd9c',1.75));const g=new THREE.Mesh(new THREE.CircleGeometry(40,40),new THREE.MeshStandardMaterial({color:'#f3dcb8'}));g.rotation.x=-Math.PI/2;g.receiveShadow=true;s.add(g);
+const d=new THREE.DirectionalLight('#ffeccb',2.7);d.position.set(-7,12,12);d.castShadow=true;d.shadow.mapSize.set(4096,4096);Object.assign(d.shadow.camera,{left:-9,right:9,top:9,bottom:-9});d.shadow.bias=-.0004;d.shadow.normalBias=.02;d.shadow.radius=5;s.add(d);
+const {mom,dad,gran}=makeFamily(),max=makeChar(CAST.max),lulu=makeChar(CAST.lulu);
+const P=(ch,x,e,ry,p)=>{pose(ch,p);ch.setFace(e);ch.root.position.set(x,0,0);ch.root.rotation.y=ry;s.add(ch.root)};
+P(dad,-3.9,mix('smile','smile',1),.15,{outL:.2,outR:.2});P(mom,-1.2,{...mix('smug','smug',1),browT:.9,smile:-.4},0,{armR:2.3,elR:.5,outR:.3,armL:.3,outL:.7,elL:1.5});P(max,.95,mix('fear','fear',1),-.1,{});P(lulu,2.75,mix('joy','joy',1),-.1,{});P(gran,4.6,mix('smug','smug',1),-.2,{});
+mom.slip[1].visible=false;const sl=makeSlipper();sl.rotation.x=-1.4;sl.position.set(0,-.1,.35);mom.arms[1].hand.add(sl);
+const big=makeSlipper();big.scale.setScalar(2);big.position.set(3.2,4.6,0);big.rotation.set(.5,-.8,0);s.add(big);
+const cam=new THREE.PerspectiveCamera(22,W/H,.1,200);cam.position.set(0,3.6,19);cam.lookAt(0,2.6,0);r.render(s,cam);window.READY=true;
+</script>
