@@ -1,4 +1,4 @@
-# You Can't Outrun Mom's Slipper: script v1 (about 40 seconds)
+# You Can't Outrun Mom's Slipper: script v1 (about 37 seconds)
 
 The rule: Mom's slipper never misses. The trick: it was never chasing Max.
 
