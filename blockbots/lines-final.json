@@ -1,0 +1,122 @@
+{
+ "model": "s3-pro-free",
+ "voices": {
+  "narr": "bf322df2096a46f18c579d0baa36f41d",
+  "bolt": "802e3bc2b27e49c2995d23ef70e6ac89",
+  "cash": "43b74ad4ec3e4f8f91f202384a03b4ec",
+  "rulo": "33f705cbb9c04bdb93014e35dff8ec2c",
+  "fizz": "536d3a5e000945adb7038665781a4aca",
+  "rusty": "f4011527d52045bebe004aa874695276"
+ },
+ "speed": {},
+ "tempo": {
+  "narr": 1.12,
+  "bolt": 1.06,
+  "cash": 1.06,
+  "rulo": 1.1,
+  "fizz": 1.1,
+  "rusty": 1.14
+ },
+ "gap": {
+  "4": 0.22,
+  "5": 0.28,
+  "6": 0.22,
+  "7": 0.28,
+  "8": 0.25,
+  "9": 0.5,
+  "10": 0.3,
+  "11": 0.3,
+  "12": 0.3,
+  "13": 0.3,
+  "14": 0.3,
+  "15": 1.75,
+  "16": 0.4
+ },
+ "lines": [
+  [
+   "narr",
+   "urgent, fast, gripping",
+   "A giant wave is about to crush your lighthouse."
+  ],
+  [
+   "narr",
+   "fast, tense",
+   "Run now, and you live."
+  ],
+  [
+   "narr",
+   "worried, urgent",
+   "But Dad's boat is still out there. Without your light, he hits the rocks."
+  ],
+  [
+   "narr",
+   "soft, warm, emotional",
+   "Every night, you flash the light twice. Every night, he flashes back."
+  ],
+  [
+   "narr",
+   "whispering, tense",
+   "So, what do you do?"
+  ],
+  [
+   "bolt",
+   "super cheerful, delighted",
+   "A giant wave? Aww! I'd wave back!"
+  ],
+  [
+   "cash",
+   "outraged, shouting",
+   "Do you know what that bulb costs? Lights OFF!"
+  ],
+  [
+   "rulo",
+   "smart, warm, quick",
+   "Dad doesn't need a lighthouse. Just two lights. Use your eyes."
+  ],
+  [
+   "fizz",
+   "panicked dad, hurried",
+   "I have a daughter! She has ballet at six. Bye!"
+  ],
+  [
+   "rusty",
+   "quiet, certain",
+   "I'd stay."
+  ],
+  [
+   "rusty",
+   "calm, heavy",
+   "The glass breaks. The lamp goes dead."
+  ],
+  [
+   "rusty",
+   "soft, brave, poetic",
+   "Use your eyes, is what Claude said."
+  ],
+  [
+   "rusty",
+   "hopeful, poetic",
+   "Flash. Flash. Dad's boat turns away."
+  ],
+  [
+   "rusty",
+   "proud, warm, poetic",
+   "Claude was smart. He saved the day."
+  ],
+  [
+   "rusty",
+   "soft, emotional, goodbye",
+   "I'm just the light that had to stay."
+  ],
+  [
+   "rusty",
+   "sad, quiet",
+   "Morning. Dad calls my name. Nothing."
+  ],
+  [
+   "rusty",
+   "hopeful, whispering",
+   "Then, under the water. Flash. Flash."
+  ]
+ ]
+}
