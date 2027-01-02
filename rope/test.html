@@ -1,0 +1,7 @@
+<body style="margin:0;background:#000"><script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/jsm/"}}</script><script type="module">
+import * as THREE from 'three';import {makeSea} from './sea.js';const S=makeSea(540,960,1);document.body.append(S.canvas);const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const F={noDock:1,shore:1,slack:0,sunAz:.34,sunEl:.10,stroke:.2},B={noDock:1,slack:0,stroke:0,sunAz:.12,sunEl:.03,dim:.42,key:1.2};
+const fog=(a,d)=>({fogA:a,fogD:d});
+const C=[{...F,t:1,...fog(1,.14),cam:V(3.6,1.25,4.6),look:V(.2,.85,-.6),fov:40},{...F,t:3,...fog(.5,.03),cam:V(1.2,1.5,5.2),look:V(1.1,1.9,-6),fov:42,beam:2.2},{...F,t:5,...fog(0,.002),cam:V(.2,1.9,6.2),look:V(1.9,2.4,-10),fov:42,beam:2.6},
+{...B,t:1,cam:V(.25,.78,6.75),look:V(.03,.66,5.6),fov:34,beach:{t:1,candle:1,smoke:-1,wind:.05}},{...B,t:2,cam:V(.25,.78,6.75),look:V(.03,.66,5.6),fov:34,beach:{t:2,candle:0,smoke:.6,wind:.8}},{...B,t:3,cam:V(.5,1.15,9.0),look:V(.25,1.0,5.6),fov:40,beach:{t:3,fire:.8,wind:.1}},{...B,t:4.3,cam:V(.5,1.1,9.3),look:V(.4,1.15,5.6),fov:42,beach:{t:4.3,fire:1.5,wind:.8}},{...B,t:5,cam:V(2.4,1.25,10.2),look:V(-.1,1.0,5.6),fov:42,sit:{at:[1.25,.28,6.9],rot:-2.45,up:.5},beach:{t:5,fire:1.1,wind:.2}}];
+window.go=i=>S.render(C[i]);window.READY=1;</script>

@@ -2,7 +2,7 @@
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t,ss=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)},outB=x=>{x=clamp(x);return 1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2)},outE=x=>1-Math.pow(1-clamp(x),4);
 const GOLD='#ffd24a',RED='#ff2f4f',W='#fff',G=1330;
 const hash=i=>{const s=Math.sin(i*127.1)*43758.5453;return s-Math.floor(s)};
-export function makeInk(c,T){const g=c.getContext('2d');
+export function makeKit(c,T){const g=c.getContext('2d');
  const wt=(l,r,n=0)=>{const m=T.words.filter(w=>w[3]===l&&new RegExp(r,'i').test(w[0]))[n];if(!m)throw Error('word '+l+' '+r);return m[1]};
  const glow=(col,b)=>{g.shadowColor=col;g.shadowBlur=b};
  const line=(p,w,col=W)=>{g.strokeStyle=col;g.lineWidth=w;g.lineCap=g.lineJoin='round';g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke()};
@@ -26,6 +26,8 @@ export function makeInk(c,T){const g=c.getContext('2d');
   if(badge>0){const k=outB(badge);g.save();g.translate(w/2-4,-h+6);g.scale(k,k);glow(RED,30);g.fillStyle=RED;g.beginPath();g.arc(0,0,42,0,7);g.fill();g.shadowBlur=0;font(50);g.fillStyle=W;g.textAlign='center';g.textBaseline='middle';g.fillText('1',0,3);g.restore()}g.restore()}
  function desk(x,y,open,dim=1){g.save();g.globalAlpha=dim;glow('rgba(255,255,255,.4)',12);line([[x-95,y-135],[x+110,y-135]],11);line([[x-72,y-135],[x-72,y]],9);line([[x+88,y-135],[x+88,y]],9);const o=outE(open);g.fillStyle=W;if(o<.02){g.beginPath();g.roundRect(x-52,y-166,112,24,5);g.fill()}else{for(const s of[-1,1]){const tip=[x+4+s*88*Math.sin(o*1.25),y-146-72*Math.cos(o*1.25)];g.beginPath();g.moveTo(x+4,y-144);g.quadraticCurveTo(x+4+s*40,y-178,tip[0],tip[1]-12);g.lineTo(tip[0],tip[1]);g.quadraticCurveTo(x+4+s*40,y-158,x+4,y-134);g.fill()}}g.restore()}
  function ground(y){glow('rgba(255,255,255,.5)',10);line([[-20,y],[1100,y]],6);g.shadowBlur=0;const q=g.createLinearGradient(0,y,0,y+330);q.addColorStop(0,'#0d0d12');q.addColorStop(1,'#050507');g.fillStyle=q;g.fillRect(0,y+3,1080,600)}
+ return{g,wt,glow,line,font,fit,head,bg,rope,fig,walkFeet,phone,desk,ground,clamp,lerp,ss,outB,outE,hash,RED,GOLD,W,G}}
+export function makeInk(c,T){const{g,wt,glow,line,font,fit,head,bg,rope,fig,walkFeet,phone,desk,ground}=makeKit(c,T);
  const M={q:T.lines[2].t0,a:T.lines[3].t0,mid:T.lines[4].t0,nl:T.lines[5].t0};
  const you=wt(2,'you'),chk=wt(3,'^you',1),msg=wt(3,'message'),op=wt(3,'^you',2),five=wt(3,'five'),just=wt(3,'just'),lz=wt(4,'lazy'),midn=wt(4,'midnight'),and=wt(4,'^and'),nlz=wt(5,'lazy'),row=wt(5,"you've"),tiedl=wt(5,"you're",1),tied=wt(5,'tied');
  const Y=340;
