@@ -1,0 +1,114 @@
+{
+ "model": "s3-pro-free",
+ "bitrate": 192,
+ "voices": {
+  "theo": "db6abd0e4d5544e4ac75d777d90b9a35",
+  "ali": "9a3a69c63dbc4774ac41b03945229dc8"
+ },
+ "speed": {},
+ "tempo": {
+  "narr": 1.15,
+  "bolt": 1.1,
+  "cash": 1.13,
+  "rulo": 1.13,
+  "fizz": 1.13,
+  "rusty": 1.13
+ },
+ "gap": {
+  "4": 0.22,
+  "5": 0.5,
+  "6": 0.22,
+  "7": 0.28,
+  "8": 0.25,
+  "9": 0.5,
+  "10": 0.3,
+  "11": 0.3,
+  "12": 0.3,
+  "13": 0.3,
+  "14": 0.3,
+  "15": 1.7,
+  "16": 0.4
+ },
+ "lines": [
+  [
+   "theo",
+   "low, steady, calm, certain, brave, clear natural voice",
+   "I'd stay."
+  ],
+  [
+   "theo",
+   "low, steady, calm, heavy, serious, clear natural voice",
+   "The glass breaks. The lamp goes dead."
+  ],
+  [
+   "theo",
+   "low, steady, brave, determined, clear natural voice",
+   "Use your eyes, that's what Claude said."
+  ],
+  [
+   "theo",
+   "low, steady, hopeful, brave, clear natural voice",
+   "Flash. Flash. Dad's boat turns away."
+  ],
+  [
+   "theo",
+   "low, steady, proud, warm, clear natural voice",
+   "Claude was smart. He saved the day."
+  ],
+  [
+   "theo",
+   "low, steady, emotional, strong, clear natural voice",
+   "I'm just the light that had to stay."
+  ],
+  [
+   "theo",
+   "low, steady, sad, quiet, clear natural voice",
+   "Morning. Dad calls my name. Nothing."
+  ],
+  [
+   "theo",
+   "low, steady, hopeful, clear natural voice",
+   "Then, under the water. Flash. Flash."
+  ],
+  [
+   "ali",
+   "low, steady, calm, certain, brave, clear natural voice",
+   "I'd stay."
+  ],
+  [
+   "ali",
+   "low, steady, calm, heavy, serious, clear natural voice",
+   "The glass breaks. The lamp goes dead."
+  ],
+  [
+   "ali",
+   "low, steady, brave, determined, clear natural voice",
+   "Use your eyes, that's what Claude said."
+  ],
+  [
+   "ali",
+   "low, steady, hopeful, brave, clear natural voice",
+   "Flash. Flash. Dad's boat turns away."
+  ],
+  [
+   "ali",
+   "low, steady, proud, warm, clear natural voice",
+   "Claude was smart. He saved the day."
+  ],
+  [
+   "ali",
+   "low, steady, emotional, strong, clear natural voice",
+   "I'm just the light that had to stay."
+  ],
+  [
+   "ali",
+   "low, steady, sad, quiet, clear natural voice",
+   "Morning. Dad calls my name. Nothing."
+  ],
+  [
+   "ali",
+   "low, steady, hopeful, clear natural voice",
+   "Then, under the water. Flash. Flash."
+  ]
+ ]
+}
