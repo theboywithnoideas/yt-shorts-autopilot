@@ -1,7 +1,7 @@
 """rebuild voice.wav on the existing timeline, letting every phrase ring out 80 ms more (overlapped into the pause, so picture timing stays)"""
 import json,subprocess
-V='takes-v2';W=json.load(open(V+'/words-fixed.json'));D=json.load(open('lines-v2.json'));T=json.load(open('timeline.json'))
-P=[2,1,1,0,2,2,2,2,0,0,0,0,0,0,1,1,0];TAIL=.08;inp=[];fl=[]
+V='takes-v5';W=json.load(open(V+'/words-fixed.json'));D=json.load(open('lines-v5.json'));T=json.load(open('timeline.json'))
+P=[0]*17;TAIL=.08;inp=[];fl=[]
 for i,k in enumerate(P):
     who=D['lines'][i][0];tp=D['tempo'][who];f=f'{V}/t{k}_{i:02d}.mp3';ws=W[f.split('/')[1]]
     a0=max(0,ws[0][1]-.06);a=max(0,a0-.04);s=a;pos=0;keep=[]

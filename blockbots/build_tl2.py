@@ -1,6 +1,6 @@
 """Voice takes -> voice.wav + timeline.json. python3 build_tl.py <takes dir> [take per line, comma separated]"""
 import json, subprocess, sys, re
-V=sys.argv[1]; D=json.load(open('lines-v2.json')); L=D['lines']; TP=D['tempo']; Wd=json.load(open(V+'/words-fixed.json'))
+V=sys.argv[1]; D=json.load(open('lines-v5.json')); L=D['lines']; TP=D['tempo']; Wd=json.load(open(V+'/words-fixed.json'))
 TAKE=[int(x) for x in sys.argv[2].split(',')] if len(sys.argv)>2 else [0]*len(L)
 GAP={int(k):v for k,v in D['gap'].items()}
 N=int(sys.argv[3]) if len(sys.argv)>3 else len(L); L=L[:N]; t=.06; words=[]; parts=[]; lines=[]
