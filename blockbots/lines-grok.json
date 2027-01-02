@@ -1,0 +1,165 @@
+{
+ "model": "s3-pro-free",
+ "bitrate": 192,
+ "voices": {
+  "Jordan": "79d0bd3e4e5444b18f7b6d89b5927bf1",
+  "Monster": "6d5bd4f0071f46f2ba34bed1f9e04696",
+  "Cody": "f663fef9788d4ac0a6bfe36f1b3c871f",
+  "Miles": "f983ef416c87413f986e1a5a000c385e",
+  "Richard": "fbc1029c018041d4b17f2c1e57222dff",
+  "Alistair": "9a3a69c63dbc4774ac41b03945229dc8",
+  "Jonah": "8451cb6e7e204684973f172cc616ec20",
+  "Callum": "264f4b16b61a4d63b00c5959ed55dbb9",
+  "George": "be3a29e6405b413292fe257325ef3f8e",
+  "Mason": "02e950ce577d4f008a2dfb4782789a3a",
+  "Frank": "ec9989569fe64051a09963b104dedb7f",
+  "Simon": "094e73cb70ee47778ed42e3599b519dc",
+  "James": "08b4100b4c3747fe84ed8b57d26a95ba",
+  "Gareth": "e58a6b7e06f048d0b83836d55d226b90",
+  "Theo": "db6abd0e4d5544e4ac75d777d90b9a35",
+  "Ethan": "536d3a5e000945adb7038665781a4aca",
+  "Adrian": "bf322df2096a46f18c579d0baa36f41d",
+  "Kai": "0db6e93af420470b9d9b9a886dbaa954",
+  "Eoin": "2091911675124249a73d321664ef94a7",
+  "Dax": "9fa4b7a1b67446b48208f2f5d4bcd8da",
+  "Beau": "732ea755bd9e446eb31dc79966b50428",
+  "Bobby": "92043c137df543c2af5f83bdbed2f27b",
+  "Graham": "d16c5ee7505e4403b1f56b3d4d6aadc3",
+  "Gregory": "2680da81de8348a68e1f4dbaa79272f1",
+  "Waylon": "389037d7d2824a97a110e54e43942c15",
+  "Caleb": "274434b3256f4e4cb35f8fc9fd54c1b8"
+ },
+ "speed": {},
+ "lines": [
+  [
+   "Jordan",
+   "calm, low, steady, brave, clear natural voice",
+   "Claude was smart. He saved the day. I'm just the light that had to stay."
+  ],
+  [
+   "Monster",
+   "calm, low, steady, brave, clear natural voice",
+   "Claude was smart. He saved the day. I'm just the light that had to stay."
+  ],
+  [
+   "Cody",
+   "calm, low, steady, brave, clear natural voice",
+   "Claude was smart. He saved the day. I'm just the light that had to stay."
+  ],
+  [
+   "Miles",
+   "calm, low, steady, brave, clear natural voice",
+   "Claude was smart. He saved the day. I'm just the light that had to stay."
+  ],
+  [
+   "Richard",
+   "calm, low, steady, brave, clear natural voice",
+   "Claude was smart. He saved the day. I'm just the light that had to stay."
+  ],
+  [
+   "Alistair",
+   "calm, low, steady, brave, clear natural voice",
+   "Claude was smart. He saved the day. I'm just the light that had to stay."
+  ],
+  [
+   "Jonah",
+   "calm, low, steady, brave, clear natural voice",
+   "Claude was smart. He saved the day. I'm just the light that had to stay."
+  ],
+  [
+   "Callum",
+   "calm, low, steady, brave, clear natural voice",
+   "Claude was smart. He saved the day. I'm just the light that had to stay."
+  ],
+  [
+   "George",
+   "calm, low, steady, brave, clear natural voice",
+   "Claude was smart. He saved the day. I'm just the light that had to stay."
+  ],
+  [
+   "Mason",
+   "calm, low, steady, brave, clear natural voice",
+   "Claude was smart. He saved the day. I'm just the light that had to stay."
+  ],
+  [
+   "Frank",
+   "calm, low, steady, brave, clear natural voice",
+   "Claude was smart. He saved the day. I'm just the light that had to stay."
+  ],
+  [
+   "Simon",
+   "calm, low, steady, brave, clear natural voice",
+   "Claude was smart. He saved the day. I'm just the light that had to stay."
+  ],
+  [
+   "James",
+   "calm, low, steady, brave, clear natural voice",
+   "Claude was smart. He saved the day. I'm just the light that had to stay."
+  ],
+  [
+   "Gareth",
+   "calm, low, steady, brave, clear natural voice",
+   "Claude was smart. He saved the day. I'm just the light that had to stay."
+  ],
+  [
+   "Theo",
+   "calm, low, steady, brave, clear natural voice",
+   "Claude was smart. He saved the day. I'm just the light that had to stay."
+  ],
+  [
+   "Ethan",
+   "calm, low, steady, brave, clear natural voice",
+   "Claude was smart. He saved the day. I'm just the light that had to stay."
+  ],
+  [
+   "Adrian",
+   "calm, low, steady, brave, clear natural voice",
+   "Claude was smart. He saved the day. I'm just the light that had to stay."
+  ],
+  [
+   "Kai",
+   "calm, low, steady, brave, clear natural voice",
+   "Claude was smart. He saved the day. I'm just the light that had to stay."
+  ],
+  [
+   "Eoin",
+   "calm, low, steady, brave, clear natural voice",
+   "Claude was smart. He saved the day. I'm just the light that had to stay."
+  ],
+  [
+   "Dax",
+   "calm, low, steady, brave, clear natural voice",
+   "Claude was smart. He saved the day. I'm just the light that had to stay."
+  ],
+  [
+   "Beau",
+   "calm, low, steady, brave, clear natural voice",
+   "Claude was smart. He saved the day. I'm just the light that had to stay."
+  ],
+  [
+   "Bobby",
+   "calm, low, steady, brave, clear natural voice",
+   "Claude was smart. He saved the day. I'm just the light that had to stay."
+  ],
+  [
+   "Graham",
+   "calm, low, steady, brave, clear natural voice",
+   "Claude was smart. He saved the day. I'm just the light that had to stay."
+  ],
+  [
+   "Gregory",
+   "calm, low, steady, brave, clear natural voice",
+   "Claude was smart. He saved the day. I'm just the light that had to stay."
+  ],
+  [
+   "Waylon",
+   "calm, low, steady, brave, clear natural voice",
+   "Claude was smart. He saved the day. I'm just the light that had to stay."
+  ],
+  [
+   "Caleb",
+   "calm, low, steady, brave, clear natural voice",
+   "Claude was smart. He saved the day. I'm just the light that had to stay."
+  ]
+ ]
+}
