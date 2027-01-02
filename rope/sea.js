@@ -102,7 +102,7 @@ function sitPose(o){const u=o.up||0,lean=.42-.34*u,hip=V(0,.40,-.12),d=V(0,Math.
 // free pose from hip, lean and limb targets (local: +z faces the rock)
 export function freePose(o){const hip=o.hip,d=V(Math.sin(o.side||0),Math.cos(o.lean||0),Math.sin(o.lean||0)).normalize(),neck=hip.clone().addScaledVector(d,.54),J={hip,neck,sh:[],el:[],ha:[],hp:[],kn:[],ft:[]};const nod=o.nod||0;J.head=neck.clone().add(V((o.side||0)*.1,Math.cos(nod)*.148,Math.sin(nod)*.148+.01));
  const ik=(a,b,l1,l2,pole)=>{const to=b.clone().sub(a),D=Math.min(to.length(),(l1+l2)*.995),dir=to.clone().normalize(),c=clamp((l1*l1+D*D-l2*l2)/(2*l1*D),-1,1),p=pole.clone().addScaledVector(dir,-pole.dot(dir)).normalize();return[a.clone().addScaledVector(dir,l1*c).addScaledVector(p,l1*Math.sqrt(1-c*c)),a.clone().addScaledVector(dir,D)]};
- for(const i of[0,1]){const x=i?1:-1,t=o.ha[i],up=clamp((t.y-neck.y+.1)/.5),s=neck.clone().addScaledVector(d,-.085+.07*up).add(V(x*(.175-.03*up),0,0)),[e,h]=ik(s,t,.30,.30,V(x,-.5,-.35));J.sh.push(s);J.el.push(e);J.ha.push(h);const q=hip.clone().add(V(x*.10,-.02,.02)),[k,f]=ik(q,o.ft[i],.42,.42,V(x*.55,.2,1));J.hp.push(q);J.kn.push(k);J.ft.push(f)}return J}
+ for(const i of[0,1]){const x=i?1:-1,t=o.ha[i],up=clamp((t.y-neck.y+.1)/.5),s=neck.clone().addScaledVector(d,-.085+.07*up).add(V(x*(.175-.03*up),0,0)),[e,h]=ik(s,t,.30,.30,V(x,-.5,-.35));J.sh.push(s);J.el.push(e);J.ha.push(h);const q=hip.clone().add(V(x*.10,-.02,.02)),[k,f]=ik(q,o.ft[i],.39,.39,V(x*.55,.2,1));J.hp.push(q);J.kn.push(k);J.ft.push(f)}return J}
 export function makeSea(W,H,pr){
  const R=new THREE.WebGLRenderer({antialias:false,preserveDrawingBuffer:true});R.setPixelRatio(pr);R.setSize(W,H);R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.60;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.localClippingEnabled=true;
  const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(36,W/H,.05,900),U={sun:{value:V(0,.06,-1).normalize()},time:{value:0},fogA:{value:0},fogD:{value:0},dim:{value:1}};S.fog=new THREE.FogExp2(0x000000,0);
@@ -144,12 +144,12 @@ export function makeSea(W,H,pr){
  const PR=[];for(let i=0;i<NP;i++)PR.push([rnd(),rnd(),rnd(),rnd(),rnd()]);
  // water
  const mir=new THREE.WebGLRenderTarget(Math.round(W*pr/2),Math.round(H*pr/2),{type:THREE.HalfFloatType,samples:0});
- const WU={...U,mir:{value:mir.texture},res:{value:new THREE.Vector2(W*pr,H*pr)},rip:{value:Array.from({length:12},()=>new THREE.Vector4(0,0,-1,0))},bo:{value:V(0,0,0)},center:{value:new THREE.Vector2()}};
+ const WU={...U,mir:{value:mir.texture},res:{value:new THREE.Vector2(W*pr,H*pr)},rip:{value:Array.from({length:12},()=>new THREE.Vector4(0,0,-1,0))},surf:{value:0},bo:{value:V(0,0,0)},center:{value:new THREE.Vector2()}};
  const pol=(()=>{const p=[],ix=[],A=200,B=170;for(let j=0;j<=B;j++){const r=.05+Math.pow(j/B,3.2)*700;for(let i=0;i<=A;i++){const a=i/A*6.28319;p.push(Math.cos(a)*r,0,Math.sin(a)*r)}}for(let j=0;j<B;j++)for(let i=0;i<A;i++){const a=j*(A+1)+i,c=a+A+1;ix.push(a,a+1,c,a+1,c+1,c)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setIndex(ix);return g})();
  const water=new THREE.Mesh(pol,new THREE.ShaderMaterial({side:THREE.DoubleSide,uniforms:WU,vertexShader:WAVES+'uniform float time;uniform vec2 center;varying vec3 w;void main(){vec3 p=position;p.xz+=center;float r=length(position.xz);p.y=wave(p.xz,time,1.).x*smoothstep(70.,15.,r);w=p;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}',
- fragmentShader:SKY+WAVES+`uniform sampler2D mir;uniform vec2 res;uniform vec4 rip[12];varying vec3 w;
+ fragmentShader:SKY+WAVES+`uniform sampler2D mir;uniform vec2 res;uniform vec4 rip[12];uniform float surf;varying vec3 w;
  void main(){vec3 v=w-cameraPosition;float dist=length(v);v/=dist;float fd=1./(1.+dist*dist*.0009);
- vec3 wv=wave(w.xz,time,1.);vec2 g=wv.yz*mix(.55,1.,fd);
+ vec3 wv=wave(w.xz,time,1.);vec2 g=wv.yz*mix(.55,1.,fd)*(surf>0.?.25:1.);
  float e=.035+dist*.0016;vec2 q=w.xz*vec2(2.1,2.9);vec2 o1=vec2(time*.33,time*.21),o2=vec2(-time*.26,time*.31);
  #define NF(p) (fbm((p)+o1,3)+.55*fbm((p)*2.3+o2,3))
  float n0=NF(q),nx=NF(q+vec2(e*2.1,0.)),nz=NF(q+vec2(0.,e*2.9));g+=vec2(nx-n0,nz-n0)/e*.047*mix(.5,1.,fd);
@@ -163,6 +163,7 @@ export function makeSea(W,H,pr){
  vec3 deep=mix(vec3(.018,.018,.032),vec3(.10,.036,.03),pow(max(dot(normalize(v.xz),normalize(sun.xz)),0.),3.)*.8);
  c=mix(deep,c,F)+glit*mix(F,1.,.35);
  c=mix(c,vec3(1.25,.62,.38),clamp(foam,0.,.75));
+ if(surf>0.){c+=vec3(.055,.06,.075);float sd=w.z+1.25*max(0.,-.55-w.x)+.3*max(0.,w.x-.9);float fo=fbm(w.xz*1.5+vec2(time*.3,-time*.2),6),th=.47+.030*max(sd-.5,0.),l=smoothstep(th,th+.20,fo+.10*sin(sd*1.3-time*1.3)*exp(-sd*.1))*smoothstep(13.,5.,sd);c=mix(c,vec3(1.1,.72,.58),l*.8);}
  vec3 hz=sky(normalize(vec3(v.x,.012,v.z)),2);c=mix(c,hz,smoothstep(60.,520.,dist)*.8);if(fogD>0.)c=mix(c,fogCol(v),1.-exp(-fogD*fogD*dist*dist));
  gl_FragColor=vec4(c,1.);}`}));water.frustumCulled=false;S.add(water);
  // post
@@ -171,7 +172,7 @@ export function makeSea(W,H,pr){
 
  // st: {t, stroke, boatZ, slack, sunAz, sunEl, cam, look, fov, roll, splashes:[{t,x,z,a}]}
  function render(st){const t=st.t;U.time.value=t+20;const az=st.sunAz??0,el=st.sunEl??.07;U.sun.value.set(Math.sin(az)*Math.cos(el),Math.sin(el),-Math.cos(az)*Math.cos(el));
-  U.dim.value=st.dim??1;U.fogA.value=st.fogA||0;U.fogD.value=st.fogD||0;S.fog.density=st.fogD||0;S.fog.color.setRGB(.44,.30,.26).multiplyScalar(st.dim??1);R.toneMappingExposure=st.exp??.60;key.intensity=(st.key??5.5)*(1-.85*(st.fogA||0));dock.visible=rope.visible=!st.noDock;boat.visible=!st.beach&&!st.cliff;cliff.G.visible=!!st.cliff;if(st.cliff)cliff.update(st.cliff);shore.G.visible=!!st.shore;beach.G.visible=!!st.beach;if(st.shore){shore.beams.rotation.y=(st.beam||0);shore.bm.uniforms.k.value=st.beamK??1}const k=az+','+el+','+(st.dim??1);if(!envs[k])envs[k]=pm.fromScene(envS,0,.1,100).texture;S.environment=envs[k];S.environmentIntensity=(st.env??.95)*(1-.25*(st.fogA||0));
+  U.dim.value=st.dim??1;U.fogA.value=st.fogA||0;U.fogD.value=st.fogD||0;S.fog.density=st.fogD||0;S.fog.color.setRGB(.44,.30,.26).multiplyScalar(st.dim??1);R.toneMappingExposure=st.exp??.60;key.intensity=(st.key??5.5)*(1-.85*(st.fogA||0));dock.visible=rope.visible=!st.noDock;boat.visible=!st.beach&&!st.cliff;cliff.G.visible=!!st.cliff;WU.surf.value=st.cliff?1:0;if(st.cliff)cliff.update(st.cliff);shore.G.visible=!!st.shore;beach.G.visible=!!st.beach;if(st.shore){shore.beams.rotation.y=(st.beam||0);shore.bm.uniforms.k.value=st.beamK??1}const k=az+','+el+','+(st.dim??1);if(!envs[k])envs[k]=pm.fromScene(envS,0,.1,100).texture;S.environment=envs[k];S.environmentIntensity=(st.env??.95)*(1-.25*(st.fogA||0));
   const J=st.J?st.J:st.sit?sitPose(st.sit):pose(st.stroke);if(st.beach){beach.G.add(man);man.visible=!!st.sit;if(st.sit){man.position.set(...st.sit.at);man.rotation.y=st.sit.rot}}else if(st.cliff){cliff.G.add(man);man.visible=true;man.position.set(...st.cliff.at);man.rotation.y=st.cliff.rot??Math.PI}else{boat.add(man);man.visible=true;man.position.set(0,0,0);man.rotation.y=0}const P=personField(J);P.hx=J.head.x;P.hz=J.head.z;man.geometry.dispose();man.geometry=surfaceNets(P,...(st.cliff?[V(-.85,-1.15,-.75),V(.85,1.35,.8)]:[V(-.55,.1,-.62),V(.55,1.32,.95)]),st.fine??.02);
   oars.forEach((o,i)=>{o.position.copy(J.ha[i]);o.up.set(0,1,0);const w=boat.localToWorld(PIV[i].clone());o.lookAt(w)});
   const TT=t+20,bz=st.boatZ||0;boat.position.set(0,waveH(0,bz,TT)*.8,bz);boat.rotation.set((waveH(0,bz-1.5,TT)-waveH(0,bz+1.5,TT))*.3+(st.pitch||0),0,(waveH(.6,bz,TT)-waveH(-.6,bz,TT))*-.5);boat.updateMatrixWorld(true);
