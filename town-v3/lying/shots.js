@@ -116,7 +116,7 @@ add(TLN(10) - .05, TX, (t, l, d) => { // deadpan
   put(max, TX - .2, 20, .1); max.root.position.y = 10 + .15 * Math.sin(t * 4); max.root.rotation.z = .07 * Math.sin(t * 2.5); const lk = 1 - sm((l - .05) / .3); pose(max, { armL: .25, armR: .25, outL: .3, outR: .3, elL: .2, elR: .2, legL: .2 + .1 * Math.sin(t * 5), legR: .1 - .1 * Math.sin(t * 5), knL: .35, knR: .5, turn: .5 * lk }); F(max, t, 'smile', 'smile', 0, { eye: .6, smile: -.1, blush: 0, lx: lk }, 'max');
   camera(v([TX + .4, 11.8, 35], [TX + .1, 12, 32.8], sm(l / d)), [TX + .1, 13.1, 18], 33);
 });
-const FALL = A.fine + .2, LANDT = A.heights + .62;
+const FALL = A.heights - .67, LANDT = A.heights + .62;
 add(TLN(11) - .05, 0, (t, l, d) => { // the truth: seen from above, he drops away from us
   light('day'); key.userData.y = 9; const u = t - FALL, y = 15.5 + .12 * Math.sin(t * 5) - (u > 0 ? 11 * u * u : 0), z = lerp(5, 2.2, cl(u / 1)); pile(0, 0, 1.6); put(max, .1, z, .1 * Math.sin(t * 3)); max.root.position.y = Math.max(1, y); max.root.rotation.x = -.55 - .5 * cl(u); max.root.rotation.z = .1 * Math.sin(t * 4) + Math.max(0, u) * .5; put(bruno, 3.1, .6, -.5); pose(bruno, { nod: -.5, armL: 2.3 * sm(u / .3), armR: 2.3 * sm(u / .3), outL: .3, outR: .3 }); F(bruno, t, 'smile', 'shock', u / .2); stall.visible = true; stall.position.set(-2.5, 0, -.2); stall.rotation.y = .25;
   pose(max, { ...flail(t, u > 0 ? 1.1 : .5), nod: -.35, squash: u > 0 ? -.08 : 0 }); F(max, t, u > 0 ? 'fear' : 'worry', 'fear', sm((t - A.not) / .15), { wide: 1, eye: 1 }, 'max');

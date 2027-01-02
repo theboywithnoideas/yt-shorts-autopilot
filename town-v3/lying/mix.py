@@ -17,7 +17,7 @@ lf=wd(9,'life'); q=wd(9,'^in$')-.1
 while q<lf+2.2: add(q,random.choice(H),(-9 if q<lf else -7-4*max(0,q-lf-1)),vlow); q+=random.uniform(.06,.13)
 add(lf-.02,H[0],3,vlow); add(lf,'bang-03.wav',-9,vlow); add(lf+.05,'plank-medium-001.wav',-3,low); add(lf+.3,'plank-medium-000.wav',-6,low); add(lf+.5,'air-01.wav',-4,low); add(lf+1.3,'air-02.wav',-8,low)
 add(LN[10],'air-01.wav',-12,low); add(LN[11]-.03,'air-01.wav',-11)
-fa=wd(11,'fine')+.2; add(fa,'air-02.wav',-4); add(fa+.5,'air-01.wav',-3,hi); la=wd(11,'heights')+.62; add(la,H[0],4); add(la,H[1],2,low); add(la+.02,'bang-03.wav',-14,low)
+fa=wd(11,'heights')-.67; add(fa,'air-02.wav',-4); add(fa+.5,'air-01.wav',-3,hi); la=wd(11,'heights')+.62; add(la,H[0],4); add(la,H[1],2,low); add(la+.02,'bang-03.wav',-14,low)
 for i in range(16): add(la+.35+i*.05+random.uniform(0,.05),random.choice([med,*H]),-10-i*.4,random.choice(['',hi]))
 for i in range(3): add(LN[12]+.02+i*.33/1.0*.9,'plank-medium-000.wav',-9,hi)
 b=wd(12,'baked')-.05; add(b,'plop-01.wav',-6); add(b+.3,'air-02.wav',-9)
