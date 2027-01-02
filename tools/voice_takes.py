@@ -4,7 +4,7 @@ import json, os, pathlib, sys, time, urllib.request, urllib.error
 spec = json.load(open(sys.argv[1])); TAKES = int(sys.argv[2]) if len(sys.argv) > 2 else 3
 OUT = pathlib.Path("samples"); OUT.mkdir(exist_ok=True)
 def tts(text, ref, speed, temp):
-    body = {"text": text, "reference_id": ref, "format": "mp3", "latency": "normal", "temperature": temp, "top_p": 0.9, **({} if speed == 1 else {"prosody": {"speed": speed, "volume": 0}})}
+    body = {"text": text, "reference_id": ref, "format": "mp3", "latency": "normal", "temperature": temp, "top_p": 0.9, **({"mp3_bitrate": spec["bitrate"]} if spec.get("bitrate") else {}), **({} if speed == 1 else {"prosody": {"speed": speed, "volume": 0}})}
     req = urllib.request.Request("https://api.fish.audio/v1/tts", data=json.dumps(body).encode(),
         headers={"Authorization": f"Bearer {os.environ['FISH_API_KEY']}", "Content-Type": "application/json", "model": os.environ.get("FISH_MODEL") or spec.get("model", "s2.1-pro-free")})
     for k in range(5):
