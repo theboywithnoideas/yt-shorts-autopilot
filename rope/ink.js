@@ -1,6 +1,6 @@
 // Black-and-white stick-figure part, drawn on a 1080x1920 canvas
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t,ss=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)},outB=x=>{x=clamp(x);return 1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2)},outE=x=>1-Math.pow(1-clamp(x),4);
-const RED='#ff2f4f',W='#fff',G=1330;
+const GOLD='#ffd24a',RED='#ff2f4f',W='#fff',G=1330;
 const hash=i=>{const s=Math.sin(i*127.1)*43758.5453;return s-Math.floor(s)};
 export function makeInk(c,T){const g=c.getContext('2d');
  const wt=(l,r,n=0)=>{const m=T.words.filter(w=>w[3]===l&&new RegExp(r,'i').test(w[0]))[n];if(!m)throw Error('word '+l+' '+r);return m[1]};
@@ -53,13 +53,13 @@ export function makeInk(c,T){const g=c.getContext('2d');
   if(!cut){g.strokeStyle=RED;g.lineWidth=12;g.strokeRect(-w/2-36,-112,w+72,224);g.fillStyle=RED;g.fillText('LAZY',0,10)}
   else for(const s of[-1,1]){g.save();g.translate(s*cut*80,cut*cut*560);g.rotate(s*cut*.55);g.globalAlpha=1-cut;g.beginPath();s<0?(g.moveTo(-900,-300),g.lineTo(90,-300),g.lineTo(-90,300),g.lineTo(-900,300)):(g.moveTo(900,-300),g.lineTo(90,-300),g.lineTo(-90,300),g.lineTo(900,300));g.clip();g.strokeStyle=RED;g.lineWidth=12;g.strokeRect(-w/2-36,-112,w+72,224);g.fillStyle=RED;g.fillText('LAZY',0,10);g.restore()}
   g.restore()}
- function rowing(t){ // the same man as the sunset, now in ink
-  const u=outE((t-row+.15)/.5);bg(t,620,1000);const wy=1290,pan=ss(tiedl-.25,tiedl+.45,t),z=lerp(1.34,.86,pan),cx=lerp(760,540,pan);g.save();g.translate(540,1180);g.scale(z,z);g.translate(-cx,-1180);
-  const per=1.5,s=((t-row)/per%1+1)%1,pull=s<.45?ss(0,.45,s):1-ss(.45,1,s),surge=ss(.05,.4,s)*(1-ss(.5,.95,s)),bx=730+surge*34,by=wy+Math.sin(t*2)*5,tl=ss(tied-.1,tied,t);
+ function rowing(t,hd){ // the same man as the sunset, now in ink
+  bg(t,620,1000);const wy=1290,pan=hd?1:ss(tiedl-.25,tiedl+.45,t),z=lerp(1.34,.86,pan),cx=lerp(760,540,pan);g.save();g.translate(540,1180);g.scale(z,z);g.translate(-cx,-1180);
+  const per=hd?.62:1.5,s=((t-row)/per%1+1)%1,pull=s<.45?ss(0,.45,s):1-ss(.45,1,s),surge=ss(.05,.4,s)*(1-ss(.5,.95,s)),bx=730+surge*34,by=wy+Math.sin(t*2)*5,tl=hd?1:ss(tied-.1,tied,t);
   // sea
   const wave=x=>wy+Math.sin(x*.016+t*2.1)*7+Math.sin(x*.041-t*1.6)*3.5;g.fillStyle='#0b1420';g.beginPath();g.moveTo(-500,2400);for(let x=-500;x<=1700;x+=14)g.lineTo(x,wave(x));g.lineTo(1700,2400);g.fill();
   // mooring: phone on a stump
-  phone(130,wy-60,t,lerp(.25,1,pan),pan,tl*(1-ss(tied,tied+.6,t)));glow('rgba(255,255,255,.4)',10);line([[20,wy-56],[240,wy-56]],13);line([[62,wy-50],[62,wy+190]],13);line([[198,wy-50],[198,wy+190]],13);
+  phone(130,wy-60,t,lerp(.25,1,pan),pan,hd?.25:tl*(1-ss(tied,tied+.6,t)));glow('rgba(255,255,255,.4)',10);line([[20,wy-56],[240,wy-56]],13);line([[62,wy-50],[62,wy+190]],13);line([[198,wy-50],[198,wy+190]],13);
   // rower faces the phone, the boat points the other way
   const ly=.42,lean=lerp(-ly,ly*.9,pull),F=fig({x:bx+6,y:by,sit:1,sitH:34,lean,nod:-lean*.5,feet:[[bx-112,by-10],[bx-100,by-10]],kneeB:1,hands:[[bx-lerp(150,22,pull),by-lerp(112,122,pull)],[bx-lerp(142,14,pull),by-lerp(108,118,pull)]],elB:-1});
   const pv=[bx-52,by-58],hx=F.H[0],ang=Math.atan2(pv[1]-hx[1],pv[0]-hx[0]),dn=s<.45?16*ss(0,.06,s):-34*ss(.45,.55,s)*(1-ss(.9,1,s)),dx=lerp(1,-1,pull);
@@ -68,8 +68,36 @@ export function makeInk(c,T){const g=c.getContext('2d');
   g.shadowBlur=0;const col=tl>0?`rgb(${lerp(232,255,tl)|0},${lerp(196,47,tl)|0},${lerp(138,79,tl)|0})`:undefined;rope([205,wy-150],[bx-242,by-64],lerp(44,0,surge),col,surge>.9?5:0,t);
   glow('rgba(255,255,255,.5)',8);const P=[];for(let x=-500;x<=1700;x+=14)P.push([x,wave(x)+12]);line(P,6);for(let k=0;k<3;k++){const a=((s+.55)%1+k*.33)%1;g.globalAlpha=(1-a)*.6;g.strokeStyle=W;g.lineWidth=4;g.beginPath();g.ellipse(bx+100,wy+26,40+a*120,7+a*15,0,0,7);g.stroke()}g.globalAlpha=1;g.shadowBlur=0;
   if(s<.3)for(let i=0;i<16;i++){const q=s/.3,a=-.5-hash(i)*2.1,v=60+hash(i+7)*120;g.globalAlpha=1-q;g.fillStyle=W;g.beginPath();g.arc(tip[0]+Math.cos(a)*v*q,wy+10+Math.sin(a)*v*q+90*q*q,2+hash(i+3)*4,0,7);g.fill()}g.globalAlpha=1;g.restore();
-  if(t<tiedl-.02)head([["YOU'VE BEEN",row,W,100],['ROWING',wt(5,'rowing')-.06,W,190],['ALL NIGHT.',wt(5,'^all')-.05,W,130]],t,Y-20,tiedl-.02);else head([["YOU'RE JUST",tiedl,W,100],['STILL TIED.',tied-.14,RED,190]],t,Y)}
+  if(hd)head([['SO STOP TRYING',t7,W,92],['TO ROW',wt(7,'^row')-.1,W,130],['HARDER.',hard-.05,RED,190]],t,Y-20);else if(t<tiedl-.02)head([["YOU'VE BEEN",row,W,100],['ROWING',wt(5,'rowing')-.06,W,190],['ALL NIGHT.',wt(5,'^all')-.05,W,130]],t,Y-20,tiedl-.02);else head([["YOU'RE JUST",tiedl,W,100],['STILL TIED.',tied-.14,RED,190]],t,Y)}
  function notLazy(t){study(M.mid+1e3>t?Math.min(t,M.nl-.02):t);g.globalAlpha=.9*ss(M.nl-.05,M.nl+.1,t);g.fillStyle='#050507';g.fillRect(0,0,1080,1920);g.globalAlpha=1;bgSoft(t);const c=nlz+.12;head([["YOU'RE",M.nl,W,120],['NOT',wt(5,'^not')-.04,W,250]],t,430);if(t<c)stamp(M.nl-1+.9,M.nl-2,540,1010,0);else stamp(t,M.nl-2,540,1010,ss(c,c+.75,t)+.001);if(t>c-.12){const e=outE((t-c+.12)/.14);g.save();glow(W,24);line([[800,760],[lerp(800,290,e),lerp(760,1260,e)]],14*(1-ss(c+.1,c+.35,t))+.01);g.restore()}}
  function bgSoft(t){bg(t,540,1000)}
- return{M,rowT:row-.12,draw(t){g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;if(t<M.a-.06)question(t);else if(t<M.nl-.04)study(t);else if(t<row-.12)notLazy(t);else rowing(t);
-  for(const c of[M.q-.06,M.a-.06,M.nl-.04,row-.12]){const k=1-Math.abs(t-c-.03)/.07;if(k>0&&c!==M.q-.06){g.globalAlpha=k*.18;g.fillStyle=W;g.fillRect(0,0,1080,1920);g.globalAlpha=1}}}}}
+ const R=i=>T.lines[i]?T.lines[i].t0:1e9,t6=R(6),t7=R(7),t8=R(8);
+ const only=t7<1e9&&wt(6,'only'),buzz=t7<1e9&&wt(6,'buzz'),never=t7<1e9&&wt(6,'never'),tch=t7<1e9&&wt(6,'touched'),more=t7<1e9&&wt(6,'more'),ppl=t7<1e9&&wt(6,'people'),flo=t7<1e9&&wt(6,'florida'),tst=t7<1e9&&wt(6,'tested');
+ function sitter(x,t,up){const y=G;line([[x-44,y-4],[x-44,y-82],[x+14,y-82],[x+14,y-4]],9);const n=Math.sin(t*9+x)*6;fig({x:x-18,y:y-66,sit:1,sitH:26,lean:.10-.22*up,nod:.22-1.0*up,feet:[[x+64,y-6],[x+50,y-6]],kneeB:-1,hands:[[x+92+n,y-166],[x+84,y-162]],elB:-1})}
+ function lab(t){bg(t,540,1120);ground(G);const a=ss(ppl-.25,ppl+.1,t),bz=t>buzz-.12?Math.exp(-((t-buzz+.12)%.62)*3)*(t<more?1:.25):0;
+  for(const [x,b] of [[190,0],[700,1]]){sitter(x,t+b,b?ss(buzz,buzz+.15,t)*(1-ss(tch+.5,tch+.9,t))*.55:0);desk(x+150,G,1);}
+  // the phone stays on the floor, untouched
+  const px=1014+Math.sin(t*120)*7*bz,py=G-6;g.save();g.translate(px,py);g.rotate(-.06+Math.sin(t*97)*.05*bz);glow(t>buzz-.12?'rgba(120,170,255,.9)':'rgba(255,255,255,.4)',t>buzz-.12?34:12);g.fillStyle=t>buzz-.12?'#9dbdff':'#101219';g.strokeStyle=W;g.lineWidth=7;g.beginPath();g.roundRect(-34,-116,68,116,13);g.fill();g.stroke();g.shadowBlur=0;g.restore();
+  if(t>buzz-.12)for(let i=0;i<3;i++){const q=((t-buzz)*1.6+i/3)%1;g.globalAlpha=Math.max(0,1-q)*.8*Math.min(1,bz+.2);g.strokeStyle='#9dbdff';g.lineWidth=5;g.beginPath();g.arc(px,G-64,56+q*80,-2.3,-.84);g.stroke();g.globalAlpha=1}
+  // mistakes pile up (a picture, not the study's numbers)
+  const cross=(x,y,k)=>{g.save();g.translate(x,y);g.scale(k,k);glow(RED,18);line([[-20,-20],[20,20]],11,RED);line([[20,-20],[-20,20]],11,RED);g.restore();g.shadowBlur=0};
+  const mk=outB((t-more-.1)/.2);if(t>more-.1){if(t>more+.05)cross(330,G-345,outB((t-more-.05)/.2));for(let i=0;i<4;i++){const q=(t-more-.05-i*.13)/.2;if(q>0)cross(765+i*62,G-345,outB(q))}}
+  g.globalAlpha=ss(t6+.3,t6+.7,t)*.62;g.font='600 30px Mont';g.textAlign='center';g.textBaseline='middle';g.fillStyle=W;g.fillText('Stothart et al., Florida State University, 2015',540,G+70);g.globalAlpha=1;
+  if(t<ppl-.05)head([['RESEARCHERS',t6,W,100],['IN FLORIDA',flo-.16,W,130],['TESTED THIS.',tst-.04,RED,150]],t,Y-30,ppl-.05);
+  else if(t<never-.05)head([['PEOPLE WHO ONLY',ppl,W,88],['HEARD',wt(6,'heard')-.04,W,120],['THE BUZZ',buzz-.05,RED,190]],t,Y-30,never-.05);
+  else if(t<wt(6,'^made')-.05)head([['NEVER EVEN',never,W,104],['TOUCHED IT',tch-.04,W,170]],t,Y,wt(6,'^made')-.05);
+  else head([['MADE',wt(6,'^made'),W,104],['MORE',more-.04,RED,180],['MISTAKES.',wt(6,'mistakes')-.05,RED,160]],t,Y-40)}
+ const hard=t7<1e9&&wt(7,'harder');
+ const one1=t7<1e9&&wt(8,'^one'),one2=t7<1e9&&wt(8,'^one',1);
+ function room(t){bg(t,640,1100);ground(G);const mv=ss(t8+.05,t8+.75,t),shut=ss(t8+.75,t8+.98,t),wx=330;
+  // the phone slides out of the room, then the door closes
+  g.save();g.beginPath();g.rect(-20,0,2000,G+4);g.clip();phone(lerp(470,90,mv),G,t,lerp(.9,.25,mv),1,0);g.restore();
+  g.fillStyle='rgba(5,5,7,'+(.82*shut)+')';g.fillRect(0,G-460,wx,458);glow('rgba(255,255,255,.5)',12);line([[wx,G-470],[wx,G-392]],12);line([[wx-300,G-470],[wx+30,G-470]],8);
+  if(shut>0){g.fillStyle=W;const h=392*shut;g.fillRect(wx-7,G-392,14,h)}const jolt=t>t8+.98?Math.exp(-(t-t8-.98)*12)*5:0;
+  const bo=outE((t-one1+.05)/.4),n=Math.sin(t*3)*4;g.save();g.translate(jolt,0);line([[596,G-4],[596,G-82],[654,G-82],[654,G-4]],9);fig({x:622,y:G-66,sit:1,sitH:26,lean:.10,nod:lerp(-.1,.26,bo),feet:[[704,G-6],[690,G-6]],kneeB:-1,hands:[[738+n,G-168],[728,G-162]],elB:-1});desk(800,G,bo*1);
+  if(bo>0){const q=g.createRadialGradient(804,G-170,8,804,G-170,300);q.addColorStop(0,`rgba(255,210,74,${.42*bo})`);q.addColorStop(1,'rgba(255,210,74,0)');g.fillStyle=q;g.fillRect(500,G-480,620,480)}g.restore();
+  // one hour sweeps round
+  if(t>one2-.1){const k=outB((t-one2+.1)/.22),u=ss(one2,one2+.75,t);g.save();g.translate(540,850);g.scale(k*.62,k*.62);g.fillStyle='rgba(5,5,7,.9)';g.beginPath();g.arc(0,0,150,0,7);g.fill();glow('rgba(255,255,255,.4)',14);g.strokeStyle='#55555f';g.lineWidth=18;g.beginPath();g.arc(0,0,130,0,7);g.stroke();glow(GOLD,26);g.strokeStyle=GOLD;g.beginPath();g.arc(0,0,130,-1.571,-1.571+6.2832*u);g.stroke();line([[0,0],[Math.sin(u*6.2832)*88,-Math.cos(u*6.2832)*88]],13,GOLD);g.restore();g.shadowBlur=0}
+  if(t<one1-.05)head([['PHONE IN',t8,W,120],['ANOTHER ROOM.',wt(8,'another')-.04,W,150]],t,Y,one1-.05);else head([['ONE BOOK.',one1,W,150],['ONE HOUR.',one2-.02,GOLD,190]],t,Y-20)}
+ return{M,rowT:row-.12,draw(t){g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;if(t<M.a-.06)question(t);else if(t<M.nl-.04)study(t);else if(t<row-.12)notLazy(t);else if(t<t6-.1)rowing(t);else if(t<t7-.1)lab(t);else if(t<t8-.1)rowing(t,1);else room(t);
+  for(const c of[M.q-.06,M.a-.06,M.nl-.04,row-.12,t6-.1,t7-.1,t8-.1]){const k=1-Math.abs(t-c-.03)/.07;if(k>0&&c!==M.q-.06){g.globalAlpha=k*.18;g.fillStyle=W;g.fillRect(0,0,1080,1920);g.globalAlpha=1}}}}}

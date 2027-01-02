@@ -8,8 +8,6 @@ Style: 9 s cinematic sunset with one caption word at a time, hard cut to black, 
 5. Now it's midnight. And you call yourself lazy.
 6. You're not lazy. You've been rowing all night. You're just still tied.
 
-(sample ends here)
-
 7. Researchers in Florida tested this. People who only heard their phone buzz, and never even touched it, made more mistakes.
 8. So stop trying to row harder.
 9. Phone in another room. One book. One hour.

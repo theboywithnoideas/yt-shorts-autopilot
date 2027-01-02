@@ -1,7 +1,7 @@
 """Voice takes -> voice.wav + timeline.json. python3 build_tl.py <take per line> [end padding]. Cuts only where the sound is measured silent, so no word is clipped."""
 import json,subprocess,sys,numpy as np
 SR=48000;D=json.load(open('lines.json'));W=json.load(open('takes/words.json'));P=[int(x) for x in sys.argv[1].split(',')];PAD=float(sys.argv[2]) if len(sys.argv)>2 else .9
-GAP={0:.10,1:.34,2:.62,3:.55,4:.45,5:.50,6:.5,7:.5,8:.35,9:.5,10:.5};TEMPO=1.08;KEEP=.38
+GAP={0:.10,1:.34,2:.62,3:.55,4:.45,5:.50,6:.5,7:.5,8:.35,9:.55,10:.62};TEMPO=1.11;KEEP=.38
 t=0;words=[];lines=[];out=[]
 for i,k in enumerate(P):
     f=f't{k}_{i:02d}.mp3';x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i','takes/'+f,'-af',f'atempo={TEMPO}','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).copy()
