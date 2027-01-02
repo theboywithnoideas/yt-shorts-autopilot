@@ -116,13 +116,13 @@ add(TLN(10) - .05, TX, (t, l, d) => { // deadpan
   put(max, TX - .2, 20, .1); max.root.position.y = 10 + .15 * Math.sin(t * 4); max.root.rotation.z = .07 * Math.sin(t * 2.5); const lk = 1 - sm((l - .05) / .3); pose(max, { armL: .25, armR: .25, outL: .3, outR: .3, elL: .2, elR: .2, legL: .2 + .1 * Math.sin(t * 5), legR: .1 - .1 * Math.sin(t * 5), knL: .35, knR: .5, turn: .5 * lk }); F(max, t, 'smile', 'smile', 0, { eye: .6, smile: -.1, blush: 0, lx: lk }, 'max');
   camera(v([TX + .4, 11.8, 35], [TX + .1, 12, 32.8], sm(l / d)), [TX + .1, 13.1, 18], 33);
 });
-const FALL = A.fine + .2, LANDT = A.heights + .5;
+const FALL = A.fine + .2, LANDT = A.heights + .62;
 add(TLN(11) - .05, 0, (t, l, d) => { // the truth: seen from above, he drops away from us
   light('day'); key.userData.y = 9; const u = t - FALL, y = 15.5 + .12 * Math.sin(t * 5) - (u > 0 ? 11 * u * u : 0), z = lerp(5, 2.2, cl(u / 1)); pile(0, 0, 1.6); put(max, .1, z, .1 * Math.sin(t * 3)); max.root.position.y = Math.max(1, y); max.root.rotation.x = -.55 - .5 * cl(u); max.root.rotation.z = .1 * Math.sin(t * 4) + Math.max(0, u) * .5; put(bruno, 3.1, .6, -.5); pose(bruno, { nod: -.5, armL: 2.3 * sm(u / .3), armR: 2.3 * sm(u / .3), outL: .3, outR: .3 }); F(bruno, t, 'smile', 'shock', u / .2); stall.visible = true; stall.position.set(-2.5, 0, -.2); stall.rotation.y = .25;
   pose(max, { ...flail(t, u > 0 ? 1.1 : .5), nod: -.35, squash: u > 0 ? -.08 : 0 }); F(max, t, u > 0 ? 'fear' : 'worry', 'fear', sm((t - A.not) / .15), { wide: 1, eye: 1 }, 'max');
   const a = sm(l / .8), f = sm(u / .9); camera(v(v([2.2, 27, 9.6], [.5, 24.4, 12.2], a), [.3, 23, 11], f), v([.05, y + 2.0, 4.6], [.05, Math.max(3, y + 1.2), 3], f), lerp(43, 40, f), .03 + .05 * cl(u), t);
 });
-add(A.heights + .28, 0, (t, l, d) => { // crash
+add(A.heights + .38, 0, (t, l, d) => { // crash
   light('day'); const u = t - LANDT; pile(u, 0, 1.6); const fk = cl((t - LANDT + .22) / .22), y = u < 0 ? lerp(14, 1.2, fk) : lerp(1.2, -1.55, out(u / .12)); put(max, 0, 1.6, 0); max.root.position.y = y; max.root.rotation.x = u < 0 ? -.3 : 0; pose(max, { armL: 2.9, armR: 2.9, outL: .35, outR: .35, legL: u < 0 ? .5 : 0, legR: 0, knL: u < 0 ? .6 : 0, nod: u < 0 ? -.2 : .1, squash: u > 0 ? .2 * ring(u, 2.5, 6) : -.12 }); F(max, t, 'fear', 'asleep', u / .1, u > .1 ? { open: 0, smile: -.4, eye: 0 } : { wide: 1, eye: 1, open: .9 }); stall.visible = true; stall.position.set(-2.5, 0, -.2); stall.rotation.set(0, .25, u > 0 ? .12 * ring(u, 2, 3) : 0);
   put(bruno, 2.45, .2, -.35); pose(bruno, { armL: 2.4, armR: 2.4, outL: .3, outR: .3, y: u > 0 ? Math.sin(cl(u / .4) * Math.PI) * .6 : 0, squash: u > .4 ? .1 * ring(u - .4) : 0 }); F(bruno, t, 'shock'); camera(v([-1.4, 3.6, 17.5], [-.4, 3.3, 15.8], sm(l / d)), [0, 3.0, 0], 36, u > 0 ? .3 * Math.exp(-5.5 * u) : 0, t);
 });
@@ -139,7 +139,7 @@ add(TLN(13) - .05, TX, (t, l, d) => { // Leo has a question
   camera(v([TX - .8, 9.4, 24], [TX, 7.0, 21.4], out(l / d)), [TX, 3.1, 4], 34);
 });
 add(TLN(14) - .12, TX, (t, l, d) => { // "No." Feet leave the ground. Back to frame one.
-  light('day'); pair(t); const u = t - A.no - .42, y = u < 0 ? 0 : .5 * sm(u / .35) + 3.4 * Math.max(0, u - .3) ** 2; put(leo, TX + 1.45, 6.0, -.45); pose(leo, { turn: -.35, nod: -.4 * sm(y / 2), armL: 1.0, armR: 1.0, elL: 1.6, elR: 1.6, outL: -.25, outR: -.25 }); F(leo, t, 'smug', 'smug', 0, { smile: -.3, lx: -.6, ly: -sm(y / 2) });
+  light('day'); pair(t); const u = t - A.no - .5, y = u < 0 ? 0 : .5 * sm(u / .35) + 3.4 * Math.max(0, u - .3) ** 2; put(leo, TX + 1.45, 6.0, -.45); pose(leo, { turn: -.35, nod: -.4 * sm(y / 2), armL: 1.0, armR: 1.0, elL: 1.6, elR: 1.6, outL: -.25, outR: -.25 }); F(leo, t, 'smug', 'smug', 0, { smile: -.3, lx: -.6, ly: -sm(y / 2) });
   const f = sm((u - .3) / .3); put(max, TX - .75, 6.6, .05); max.root.position.y = y; const q = flail(t, .8); pose(max, { armL: lerp(-.2, q.armL, f), armR: lerp(-.2, q.armR, f), elL: .5, elR: .5, outL: lerp(-.1, q.outL, f), outR: lerp(-.1, q.outR, f), legL: q.legL * f, legR: q.legR * f, knL: q.knL * f, knR: q.knR * f, nod: u > 0 ? .28 * (1 - f) : 0, wob: f * q.wob }); F(max, t, 'worry', 'fear', f, { lx: u < 0 ? .9 * Math.sign(Math.sin(l * 9)) : 0, ly: u > 0 ? .9 * (1 - f) : 0, smile: u < 0 ? .5 : -.6 }, u < 0 ? 'max' : 0); if (f > .3) max.setFace({ ...mix('fear', 'fear', 0), open: .6 * f });
   max.root.updateMatrixWorld(true); loaf.visible = true; loaf.position.copy(V(max.head, .05, 1.42, .05)); loaf.rotation.set(0, .3, 1.57 + .3 * f * Math.sin(t * 12)); camera(v([TX - .2, 4.4, 20.5], [TX - .2, 5.6 + y * .8, 19.6], sm(l / d)), [TX - .1, 2.75 + y * .78, 5], 33);
 });

@@ -17,11 +17,11 @@ lf=wd(9,'life'); q=wd(9,'^in$')-.1
 while q<lf+2.2: add(q,random.choice(H),(-9 if q<lf else -7-4*max(0,q-lf-1)),vlow); q+=random.uniform(.06,.13)
 add(lf-.02,H[0],3,vlow); add(lf,'bang-03.wav',-9,vlow); add(lf+.05,'plank-medium-001.wav',-3,low); add(lf+.3,'plank-medium-000.wav',-6,low); add(lf+.5,'air-01.wav',-4,low); add(lf+1.3,'air-02.wav',-8,low)
 add(LN[10],'air-01.wav',-12,low); add(LN[11]-.03,'air-01.wav',-11)
-fa=wd(11,'fine')+.2; add(fa,'air-02.wav',-4); add(fa+.5,'air-01.wav',-3,hi); la=wd(11,'heights')+.5; add(la,H[0],4); add(la,H[1],2,low); add(la+.02,'bang-03.wav',-14,low)
+fa=wd(11,'fine')+.2; add(fa,'air-02.wav',-4); add(fa+.5,'air-01.wav',-3,hi); la=wd(11,'heights')+.62; add(la,H[0],4); add(la,H[1],2,low); add(la+.02,'bang-03.wav',-14,low)
 for i in range(16): add(la+.35+i*.05+random.uniform(0,.05),random.choice([med,*H]),-10-i*.4,random.choice(['',hi]))
 for i in range(3): add(LN[12]+.02+i*.33/1.0*.9,'plank-medium-000.wav',-9,hi)
 b=wd(12,'baked')-.05; add(b,'plop-01.wav',-6); add(b+.3,'air-02.wav',-9)
-add(LN[13]-.05,'air-01.wav',-15); no=wd(14,'no'); add(no+.42,'plop-01.wav',-4,hi); add(no+.5,'kenney-music-jingles__jingles_PIZZI04.ogg',-10); add(no+.75,'air-02.wav',-6)
+add(LN[13]-.05,'air-01.wav',-15); no=wd(14,'no'); add(no+.5,'plop-01.wav',-4,hi); add(no+.58,'kenney-music-jingles__jingles_PIZZI04.ogg',-10); add(no+.75,'air-02.wav',-6)
 inp=[];fl=[]
 for j,(t,f,g,fx) in enumerate(ev): ms=int(t*1000); inp+=['-i',S+f]; fl.append(f'[{j}]aformat=sample_rates=48000:channel_layouts=stereo,{fx+"," if fx else ""}volume={g-4:.1f}dB,adelay={ms}|{ms}[e{j}]')
 fl.append(''.join(f'[e{j}]' for j in range(len(ev)))+f'amix=inputs={len(ev)}:normalize=0,alimiter=limit=0.7,apad=whole_dur={E}[o]')
