@@ -9,9 +9,9 @@ for p in range(1, 6):
     d = get("https://api.fish.audio/model?" + urllib.parse.urlencode({"author_id": a["_id"], "page_size": 50, "page_number": p}))["items"]; items += d
     if len(d) < 50: break
 rows = [[m["_id"], m["title"], m.get("languages"), m.get("tags"), (m.get("description") or "")[:200]] for m in items]; (OUT / "official.json").write_text(json.dumps(rows, indent=0)); print(len(rows))
-en = [r for r in rows if "en" in (r[2] or [])][:60]
+en = [r for r in rows if "en" in (r[2] or []) and "male" in [x.lower() for x in (r[3] or [])]][:24]; print(len(en), flush=True)
 def one(r):
     q = urllib.request.Request("https://api.fish.audio/v1/tts", data=json.dumps({"text": "No, I can't do it! I know you'd never let me. Maybe I could break the glass with this chair.", "reference_id": r[0], "format": "mp3"}).encode(), headers={**H, "Content-Type": "application/json", "model": "s3-pro-free"})
-    try: (OUT / f"o_{r[0]}.mp3").write_bytes(urllib.request.urlopen(q, timeout=120).read())
+    try: (OUT / f"o_{r[0]}.mp3").write_bytes(urllib.request.urlopen(q, timeout=40).read()); print(r[1], flush=True)
     except Exception as e: print(r[1], e)
-with ThreadPoolExecutor(4) as ex: list(ex.map(one, en))
+with ThreadPoolExecutor(6) as ex: list(ex.map(one, en))
