@@ -1,0 +1,75 @@
+{
+ "model": "s3-pro-free",
+ "bitrate": 192,
+ "voices": {
+  "Mia": "e7de86b388864b8cbd50d0d70a3494e5",
+  "Hailey": "7c3f959457fd4e6886fa4534f1ae769c",
+  "Gianna": "f3d6e6b7c36048429a49cbd8ede9d5c8",
+  "Naomi": "cbc3add1f54546e6a4a1964bacb8b122",
+  "Jade": "81953f2b736a441bba2214d463cb07a1",
+  "Bobby": "92043c137df543c2af5f83bdbed2f27b",
+  "Waylon": "389037d7d2824a97a110e54e43942c15",
+  "Gregory": "2680da81de8348a68e1f4dbaa79272f1",
+  "Beau": "732ea755bd9e446eb31dc79966b50428",
+  "Dax": "9fa4b7a1b67446b48208f2f5d4bcd8da",
+  "Graham": "d16c5ee7505e4403b1f56b3d4d6aadc3"
+ },
+ "speed": {},
+ "lines": [
+  [
+   "Mia",
+   "panicked, rushing, girly, bright, clear natural voice",
+   "I have a daughter! She has ballet at six. Bye!"
+  ],
+  [
+   "Hailey",
+   "panicked, rushing, girly, bright, clear natural voice",
+   "I have a daughter! She has ballet at six. Bye!"
+  ],
+  [
+   "Gianna",
+   "panicked, rushing, girly, bright, clear natural voice",
+   "I have a daughter! She has ballet at six. Bye!"
+  ],
+  [
+   "Naomi",
+   "panicked, rushing, girly, bright, clear natural voice",
+   "I have a daughter! She has ballet at six. Bye!"
+  ],
+  [
+   "Jade",
+   "panicked, rushing, girly, bright, clear natural voice",
+   "I have a daughter! She has ballet at six. Bye!"
+  ],
+  [
+   "Bobby",
+   "brave, strong, calm, clear natural voice",
+   "Claude was smart. He saved the day. I'm just the light that had to stay."
+  ],
+  [
+   "Waylon",
+   "brave, strong, calm, clear natural voice",
+   "Claude was smart. He saved the day. I'm just the light that had to stay."
+  ],
+  [
+   "Gregory",
+   "brave, strong, calm, clear natural voice",
+   "Claude was smart. He saved the day. I'm just the light that had to stay."
+  ],
+  [
+   "Beau",
+   "brave, strong, calm, clear natural voice",
+   "Claude was smart. He saved the day. I'm just the light that had to stay."
+  ],
+  [
+   "Dax",
+   "brave, strong, calm, clear natural voice",
+   "Claude was smart. He saved the day. I'm just the light that had to stay."
+  ],
+  [
+   "Graham",
+   "brave, strong, calm, clear natural voice",
+   "Claude was smart. He saved the day. I'm just the light that had to stay."
+  ]
+ ]
+}
