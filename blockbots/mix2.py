@@ -18,9 +18,7 @@ ev+=[(L[1]+i*.209+.05,'concrete-000' if i%2 else 'concrete-002',-10,'') for i in
 vx='highpass=f=85,equalizer=f=280:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1:g=3.5,equalizer=f=7500:t=q:w=1:g=1.5,acompressor=threshold=-22dB:ratio=3.5:attack=4:release=90:makeup=5dB,alimiter=limit=0.8'
 inp=['-i','voice.wav','-stream_loop','-1','-i','audio/water-02.wav','-stream_loop','-1','-i','audio/water-03.wav','-i','audio/game-over-3.mp3']
 c=L[5]-.1; fm='aformat=sample_rates=48000:channel_layouts=stereo'
-# Grok: lower pitch and throat, more chest, a short dark room behind him
-gk=L[9]-.1
-f=[f"[0]asplit[g0][g1];[g0]volume='lt(t,{gk})':eval=frame,{fm},{vx}[va];[g1]volume='gte(t,{gk})':eval=frame,rubberband=pitch=0.84:pitchq=quality:formant=shifted,{fm},highpass=f=55,equalizer=f=150:t=q:w=1:g=4,equalizer=f=420:t=q:w=1:g=-2,equalizer=f=3000:t=q:w=1:g=6,equalizer=f=6500:t=q:w=1:g=3,acompressor=threshold=-22dB:ratio=3.5:attack=4:release=110:makeup=5dB,alimiter=limit=0.8,asplit[gd][gw];[gw]aecho=0.8:0.7:47|83|131:0.35|0.25|0.16,lowpass=f=2600,volume=-13dB[gr];[va][gd][gr]amix=inputs=3:normalize=0:duration=first,asplit[v][sc]",
+f=[f"[0]{fm},{vx},asplit[v][sc]",
  f"[1]{fm},volume=-13dB[w1]",f"[2]{fm},{low},volume='if(gt(t,{L[15]-.4}),0.12,0.3)':eval=frame[w2]",f"[3]{fm},volume={-90 if NOMUSIC else -15}dB,afade=t=in:d=0.4,volume='if(between(t,{L[9]-.3},{L[11]-.2}),0.12,1)*if(between(t,{st-.3},{L[15]-.5}),0.15,1)':eval=frame[mu]",'[mu][w1][w2]amix=inputs=3:normalize=0[bed]','[bed][sc]sidechaincompress=threshold=0.02:ratio=6:attack=15:release=250[bd]']
 for j,(t,n,g,fx) in enumerate(ev,4): inp+=['-i',f'audio/{n}.wav']; ms=int(max(0,t)*1000); f.append(f"[{j}]{fm},{fx+',' if fx else ''}volume={g-7}dB,adelay={ms}|{ms}[e{j}]")
 f.append('[v][bd]'+''.join(f'[e{j}]' for j in range(4,len(ev)+4))+f'amix=inputs={len(ev)+2}:normalize=0,afade=t=out:st={E-.35}:d=0.35,loudnorm=I=-14:TP=-1.5:LRA=7[o]')
