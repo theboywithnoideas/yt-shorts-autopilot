@@ -1,0 +1,78 @@
+{
+ "model": "s3-pro-free",
+ "bitrate": 192,
+ "voices": {
+  "narr": "bf322df2096a46f18c579d0baa36f41d",
+  "bolt": "46e0918a02394873b5ca889b27b3fa66",
+  "cash": "0db6e93af420470b9d9b9a886dbaa954",
+  "rulo": "536d3a5e000945adb7038665781a4aca",
+  "fizz": "fa4c9eb3dccc4806b382b40d61c6b10a",
+  "rusty": "274434b3256f4e4cb35f8fc9fd54c1b8"
+ },
+ "speed": {},
+ "tempo": {
+  "narr": 1.15,
+  "bolt": 1.1,
+  "cash": 1.13,
+  "rulo": 1.13,
+  "fizz": 1.13,
+  "rusty": 1.13
+ },
+ "gap": {
+  "4": 0.22,
+  "5": 0.5,
+  "6": 0.22,
+  "7": 0.28,
+  "8": 0.25,
+  "9": 0.5,
+  "10": 0.3,
+  "11": 0.3,
+  "12": 0.3,
+  "13": 0.3,
+  "14": 0.3,
+  "15": 1.7,
+  "16": 0.4
+ },
+ "lines": [
+  [
+   "narr",
+   "urgent, tense, clear natural voice",
+   "A giant wave is about to crush your lighthouse."
+  ],
+  [
+   "narr",
+   "urgent, serious, clear natural voice",
+   "Run now, and you live."
+  ],
+  [
+   "narr",
+   "worried, tense, clear natural voice",
+   "But Dad's boat is still out there. Without your light, he hits the rocks."
+  ],
+  [
+   "narr",
+   "warm, nostalgic, clear natural voice",
+   "Every night, you flash the light twice. Every night, he flashes back."
+  ],
+  [
+   "narr",
+   "serious, direct, clear natural voice",
+   "So, what do you do?"
+  ],
+  [
+   "bolt",
+   "cheerful, clueless, friendly, clear natural voice",
+   "A giant wave? Aww! I'd wave back!"
+  ],
+  [
+   "cash",
+   "annoyed, sarcastic, cheap, clear natural voice",
+   "Do you know what that bulb costs? Lights off!"
+  ],
+  [
+   "fizz",
+   "panicked, rushing, clear natural voice",
+   "I have a daughter! She has ballet at six. Bye!"
+  ]
+ ]
+}
