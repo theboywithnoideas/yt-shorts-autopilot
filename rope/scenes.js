@@ -55,3 +55,21 @@ export function makeBeach(){const G=new THREE.Group(),FX=0,FZ=5.6;const H=(x,z)=
   const fl=.86+.14*Math.sin(t*17)*Math.sin(t*7.3)+.08*Math.sin(t*31);li.intensity=f.fire?fl*7*f.fire:fl*.55*(f.candle||0);li.position.set(FX+(f.fire?.35*f.wind*.6:0),Y+(f.fire?.75*f.fire+.2:.47),FZ+(f.fire?.25:0));
   if(f.fire){const a=eg.attributes.position,s=eg.attributes.a;for(let i=0;i<NE;i++){const r=ER[i],L=.9+r[0]*1.2,q=((t/L+r[1])%1),act=r[2]<clamp(.22+f.wind*.5)*Math.min(1.3,f.fire);const y=.3+q*L*(1.5+r[3])*f.fire*.8,x=(r[3]-.5)*.5+f.wind*1.9*q*q*L*1.2+Math.sin(t*5+i)*.05;a.setXYZ(i,FX+x,Y+y,FZ+(r[4]-.5)*.6+Math.cos(t*4+i)*.05);s.setX(i,act?(1-q)*(.5+r[4]*.6):0)}a.needsUpdate=s.needsUpdate=true}}
  return{G,update,pos:V(FX,Y,FZ),H}}
+
+// sea cliff. Climber hangs at y=36; the top is y=TOP
+export const TOP=39.2;
+export function makeCliff(){const G=new THREE.Group();
+ const D=(x,y)=>{const n=fb(x*.33+9,y*.26+2),st=Math.abs(((y*.62+x*.16+fb(x*.4,y*.4)*1.6)%1+1)%1-.5)*2;return 1.5*(n-.45)+.16*Math.pow(st,3)+.30*(fb(x*1.3+3,y*1.1)-.47)+.09*(fb(x*4.1,y*3.3)-.47)+.035*(fb(x*12,y*10)-.47)-.55*clamp((35.9-y)/1.8)*Math.exp(-x*x/9)+.35*clamp((y-37.3)/1.9)*Math.exp(-x*x/7)};
+ const off=D(0,36.9);const Z=(x,y)=>D(x,y)-off;
+ const mk=(nu,nv,f)=>{const p=[],c=[],ix=[];for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){const[x,y,z]=f(i/nu,j/nv);p.push(x,y,z);const k=.45+.75*fb(x*2.1,(y+z)*2.3),b=fb(x*.5,(y+z)*.9);c.push(.24*k*(1+.25*b),.165*k,.125*k*(1.1-.3*b))}for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const a=j*(nu+1)+i,b=a+1,d=a+nu+1,e=d+1;ix.push(a,b,d,b,e,d)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));g.setIndex(ix);g.computeVertexNormals();return sh(new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.9,side:THREE.DoubleSide})))};
+ const bend=x=>-Math.pow(Math.max(0,Math.abs(x)-5),1.7)*.16;
+ G.add(mk(420,520,(u,v)=>{const x=-9+18*u,y=27+(TOP-27)*v;return[x,y,Z(x,y)+bend(x)]}));G.add(mk(160,220,(u,v)=>{const x=-16+32*u,y=-2+29.2*v;return[x,y,Z(x,y)+bend(x)+.9*clamp((27-y)/20)]}));
+ for(const s of[-1,1])G.add(mk(60,160,(u,v)=>{const x=s>0?8.9+7*u:-15.9+7*u,y=27+(TOP-27)*v;return[x,y,Z(x,y)+bend(x)-.05]}));
+ G.add(mk(260,160,(u,v)=>{const x=-16+32*u,d=v*v*18,z0=Z(x,TOP)+bend(x);return[x,TOP+(.10*(fb(x*1.6,d*1.6)-.47)+.5*(fb(x*.3,d*.3)-.4))*clamp(d*1.2)-.05*Math.exp(-d*9),z0-d]}));
+ // holds
+ const hg=new THREE.IcosahedronGeometry(1,3);{const a=hg.attributes.position;for(let i=0;i<a.count;i++){const q=V(a.getX(i),a.getY(i),a.getZ(i)),r=.8+.4*n2(q.x*2.1+5,q.y*2.1+q.z*1.7);a.setXYZ(i,q.x*r,q.y*r,q.z*r);hg.attributes.normal.setXYZ(i,q.x,q.y,q.z)}}const hm=new THREE.MeshStandardMaterial({color:0x5d4234,roughness:.85});
+ const hold=(x,y,s=1)=>{const m=sh(new THREE.Mesh(hg,hm));m.scale.set(.13*s,.055*s,.12*s);m.position.set(x,y-.055,Z(x,y)+.03);G.add(m);return m};
+ const H={L:[-.24,36.98],R:[.22,36.90],N:[-.20,37.52]};const hl=hold(...H.L),hr=hold(...H.R),hn=hold(...H.N);
+ const rocks=[];for(let i=0;i<22;i++){const m=sh(new THREE.Mesh(hg,hm));const s=i<2?.07:.012+.03*Math.pow(rnd(),2);m.scale.set(s*1.3,s,s*1.1);m.userData={vx:(rnd()-.5)*1.1,vz:.25+rnd()*1.0,vy:-.1+rnd()*.9,r:rnd()*9,dx:(rnd()-.5)*.16};G.add(m);rocks.push(m)}
+ function update(c){const q=c.brk;hl.visible=!(q>=0);rocks.forEach(m=>{m.visible=q>=0&&q<3.5;if(!m.visible)return;const u=m.userData;m.position.set(H.L[0]+u.dx+u.vx*q,H.L[1]-.05+u.vy*q-4.9*q*q,Z(...H.L)+.05+u.vz*q);m.rotation.set(u.r+q*6,u.r*2+q*4,0)})}
+ return{G,update,Z,H}}

@@ -4,7 +4,7 @@ import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
-import {makeShore,makeBeach} from './scenes.js';
+import {makeShore,makeBeach,makeCliff} from './scenes.js';
 import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 const V=(x,y,z)=>new THREE.Vector3(x,y,z), lerp=(a,b,t)=>a+(b-a)*t, clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), ss=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
 const NOISE=`
@@ -99,6 +99,10 @@ function pose(s){const pull=s<.45?ss(0,.45,s):1-ss(.45,1,s),inW=s<.45?ss(0,.05,s
 // sitting on a log, elbows on knees, looking at the fire (o.up 0..1 = sits up)
 function sitPose(o){const u=o.up||0,lean=.42-.34*u,hip=V(0,.40,-.12),d=V(0,Math.cos(lean),Math.sin(lean)),neck=hip.clone().addScaledVector(d,.54),J={hip,neck,sh:[],el:[],ha:[],hp:[],kn:[],ft:[],inW:0,pull:0},hl=lean*.5;J.head=neck.clone().add(V(0,Math.cos(hl)*.148,Math.sin(hl)*.148+.015));
  for(const i of[0,1]){const x=i?1:-1,sh=neck.clone().addScaledVector(d,-.085).add(V(x*.175,0,0)),kn=V(x*.17,.50,.33);J.sh.push(sh);J.hp.push(V(x*.10,.40,-.08));J.kn.push(kn);J.ft.push(V(x*.15,.06,.42));const ha=V(x*.07,.47+.05*u,.50);const el=V(x*.21,.55+.02*u,.25);J.el.push(el);J.ha.push(ha)}J.blade=J.ha;return J}
+// free pose from hip, lean and limb targets (local: +z faces the rock)
+export function freePose(o){const hip=o.hip,d=V(Math.sin(o.side||0),Math.cos(o.lean||0),Math.sin(o.lean||0)).normalize(),neck=hip.clone().addScaledVector(d,.54),J={hip,neck,sh:[],el:[],ha:[],hp:[],kn:[],ft:[]};const nod=o.nod||0;J.head=neck.clone().add(V((o.side||0)*.1,Math.cos(nod)*.148,Math.sin(nod)*.148+.01));
+ const ik=(a,b,l1,l2,pole)=>{const to=b.clone().sub(a),D=Math.min(to.length(),(l1+l2)*.995),dir=to.clone().normalize(),c=clamp((l1*l1+D*D-l2*l2)/(2*l1*D),-1,1),p=pole.clone().addScaledVector(dir,-pole.dot(dir)).normalize();return[a.clone().addScaledVector(dir,l1*c).addScaledVector(p,l1*Math.sqrt(1-c*c)),a.clone().addScaledVector(dir,D)]};
+ for(const i of[0,1]){const x=i?1:-1,t=o.ha[i],up=clamp((t.y-neck.y+.1)/.5),s=neck.clone().addScaledVector(d,-.085+.07*up).add(V(x*(.175-.03*up),0,0)),[e,h]=ik(s,t,.30,.30,V(x,-.5,-.35));J.sh.push(s);J.el.push(e);J.ha.push(h);const q=hip.clone().add(V(x*.10,-.02,.02)),[k,f]=ik(q,o.ft[i],.42,.42,V(x*.55,.2,1));J.hp.push(q);J.kn.push(k);J.ft.push(f)}return J}
 export function makeSea(W,H,pr){
  const R=new THREE.WebGLRenderer({antialias:false,preserveDrawingBuffer:true});R.setPixelRatio(pr);R.setSize(W,H);R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.60;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.localClippingEnabled=true;
  const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(36,W/H,.05,900),U={sun:{value:V(0,.06,-1).normalize()},time:{value:0},fogA:{value:0},fogD:{value:0},dim:{value:1}};S.fog=new THREE.FogExp2(0x000000,0);
@@ -136,7 +140,7 @@ export function makeSea(W,H,pr){
  const rM=mRope.clone();rM.map=rM.bumpMap=ropeTex(4.6);const rope=sh(new THREE.Mesh(new THREE.BufferGeometry(),rM));rope.frustumCulled=false;world.add(rope);
  // spray
  const NP=420,pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(NP*3),3));pg.setAttribute('sz',new THREE.BufferAttribute(new Float32Array(NP),1));const spray=new THREE.Points(pg,new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.NormalBlending,uniforms:{h:{value:H*pr}},vertexShader:'attribute float sz;uniform float h;varying float a;void main(){vec4 m=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*m;gl_PointSize=sz>0.?clamp(sz*h*1.5/-m.z,1.,26.):0.;a=sz>0.?1.:0.;}',fragmentShader:'varying float a;void main(){float r=length(gl_PointCoord-.5)*2.;if(r>1.||a<.5)discard;gl_FragColor=vec4(mix(vec3(1.9,.95,.5),vec3(.5,.22,.2),r),(1.-r*r)*.8);}'}));spray.frustumCulled=false;S.add(spray);
- const shore=makeShore();world.add(shore.G);const beach=makeBeach();S.add(beach.G);shore.G.visible=beach.G.visible=false;
+ const shore=makeShore();world.add(shore.G);const beach=makeBeach();S.add(beach.G);const cliff=makeCliff();S.add(cliff.G);shore.G.visible=beach.G.visible=cliff.G.visible=false;
  const PR=[];for(let i=0;i<NP;i++)PR.push([rnd(),rnd(),rnd(),rnd(),rnd()]);
  // water
  const mir=new THREE.WebGLRenderTarget(Math.round(W*pr/2),Math.round(H*pr/2),{type:THREE.HalfFloatType,samples:0});
@@ -167,8 +171,8 @@ export function makeSea(W,H,pr){
 
  // st: {t, stroke, boatZ, slack, sunAz, sunEl, cam, look, fov, roll, splashes:[{t,x,z,a}]}
  function render(st){const t=st.t;U.time.value=t+20;const az=st.sunAz??0,el=st.sunEl??.07;U.sun.value.set(Math.sin(az)*Math.cos(el),Math.sin(el),-Math.cos(az)*Math.cos(el));
-  U.dim.value=st.dim??1;U.fogA.value=st.fogA||0;U.fogD.value=st.fogD||0;S.fog.density=st.fogD||0;S.fog.color.setRGB(.44,.30,.26).multiplyScalar(st.dim??1);R.toneMappingExposure=st.exp??.60;key.intensity=(st.key??5.5)*(1-.85*(st.fogA||0));dock.visible=rope.visible=!st.noDock;boat.visible=!st.beach;shore.G.visible=!!st.shore;beach.G.visible=!!st.beach;if(st.shore){shore.beams.rotation.y=(st.beam||0);shore.bm.uniforms.k.value=st.beamK??1}const k=az+','+el+','+(st.dim??1);if(!envs[k])envs[k]=pm.fromScene(envS,0,.1,100).texture;S.environment=envs[k];S.environmentIntensity=(st.env??.95)*(1-.25*(st.fogA||0));
-  const J=st.sit?sitPose(st.sit):pose(st.stroke);if(st.beach){beach.G.add(man);man.visible=!!st.sit;if(st.sit){man.position.set(...st.sit.at);man.rotation.y=st.sit.rot}}else{boat.add(man);man.visible=true;man.position.set(0,0,0);man.rotation.y=0}const P=personField(J);P.hx=J.head.x;P.hz=J.head.z;man.geometry.dispose();man.geometry=surfaceNets(P,V(-.55,.1,-.62),V(.55,1.32,.95),st.fine??.02);
+  U.dim.value=st.dim??1;U.fogA.value=st.fogA||0;U.fogD.value=st.fogD||0;S.fog.density=st.fogD||0;S.fog.color.setRGB(.44,.30,.26).multiplyScalar(st.dim??1);R.toneMappingExposure=st.exp??.60;key.intensity=(st.key??5.5)*(1-.85*(st.fogA||0));dock.visible=rope.visible=!st.noDock;boat.visible=!st.beach&&!st.cliff;cliff.G.visible=!!st.cliff;if(st.cliff)cliff.update(st.cliff);shore.G.visible=!!st.shore;beach.G.visible=!!st.beach;if(st.shore){shore.beams.rotation.y=(st.beam||0);shore.bm.uniforms.k.value=st.beamK??1}const k=az+','+el+','+(st.dim??1);if(!envs[k])envs[k]=pm.fromScene(envS,0,.1,100).texture;S.environment=envs[k];S.environmentIntensity=(st.env??.95)*(1-.25*(st.fogA||0));
+  const J=st.J?st.J:st.sit?sitPose(st.sit):pose(st.stroke);if(st.beach){beach.G.add(man);man.visible=!!st.sit;if(st.sit){man.position.set(...st.sit.at);man.rotation.y=st.sit.rot}}else if(st.cliff){cliff.G.add(man);man.visible=true;man.position.set(...st.cliff.at);man.rotation.y=st.cliff.rot??Math.PI}else{boat.add(man);man.visible=true;man.position.set(0,0,0);man.rotation.y=0}const P=personField(J);P.hx=J.head.x;P.hz=J.head.z;man.geometry.dispose();man.geometry=surfaceNets(P,...(st.cliff?[V(-.85,-1.15,-.75),V(.85,1.35,.8)]:[V(-.55,.1,-.62),V(.55,1.32,.95)]),st.fine??.02);
   oars.forEach((o,i)=>{o.position.copy(J.ha[i]);o.up.set(0,1,0);const w=boat.localToWorld(PIV[i].clone());o.lookAt(w)});
   const TT=t+20,bz=st.boatZ||0;boat.position.set(0,waveH(0,bz,TT)*.8,bz);boat.rotation.set((waveH(0,bz-1.5,TT)-waveH(0,bz+1.5,TT))*.3+(st.pitch||0),0,(waveH(.6,bz,TT)-waveH(-.6,bz,TT))*-.5);boat.updateMatrixWorld(true);
   oars.forEach((o,i)=>o.lookAt(boat.localToWorld(PIV[i].clone())));
@@ -184,6 +188,6 @@ export function makeSea(W,H,pr){
   const sd=U.sun.value;key.position.copy(sd).multiplyScalar(18).add(V(0,2.2,bz));key.target.position.set(0,.5,bz);if(st.shadowAt){key.position.copy(sd).multiplyScalar(18).add(st.shadowAt);key.target.position.copy(st.shadowAt)}fill.position.set(cam.position.x,3,cam.position.z);fill.target.position.set(0,.5,bz);
   if(st.beach)beach.update(st.beach,cam);
   // mirrored pass
-  water.visible=sky.visible=spray.visible=beach.G.visible=false;world.scale.y=-1;key.position.y*=-1;key.target.position.y*=-1;fill.position.y*=-1;const pl=new THREE.Plane(V(0,-1,0),.02);R.clippingPlanes=[pl];const tm=R.toneMapping;R.toneMapping=THREE.NoToneMapping;R.shadowMap.autoUpdate=false;key.castShadow=false;R.setRenderTarget(mir);R.setClearColor(0,0);R.clear();R.render(S,cam);R.setRenderTarget(null);R.toneMapping=tm;key.castShadow=true;R.shadowMap.autoUpdate=true;R.clippingPlanes=[];world.scale.y=1;key.position.y*=-1;key.target.position.y*=-1;fill.position.y*=-1;water.visible=sky.visible=spray.visible=true;beach.G.visible=!!st.beach;
+  water.visible=sky.visible=spray.visible=beach.G.visible=cliff.G.visible=false;world.scale.y=-1;key.position.y*=-1;key.target.position.y*=-1;fill.position.y*=-1;const pl=new THREE.Plane(V(0,-1,0),.02);R.clippingPlanes=[pl];const tm=R.toneMapping;R.toneMapping=THREE.NoToneMapping;R.shadowMap.autoUpdate=false;key.castShadow=false;R.setRenderTarget(mir);R.setClearColor(0,0);R.clear();R.render(S,cam);R.setRenderTarget(null);R.toneMapping=tm;key.castShadow=true;R.shadowMap.autoUpdate=true;R.clippingPlanes=[];world.scale.y=1;key.position.y*=-1;key.target.position.y*=-1;fill.position.y*=-1;water.visible=sky.visible=spray.visible=true;beach.G.visible=!!st.beach;cliff.G.visible=!!st.cliff;
   grade.uniforms.t.value=(t*7.13)%10;grade.uniforms.fade.value=st.fade??1;comp.render()}
- return{canvas:R.domElement,render,pose,PIV,DZ,PX,beach}}
+ return{canvas:R.domElement,render,pose,PIV,DZ,PX,beach,cliff}}

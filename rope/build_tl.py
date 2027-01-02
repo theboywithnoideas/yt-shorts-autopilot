@@ -17,7 +17,7 @@ for i,k in enumerate(P):
     assert len(src)==len(ws),(i,src,ws)
     for w in ws:
         for s,j in runs:
-            if s/100-.12<w[1]<j/100: w[1]=j/100
+            if s/100-(.28 if j-s>25 else .12)<w[1]<j/100: w[1]=j/100
     for n in range(1,len(ws)):  # words pushed onto one spot: spread to the next one
         if ws[n][1]<=ws[n-1][1]: ws[n][1]=ws[n-1][1]+.14
     mp=lambda z:z-a/100-sum(max(0,min(z,c1/100)-c0/100) for c0,c1 in cuts)

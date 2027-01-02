@@ -1,13 +1,14 @@
 <!doctype html><meta charset=utf-8><style>@font-face{font-family:Mont;src:url(Montserrat.ttf);font-weight:100 900}body{margin:0;background:#000;overflow:hidden}canvas{position:absolute;left:0;top:0;width:720px;height:1280px}</style>
 <canvas id=sea width=1080 height=1920></canvas><canvas id=ink width=1080 height=1920></canvas><script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/jsm/"}}</script><script type="module">
-import * as THREE from 'three';import {makeSea} from './sea.js';import {makeInk2} from './ink2.js';
+import * as THREE from 'three';import {makeSea,freePose} from './sea.js';import {makeInk2} from './ink2.js';
 const ep=window.EP||new URLSearchParams(location.search).get('ep'),V=(x,y,z)=>new THREE.Vector3(x,y,z),clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t,ss=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)},outE=x=>1-Math.pow(1-clamp(x),3);
 const T=await(await fetch(ep+'/timeline.json')).json();await document.fonts.load('800 80px Mont');const sea=makeSea(1080,1920,1),out=document.getElementById('sea').getContext('2d'),inkC=document.getElementById('ink'),ink=makeInk2(inkC,T,ep);
 const w=(l,r,n=0)=>T.words.filter(w=>w[3]===l&&new RegExp(r,'i').test(w[0]))[n][1],L=T.lines.map(x=>x.t0),PER=2.0;
 const spl=(dist,t0,n,per)=>{const S=[];for(let k=-1;k<n;k++){const c=t0+k*per;for(const s of[-1,1])S.push({t:c+.04,x:s*1.95,z:-.55-dist(c),a:1,vz:.2},{t:c+.42*per,x:s*2,z:.95-dist(c+.4*per),a:.5,vz:.1})}return S.sort((a,b)=>a.t-b.t)};
-let shot;
+let shot,CAPY=()=>1440;
 if(ep==='fog'){const tB=w(0,"he's")-.07,tC=w(0,'^and')-.07,tS=L[1]-.12,stop=w(1,'stops'),watch=w(1,'^watch'),tK=L[8]-.14,tG=L[9]-.14,S0=spl(()=>0,0,6,PER);
  const d2=t=>{const q=Math.max(0,t-tG);return .5*q+.42*q*q},S2=spl(d2,tG,5,1.5);
+ CAPY=t=>t>=tC&&t<tS?600:t>=tS?1620:1440;
  shot=t=>{const b={t,noDock:1,slack:0,shore:1,stroke:((t/PER)%1+1)%1,splashes:S0,sunAz:.34,sunEl:.10,fogA:1,fogD:.15,beamK:0,fine:.018};
  if(t<tB){const u=outE(t/1.7),q=t/tB;return{...b,cam:V(lerp(7.6,3.9,u)-q*.3,lerp(2.2,1.1,u),lerp(7.2,4.0,u)-q*.2),look:V(0,lerp(1.1,.85,u),-.3),fov:40,fogD:lerp(.13,.14,u)}}
  if(t<tC){const q=(t-tB)/(tC-tB);return{...b,cam:V(lerp(3.3,2.9,q),lerp(.45,.55,q),lerp(.9,.6,q)),look:V(.2,.72,.05),fov:38,fine:.014,fogD:.17,sunAz:-1.5}}
@@ -15,7 +16,24 @@ if(ep==='fog'){const tB=w(0,"he's")-.07,tC=w(0,'^and')-.07,tS=L[1]-.12,stop=w(1,
  if(t<ink.from){const u=ss(watch-.25,watch+1.7,t),q=(t-tS)/(ink.from-tS),st=lerp(.36,.58,ss(tS,stop+.3,t));return{...b,stroke:st,splashes:[],fogA:1-u,fogD:.15*Math.pow(1-u,2.2)+.0015,beam:1.9+t*.32,beamK:ss(.35,.9,u),cam:V(lerp(.75,.2,q),lerp(1.3,1.95,ss(.1,1,q)),lerp(4.2,6.3,ss(.05,1,q))),look:V(lerp(.15,1.7,ss(.15,.95,q)),lerp(.95,2.3,ss(.15,.95,q)),lerp(-1,-10,ss(0,.8,q))),fov:42}}
  if(t<tG){const q=(t-tK)/(tG-tK);return{...b,stroke:lerp(.58,1.0,ss(.1,1,q))%1,splashes:[],fogA:.97,fogD:.075,beam:2.5+t*.4,beamK:0,cam:V(lerp(2.5,2.2,q),lerp(.95,1.05,q),lerp(3.0,2.6,q)),look:V(.1,.8,-.2),fov:42,fine:.015}}
  const q=(t-tG)/(T.end-tG),u=ss(0,.75,q),d=d2(t);return{...b,stroke:(((t-tG)/1.5)%1+1)%1,boatZ:-d,splashes:S2,fogA:.95*(1-u),fogD:.07*Math.pow(1-u,2)+.0015,beam:2.3+(t-tG)*.35,beamK:ss(.3,.9,u),cam:V(lerp(.9,.1,q),lerp(1.1,2.1,q),lerp(4.3,5.4,q)),look:V(lerp(.2,1.9,u),lerp(.9,2.2,u),-8),fov:42}};
-}else{const br=w(0,'breath'),dead=w(0,'dead'),tF=L[1]-.1,same=w(1,'same'),big=w(1,'bigger'),watch=w(1,'watch'),tE=L[9]-.14,blow=w(9,'blow');
+}else if(ep==='climb'){const C=sea.cliff,tB=w(0,'^and')-.08,tS=L[1]-.12,slip=w(1,'slipping'),brk=w(1,'^watch')+.18,tR=L[7]-.14,rch=w(7,'reach'),tP=L[8]-.10,hold=w(8,'hold'),tT=hold+.30;
+ const CZ=.40,BY=36.0; // body origin; local z = CZ is the rock at hand height
+ const loc=(x,y,o=0)=>V(-x,y-BY,CZ-C.Z(x,y)-o); // world hold -> local (the man is turned to face the rock)
+ const hL=()=>loc(C.H.L[0],C.H.L[1],.07),hR=()=>loc(C.H.R[0],C.H.R[1],.07),hN=()=>loc(C.H.N[0],C.H.N[1],.07);
+ const fa=(x,y)=>loc(x,y,.10);
+ // in local space index 0 is the man's -x side = world +x
+ const climb=(k,t)=>{const f=k.fall||0,sw=k.sw||0,r=k.reach||0,p=k.pull||0;const hip=V(-.02+.16*f+sw*.5-.10*p*0,.13-.20*f+.16*r+.30*p+.008*Math.sin(t*9)*(1-p),.03-.10*f+.02*r);const free=hL().lerp(V(.62+sw*.5,hip.y+.34+.1*Math.sin(t*7),-.30),f);if(r>0)free.lerp(hN(),r);
+  const f0=fa(.17,35.42+.18*p),f1=fa(-.20,35.50+.28*p),d0=V(-.06+sw*1.3,hip.y-.82,.02+Math.sin(t*3.1)*.08),d1=V(.20+sw*1.5,hip.y-.76,-.10+Math.cos(t*2.7)*.10),dn=f*(1-r);return freePose({hip,lean:lerp(.20,.02,f)+.06*r,side:.14*f+sw*.25,nod:lerp(-.35,.25,f)*(1-r)-.55*r,ha:[hR(),free],ft:[f0.lerp(d0,dn),f1.lerp(d1,dn)]})};
+ CAPY=t=>1620;
+ shot=t=>{const b={t,noDock:1,slack:0,stroke:0,splashes:[],sunAz:-1.86,sunEl:.10,dim:.95,key:5.0,env:1.25,fine:.021,cliff:{at:[0,BY,CZ],brk:-1},shadowAt:V(0,36.3,.6)};
+ if(t<tB){const u=outE(t/1.9),q=t/tB;return{...b,fine:.024,J:climb({},t),cam:V(lerp(15,4.5,u)-q*.3,lerp(33,36.5,u),lerp(10.5,2.5,u)-q*.15),look:V(lerp(-.6,-.1,u),lerp(35.5,36.35,u),lerp(1.2,.62,u)),fov:lerp(46,38,u),roll:lerp(-.05,0,u)}}
+ if(t<tS){const q=(t-tB)/(tS-tB);return{...b,sunAz:-2.3,J:climb({},t),cam:V(lerp(.95,.75,q),lerp(38.5,38.15,q),lerp(2.05,1.85,q)),look:V(-.25,33,1.15),fov:52,roll:lerp(.06,-.03,q)}}
+ if(t<ink.from){const q=(t-tS)/(ink.from-tS),sl=.10*ss(slip-.1,slip+.25,t),h=t-brk,f=Math.max(sl,h>0?1-Math.exp(-h*9)*Math.cos(h*9):0),sw=h>0?.34*Math.exp(-h*.9)*Math.sin(h*4.2):0,sk=h>0?Math.exp(-h*7)*.05:0;return{...b,fine:.018,J:climb({fall:Math.min(1.12,f),sw},t),cliff:{...b.cliff,brk:h>0?h:-1},cam:V(lerp(3.5,3.2,q)+Math.sin(t*80)*sk,lerp(36.9,36.35,ss(0,1,q))+Math.sin(t*67)*sk,lerp(2.0,2.3,q)),look:V(-.02,lerp(36.65,36.15,ss(.2,.8,q)),.62),fov:42}}
+ if(t<tT){const r=ss(rch-.15,rch+.38,t),p=ss(tP+.05,tT,t),q=(t-tR)/(tT-tR),sw=.10*Math.sin(t*2.6)*(1-r);return{...b,fine:.018,J:climb({fall:1-r,sw,reach:r,pull:p},t),cliff:{...b.cliff,brk:9},cam:V(lerp(2.9,3.3,q),lerp(34.9,35.6,q),lerp(2.5,2.2,q)),look:V(-.05,lerp(36.5,36.95,q),.5),fov:44,roll:.03}}
+ const h=t-tT,q=h/(T.end-tT),u=ss(0,1.15,h),arms=ss(.7,1.5,h),z=C.Z(0,39.2)-.55;const hip=V(0,lerp(.52,.90,u),lerp(-.10,0,u));const J=freePose({hip,lean:lerp(.75,.02,u),nod:lerp(.5,-.12,arms),ha:[V(-lerp(.28,.52,arms),hip.y+lerp(.10,.98,arms),lerp(.40,.02,arms)),V(lerp(.28,.52,arms),hip.y+lerp(.10,.98,arms),lerp(.40,.02,arms))],ft:[V(-.15,.06,.02),V(.15,.06,.04)]});
+ for(const k in J)for(const v of Array.isArray(J[k])?J[k]:[J[k]])v.y-=.9;
+ return{...b,sunAz:-1.60,sunEl:.085,J,fine:.02,cliff:{at:[0,39.17+.9,z],rot:-1.2,brk:9},shadowAt:V(0,39.6,0),cam:V(lerp(3.6,9.2,ss(0,1,q)),lerp(39.5,40.3,q),lerp(.9,2.9,ss(0,1,q))),look:V(-.1,lerp(40.1,39.7,q),lerp(-.3,.3,q)),fov:42}};
+}else{const br=w(0,'breath'),dead=w(0,'dead'),tF=L[1]-.1,same=w(1,'same'),big=w(1,'bigger'),watch=w(1,'watch'),tE=L[9]-.14,blow=w(9,'blow');CAPY=()=>1640;
  shot=t=>{const b={t,noDock:1,slack:0,stroke:0,splashes:[],sunAz:.14,sunEl:.03,dim:.42,key:1.2,fine:.018};
  if(t<tF){const u=outE(t/2.2),q=t/tF,wi=.05+.95*ss(br-.1,dead-.25,t)*(1-ss(dead+.5,dead+1.3,t)*.6),life=lerp(1,.55,ss(br,dead-.3,t))*(1-ss(dead-.26,dead-.08,t))*(1+.05*Math.sin(t*23)*wi);return{...b,cam:V(lerp(1.5,.22,u),lerp(1.55,.80,u)+q*.03,lerp(9.2,6.95,u)-q*.18),look:V(.02,lerp(.75,.70,u),5.6),fov:lerp(40,35,u),beach:{t,candle:Math.max(0,life),smoke:t>dead-.1?t-dead+.1:-1,wind:wi}}}
  if(t<ink.from){const q=(t-tF)/(ink.from-tF),gu=ss(watch-.15,watch+.35,t),wi=.10+.25*ss(same-.05,same+.25,t)+.55*gu*(.85+.15*Math.sin(t*9));const u=ss(big-.2,big+.5,t);return{...b,cam:V(lerp(.25,.55,u),lerp(.85,1.15,u),lerp(7.5,9.3,u)-q*.3),look:V(lerp(.05,.38,u),lerp(.8,1.12,u),5.6),fov:40,beach:{t,fire:1.1+.75*gu,wind:wi}}}
@@ -23,5 +41,5 @@ if(ep==='fog'){const tB=w(0,"he's")-.07,tC=w(0,'^and')-.07,tS=L[1]-.12,stop=w(1,
 }
 window.renderFrame=t=>{const g=inkC.getContext('2d');if(t>=ink.from&&t<ink.to){ink.draw(t);return}
  sea.render(shot(t));out.drawImage(sea.canvas,0,0);g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.shadowBlur=0;g.clearRect(0,0,1080,1920);
- const end=t>=ink.to,c=T.words.filter(x=>(end?x[1]>=ink.to-.1:x[1]<ink.from)&&x[1]-.03<=t).pop();if(c&&t<c[2]+(/rowing|blow/i.test(c[0])&&end?.9:.35)){const gold=end&&/^(rowing|blow)/i.test(c[0]),red=/^(fog|dead)/i.test(c[0])&&!end,hot=gold||red||/^watch/i.test(c[0]),key=hot||/quit|hours|stops|wind|fire|candle/i.test(c[0]),C=gold?'#ffd24a':red?'#ff2f4f':'#fff',q=clamp((t-c[1]+.03)/.10),k=lerp(.86,1,outE(q));g.save();g.translate(540,1440);g.scale(k,k);g.font=`800 ${hot?180:key?112:92}px Mont`;g.textAlign='center';g.textBaseline='middle';g.shadowColor=gold||red?C:'rgba(0,0,0,.75)';g.shadowBlur=gold||red?40:22;g.fillStyle=C;const x=key?c[0].toUpperCase():c[0];g.fillText(x,0,0);if(hot){g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=14;g.fillText(x,0,0)}g.restore()}};
+ const end=t>=ink.to,c=T.words.filter(x=>(end?x[1]>=ink.to-.1:x[1]<ink.from)&&x[1]-.03<=t).pop();if(c&&t<c[2]+(/rowing|blow|hold/i.test(c[0])&&end?.9:.35)){const gold=end&&/^(rowing|blow|hold)/i.test(c[0]),red=/^(fog|dead|slipping)/i.test(c[0])&&!end,hot=gold||red||/^watch/i.test(c[0]),key=hot||/quit|hours|stops|wind|fire|candle|gravity|man|reach|up/i.test(c[0]),C=gold?'#ffd24a':red?'#ff2f4f':'#fff',q=clamp((t-c[1]+.03)/.10),k=lerp(.86,1,outE(q));g.save();g.translate(540,CAPY(t));g.scale(k,k);g.font=`800 ${hot?180:key?112:92}px Mont`;g.textAlign='center';g.textBaseline='middle';g.shadowColor=gold||red?C:'rgba(0,0,0,.75)';g.shadowBlur=gold||red?40:22;g.fillStyle=C;const x=key?c[0].toUpperCase():c[0];g.fillText(x,0,0);if(hot){g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=14;g.fillText(x,0,0)}g.restore()}};
 window.go=x=>renderFrame(x);window.READY=1;</script>
